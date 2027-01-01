@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ashwin Kumar M | Cloud & DevOps Architect</title>
+    <title>Ashwin Kumar M | IT Infrastructure Leader | Cloud, Security &amp; DR</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
@@ -283,6 +283,164 @@
             .btn-glass { width: 80%; justify-content: center; }
             .section-title { font-size: 2rem; }
         }
+
+        /* --- MAGIC FX (same red theme) --- */
+        @property --spin { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+        .glass-card::before {
+            content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+            background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 0, 51, 0.16), transparent 45%);
+            opacity: 0; transition: opacity 0.4s;
+        }
+        .glass-card:hover::before { opacity: 1; }
+        .skills-grid > .glass-card:not(.lang-bar)::after {
+            content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+            background: conic-gradient(from var(--spin), transparent 0 60%, #ff0033 75%, #ffffff 80%, #8b0000 88%, transparent 95%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            opacity: 0; transition: opacity 0.4s; animation: spin-border 3s linear infinite;
+        }
+        .skills-grid > .glass-card:not(.lang-bar):hover::after { opacity: 1; }
+        @keyframes spin-border { to { --spin: 360deg; } }
+        .skills-grid > .glass-card.show-el:hover {
+            transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-10px);
+        }
+        .skill-header i { transition: transform 0.5s cubic-bezier(.3,1.6,.5,1), text-shadow 0.4s; }
+        .glass-card:hover .skill-header i { transform: scale(1.25) rotate(-8deg); text-shadow: 0 0 14px var(--accent-glow); }
+        .skill-list li {
+            opacity: 0; transform: translateX(-14px);
+            transition: opacity 0.5s ease, transform 0.5s ease, color 0.25s;
+            transition-delay: calc(var(--i, 0) * 90ms + 350ms), calc(var(--i, 0) * 90ms + 350ms), 0s;
+        }
+        .show-el .skill-list li { opacity: 1; transform: translateX(0); }
+        .show-el .skill-list li:hover { color: #fff; transform: translateX(6px); transition-delay: 0s; }
+        .skill-list li:hover span.icon-box { text-shadow: 0 0 10px var(--accent-glow); }
+        .lang-item { animation: float-bob 3.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.6s); transition: color 0.3s, text-shadow 0.3s; }
+        .lang-item:hover { color: var(--accent); text-shadow: 0 0 12px var(--accent-glow); }
+        @keyframes float-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        @media (prefers-reduced-motion: reduce) {
+            .skills-grid > .glass-card::after, .lang-item { animation: none; }
+            .skill-list li { opacity: 1; transform: none; transition: color 0.25s; }
+            .skills-grid > .glass-card.show-el:hover { transform: translateY(-10px); }
+        }
+
+        /* --- TEAMS & SCALE --- */
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; }
+        .stat-card { text-align: center; }
+        .stat-num { font-family: 'Orbitron', sans-serif; font-size: 2.8rem; font-weight: 900; color: var(--text-main); text-shadow: 0 0 18px var(--accent-glow); line-height: 1.1; }
+        .stat-label { margin-top: 0.6rem; color: var(--text-muted); font-size: 0.9rem; }
+        .team-row { display: grid; grid-template-columns: 190px 1fr 30px; align-items: center; gap: 14px; margin-bottom: 14px; color: var(--text-muted); font-size: 0.95rem; }
+        .team-name { color: #fff; }
+        .team-count { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-weight: 700; text-align: right; }
+        .team-bar { height: 8px; border-radius: 8px; background: rgba(255,255,255,0.08); overflow: hidden; }
+        .team-bar span { display: block; height: 100%; width: 0; border-radius: 8px; background: linear-gradient(90deg, #8b0000, #ff0033); box-shadow: 0 0 10px var(--accent-glow); transition: width 1.1s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i, 0) * 120ms + 400ms); }
+        .show-el .team-bar span { width: var(--w); }
+        .team-note { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); color: var(--text-muted); font-size: 0.9rem; }
+        .team-note i { color: var(--accent); margin-right: 6px; }
+        @media (max-width: 768px) { .team-row { grid-template-columns: 1fr 30px; } .team-bar { grid-column: 1 / -1; order: 3; } .stat-num { font-size: 2.2rem; } }
+        @media (prefers-reduced-motion: reduce) { .team-bar span { width: var(--w); transition: none; } }
+
+        /* --- TEAMS (simple) --- */
+        .scale-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; text-align: center; padding-bottom: 1.4rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .scale-stat b { display: block; font-family: 'Orbitron', sans-serif; font-size: 1.9rem; color: #fff; line-height: 1.2; }
+        .scale-stat span { color: var(--text-muted); font-size: 0.85rem; }
+        .scale-teams-title { margin: 1.3rem 0 0.8rem; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); }
+        .scale-teams { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+        .scale-teams li { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); color: #fff; font-size: 0.92rem; }
+        .scale-teams li b { font-family: 'JetBrains Mono', monospace; color: var(--accent); }
+
+        /* --- SKILL ACCORDION (nested) --- */
+        .skills-accordion { align-items: start; }
+        .skills-accordion > .skill-card { height: auto; }
+        .skill-toggle { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; flex-direction: column; gap: 10px; }
+        .skill-toggle:focus-visible, .acc-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+        .skill-toggle .skill-header { margin-bottom: 0; width: 100%; border-bottom: none; padding-bottom: 0; }
+        .skill-head-text { display: flex; flex-direction: column; }
+        .skill-head-text small { color: var(--text-muted); font-size: 0.8rem; font-weight: 400; margin-top: 2px; }
+        .skill-meta { display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent); padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .chev { transition: transform 0.5s cubic-bezier(.3,1.6,.5,1), text-shadow 0.4s; }
+        .skill-meta .chev { font-size: 0.95rem; }
+        .skill-card:hover .chev { text-shadow: 0 0 12px var(--accent-glow); }
+        .acc.open > .skill-toggle .chev, .acc.open > .acc-toggle .chev { transform: rotate(180deg); }
+        .skill-card.open { border-color: rgba(255, 0, 51, 0.45); box-shadow: 0 0 28px -8px var(--accent-glow); }
+        .skill-card .skill-header i { transform: none; }
+        .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s cubic-bezier(.4,0,.2,1); }
+        .acc.open > .acc-panel { grid-template-rows: 1fr; }
+        .acc-inner { overflow: hidden; min-height: 0; }
+        .skill-card > .acc-panel > .acc-inner { padding-top: 12px; }
+        .acc-sub { margin-top: 8px; border-left: 2px solid rgba(255,0,51,0.4); padding-left: 10px; }
+        .acc-task { margin-top: 4px; border-left: 2px solid rgba(255,255,255,0.14); padding-left: 10px; }
+        .acc-toggle { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; padding: 8px 8px; border-radius: 8px; transition: background 0.25s; }
+        .acc-toggle:hover { background: rgba(255,0,51,0.09); }
+        .acc-title { display: block; color: #fff; font-weight: 600; font-size: 0.9rem; }
+        .acc-task > .acc-toggle .acc-title { font-size: 0.84rem; font-weight: 500; }
+        .acc-text small { display: block; color: var(--text-muted); font-size: 0.76rem; font-weight: 400; margin-top: 2px; line-height: 1.4; }
+        .acc-toggle .chev { color: var(--accent); font-size: 0.8rem; flex: none; }
+        .acc.open > .acc-toggle { background: rgba(255,0,51,0.07); }
+        .tool-group { padding: 8px 8px 4px; }
+        .skill-group-title { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: #fff; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .skill-group-title::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .chip { background: rgba(255, 0, 51, 0.08); border: 1px solid rgba(255, 0, 51, 0.28); color: #e5e5e5; padding: 3px 10px; border-radius: 16px; font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; opacity: 0; transform: translateY(8px) scale(0.92); transition: opacity 0.35s ease, transform 0.35s ease, background 0.25s, box-shadow 0.25s, color 0.25s; }
+        .acc.leaf.open .chip { opacity: 1; transform: none; transition-delay: calc(var(--c, 0) * 22ms + 150ms), calc(var(--c, 0) * 22ms + 150ms), 0s, 0s, 0s; }
+        .acc.leaf.open .chip:hover { background: var(--accent); color: #000; box-shadow: 0 0 14px var(--accent-glow); transform: translateY(-2px); transition-delay: 0s; }
+        .skills-tools { display: flex; justify-content: center; margin: -1.5rem 0 1.5rem; }
+        .skills-all { all: unset; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-main); border: 1px solid var(--accent); border-radius: 50px; padding: 6px 18px; display: inline-flex; gap: 8px; align-items: center; transition: all 0.3s; }
+        .skills-all:hover, .skills-all:focus-visible { background: var(--accent); color: #000; box-shadow: 0 0 20px var(--accent-glow); }
+        @media (prefers-reduced-motion: reduce) { .acc-panel { transition: none; } .chip { opacity: 1; transform: none; transition: none; } }
+
+        /* --- SPARKLES --- */
+        #sparkles { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
+        .spark { position: absolute; left: 0; top: 0; color: #ff3355; line-height: 1; text-shadow: 0 0 6px #ff0033, 0 0 14px rgba(255,0,51,0.7); will-change: transform, opacity; animation: sparkFly var(--t, 800ms) ease-out forwards; }
+        .spark.w { color: #fff; text-shadow: 0 0 6px #fff, 0 0 14px rgba(255,80,110,0.8); }
+        @keyframes sparkFly { 0% { transform: translate(var(--x), var(--y)) scale(0.2) rotate(0deg); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy))) scale(1) rotate(var(--r)); opacity: 0; } }
+        .chip:hover { animation: chipShine 0.9s ease; }
+        @keyframes chipShine { 0% { box-shadow: 0 0 0 0 rgba(255,0,51,0.7); } 100% { box-shadow: 0 0 0 12px rgba(255,0,51,0); } }
+        @media (prefers-reduced-motion: reduce), (pointer: coarse) { #sparkles { display: none; } .chip:hover { animation: none; } }
+
+        /* --- PORTAL OPEN --- */
+        .portal { position: fixed; width: 0; height: 0; pointer-events: none; z-index: 9998; }
+        .portal i { position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%) scale(0); }
+        .portal .r1 { width: 150px; height: 150px; border: 4px dotted #ffa53a; box-shadow: 0 0 18px #ff7a00, inset 0 0 18px #ff7a00; animation: portalOpen 1s cubic-bezier(.2,.9,.3,1) forwards; }
+        .portal .r2 { width: 112px; height: 112px; border: 2px dashed #ffd27a; box-shadow: 0 0 12px #ffb000; animation: portalOpen2 1s cubic-bezier(.2,.9,.3,1) forwards; }
+        .portal .core { width: 100px; height: 100px; background: radial-gradient(circle, rgba(255,122,0,0.35) 0%, rgba(255,0,51,0.18) 55%, transparent 72%); animation: portalCore 1s ease-out forwards; }
+        .portal.closing .r1, .portal.closing .r2, .portal.closing .core { animation-direction: reverse; animation-duration: 0.6s; }
+        @keyframes portalOpen { 0% { transform: translate(-50%,-50%) scale(0) rotate(0deg); opacity: 0; } 25% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(-50%,-50%) scale(1.4) rotate(300deg); opacity: 0; } }
+        @keyframes portalOpen2 { 0% { transform: translate(-50%,-50%) scale(0) rotate(0deg); opacity: 0; } 25% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(-50%,-50%) scale(1.5) rotate(-360deg); opacity: 0; } }
+        @keyframes portalCore { 0% { transform: translate(-50%,-50%) scale(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(-50%,-50%) scale(1.8); opacity: 0; } }
+        .pspark { position: absolute; left: 0; top: 0; width: 4px; height: 4px; border-radius: 50%; background: #ffb13d; box-shadow: 0 0 6px 2px #ff7a00; animation: pspark var(--t, 900ms) ease-out forwards; }
+        @keyframes pspark { 0% { transform: translate(var(--x), var(--y)) scale(1); opacity: 1; } 100% { transform: translate(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy))) scale(0.2); opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) { .portal { display: none; } }
+
+        /* --- MINI SPIDERS --- */
+        .has-spiders { position: relative; }
+        .spider { position: absolute; left: 0; top: 0; width: var(--sz, 18px); height: var(--sz, 18px); pointer-events: none; z-index: 3; will-change: transform; filter: drop-shadow(0 0 3px rgba(255,0,51,0.7)); }
+        .spider svg { width: 100%; height: 100%; overflow: visible; }
+        .spider .lg { transform-origin: 12px 12px; }
+        .spider.walking .la { animation: legWalk 0.16s ease-in-out infinite alternate; }
+        .spider.walking .lb { animation: legWalk 0.16s ease-in-out infinite alternate-reverse; }
+        @keyframes legWalk { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+        @media (prefers-reduced-motion: reduce) { .spider { display: none; } }
+
+        /* --- 3D EXTRUDED NAME --- */
+        .name-stage { position: relative; width: 100%; max-width: 1000px; height: calc(var(--ch, 90px) + 190px); margin: 0 auto 0.5rem; perspective: 1100px; }
+        .name-card { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+        .name-card h1, .name-card .nl { position: absolute; left: 0; top: 0; margin: 0; white-space: nowrap; transform: translate3d(-50%, -50%, var(--z, 0px)); }
+        .name-card .nl { font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 5rem; letter-spacing: 3px; text-transform: uppercase; line-height: 1.1; pointer-events: none; user-select: none; }
+        .name-spiders { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+        @media (prefers-reduced-motion: reduce) { .name-spiders { display: none; } }
+        @media (max-width: 768px) { .name-card .nl { font-size: 2.5rem; letter-spacing: 1px; } .name-stage { height: calc(var(--ch, 50px) + 150px); } }
+
+        /* --- HERO SPACING: keep the job title fully visible --- */
+        .hero { height: auto; min-height: 100vh; padding: 90px 1rem 50px; }
+        .name-stage { height: calc(var(--ch, 90px) + 120px); margin-bottom: 0; }
+        .typewriter { line-height: 1.6; padding-bottom: 0.25em; min-height: 1.9em; position: relative; z-index: 6; }
+        @media (max-width: 768px) { .name-stage { height: calc(var(--ch, 50px) + 90px); } .typewriter { padding-bottom: 0.3em; } }
+
+        /* --- WEB-SLINGING (active only while clicking / dragging) --- */
+        .webbed { box-shadow: 0 0 0 1px rgba(255,255,255,0.7), 0 0 26px rgba(255,255,255,0.35), 0 0 44px rgba(255,0,51,0.55) !important; cursor: grabbing !important; }
+        body.webbing, body.webbing * { user-select: none !important; -webkit-user-select: none !important; cursor: grabbing !important; }
+        #webfx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10000; }
+        @media (prefers-reduced-motion: reduce) { #webfx { display: none; } }
     </style>
 </head>
 <body>
@@ -291,8 +449,11 @@
 
     <div class="container">
         <section class="hero">
-            <h1>ASWIN KUMAR</h1>
-            <div class="typewriter">Cloud & DevOps Engineer</div>
+            <div class="name-stage" id="nameStage">
+                <div class="name-card" id="nameCard"><h1>ASWIN KUMAR</h1></div>
+                <canvas class="name-spiders" id="nameSpiders"></canvas>
+            </div>
+            <div class="typewriter">IT Infrastructure Leader | Cloud, Security &amp; DR</div>
             <div class="hero-contacts">
                 <a href="mailto:ashwinseenu577@gmail.com" class="btn-glass"><i class="fas fa-envelope"></i> Email Me</a>
                 <a href="https://linkedin.com/in/ashwin-kumar-s77/" target="_blank" class="btn-glass"><i class="fab fa-linkedin"></i> LinkedIn</a>
@@ -305,113 +466,191 @@
             <div class="glass-card hidden-el" style="text-align: center;">
                 <h2 style="margin-bottom: 1rem; color: var(--accent); font-family: 'Orbitron', sans-serif;">About Me</h2>
                 <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 800px; margin: 0 auto;">
-                    Results-driven Cloud & DevOps Engineer with over 7 years of experience in Network Operations, Infrastructure Management and Automations. 
-                    Transitioning from a strong background in network engineering to cloud automation and orchestration. 
-                    Proficient in <span style="color:var(--text-main); font-weight:bold;">AWS & GCP</span>, utilizing <span style="color:var(--text-main); font-weight:bold;">Terraform</span> for IaC and <span style="color:var(--text-main); font-weight:bold;">Ansible</span> for config management. 
-                    Skilled in <span style="color:var(--text-main); font-weight:bold;">Kubernetes</span> administration and Helm charting for efficient application delivery.
+                    IT Infrastructure leader with 8+ years, growing from network engineering and operations team lead to leading multi-cloud infrastructure and security governance for a regulated NBFC.
+                    Runs <span style="color:var(--text-main); font-weight:bold;">AWS, Oracle Cloud (OCI) &amp; GCP</span> estates, core banking <span style="color:var(--text-main); font-weight:bold;">disaster recovery</span>, audit and compliance (<span style="color:var(--text-main); font-weight:bold;">RBI, DPDPA</span>) and vendor-led delivery from SOW to production.
+                    Heads infrastructure strategy, governance, vendors and five head-office teams (16 people) supporting 8,000+ branches, leading from the front with hands-on <span style="color:var(--text-main); font-weight:bold;">Terraform</span>, <span style="color:var(--text-main); font-weight:bold;">Ansible/AWX</span>, <span style="color:var(--text-main); font-weight:bold;">Kubernetes</span> and <span style="color:var(--text-main); font-weight:bold;">Oracle RAC</span> depth.
                 </p>
+            </div>
+        </section>
+
+        <section id="leadership">
+            <h2 class="section-title hidden-el">Leadership &amp; Responsibilities</h2>
+            <div class="skills-grid">
+
+                <div class="glass-card hidden-el" style="transition-delay: 100ms;">
+                    <div class="skill-header">
+                        <i class="fas fa-chess-knight"></i>
+                        <h3>Infrastructure Strategy &amp; Operations</h3>
+                    </div>
+                    <ul class="skill-list">
+                        <li style="--i:0;"><span class="icon-box"><i class="fas fa-map"></i></span> Multi-cloud roadmap across AWS, OCI and GCP</li>
+                        <li style="--i:1;"><span class="icon-box"><i class="fas fa-tachometer-alt"></i></span> SLA/KPI ownership and high availability</li>
+                        <li style="--i:2;"><span class="icon-box"><i class="fas fa-fire-extinguisher"></i></span> Incident, problem and RCA management</li>
+                        <li style="--i:3;"><span class="icon-box"><i class="fas fa-coins"></i></span> Capacity planning and OPEX optimisation</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card hidden-el" style="transition-delay: 200ms;">
+                    <div class="skill-header">
+                        <i class="fas fa-handshake"></i>
+                        <h3>Programme &amp; Vendor Delivery</h3>
+                    </div>
+                    <ul class="skill-list">
+                        <li style="--i:0;"><span class="icon-box"><i class="fas fa-route"></i></span> Scoping to SOW, UAT, Prod and handover</li>
+                        <li style="--i:1;"><span class="icon-box"><i class="fas fa-sitemap"></i></span> RACI, risk, change and release governance</li>
+                        <li style="--i:2;"><span class="icon-box"><i class="fas fa-file-signature"></i></span> Proposal evaluation, scope and billing control</li>
+                        <li style="--i:3;"><span class="icon-box"><i class="fas fa-file-contract"></i></span> Managed services contract governance</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card hidden-el" style="transition-delay: 300ms;">
+                    <div class="skill-header">
+                        <i class="fas fa-life-ring"></i>
+                        <h3>DR, Backup &amp; Continuity</h3>
+                    </div>
+                    <ul class="skill-list">
+                        <li style="--i:0;"><span class="icon-box"><i class="fas fa-sync"></i></span> Core banking Full Stack DR, Mumbai to Hyderabad</li>
+                        <li style="--i:1;"><span class="icon-box"><i class="fas fa-stopwatch"></i></span> RPO/RTO design, 8-year retention, PITR</li>
+                        <li style="--i:2;"><span class="icon-box"><i class="fas fa-tools"></i></span> Quarterly Oracle RAC patching governance</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card hidden-el" style="transition-delay: 100ms;">
+                    <div class="skill-header">
+                        <i class="fas fa-landmark"></i>
+                        <h3>Security Governance &amp; Compliance</h3>
+                    </div>
+                    <ul class="skill-list">
+                        <li style="--i:0;"><span class="icon-box"><i class="fas fa-balance-scale"></i></span> RBI IT framework and DPDPA compliance</li>
+                        <li style="--i:1;"><span class="icon-box"><i class="fas fa-clipboard-check"></i></span> Audit and VAPT remediation closure</li>
+                        <li style="--i:2;"><span class="icon-box"><i class="fas fa-id-badge"></i></span> IAM and privileged access reviews</li>
+                        <li style="--i:3;"><span class="icon-box"><i class="fas fa-user-tie"></i></span> Reporting to the CISO and auditors</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card hidden-el" style="transition-delay: 200ms;">
+                    <div class="skill-header">
+                        <i class="fas fa-satellite-dish"></i>
+                        <h3>Security Operations</h3>
+                    </div>
+                    <ul class="skill-list">
+                        <li style="--i:0;"><span class="icon-box"><i class="fas fa-eye"></i></span> SOC and SIEM integration (Google SecOps, BindPlane)</li>
+                        <li style="--i:1;"><span class="icon-box"><i class="fas fa-robot"></i></span> Active-defence playbooks designed and mapped to MITRE ATT&amp;CK</li>
+                        <li style="--i:2;"><span class="icon-box"><i class="fas fa-shield-virus"></i></span> Endpoint and log-coverage monitoring</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card hidden-el" style="transition-delay: 300ms;">
+                    <div class="skill-header">
+                        <i class="fas fa-book-open"></i>
+                        <h3>Process &amp; Capability Building</h3>
+                    </div>
+                    <ul class="skill-list">
+                        <li style="--i:0;"><span class="icon-box"><i class="fas fa-book"></i></span> SOP and ITSM standardisation</li>
+                        <li style="--i:1;"><span class="icon-box"><i class="fas fa-chalkboard-teacher"></i></span> Mentoring and capability building</li>
+                        <li style="--i:2;"><span class="icon-box"><i class="fas fa-calculator"></i></span> Branch-support capacity planning</li>
+                    </ul>
+                </div>
             </div>
         </section>
 
         <section id="skills">
             <h2 class="section-title hidden-el">Technical Ecosystem</h2>
-            <div class="skills-grid">
-                
-                <div class="glass-card hidden-el" style="transition-delay: 100ms;">
-                    <div class="skill-header">
-                        <i class="fas fa-cloud"></i>
-                        <h3>Cloud Infrastructure</h3>
-                    </div>
-                    <ul class="skill-list">
-                        <li><span class="icon-box"><i class="fab fa-aws"></i></span> AWS (EC2, VPC, S3, IAM)</li>
-                        <li><span class="icon-box"><i class="fab fa-google"></i></span> GCP (Compute, GKE)</li>
-                    </ul>
-                </div>
+            <div class="skills-tools">
+                <button type="button" class="skills-all" id="skillsAll"><i class="fas fa-angles-down"></i> <span>Expand all</span></button>
+            </div>
+            <div class="skills-grid skills-accordion">
 
-                <div class="glass-card hidden-el" style="transition-delay: 200ms;">
-                    <div class="skill-header">
-                        <i class="fas fa-dharmachakra"></i>
-                        <h3>Orchestration & Containers</h3>
-                    </div>
-                    <ul class="skill-list">
-                        <li><span class="icon-box"><i class="fas fa-dharmachakra"></i></span> Kubernetes (K8s)</li>
-                        <li><span class="icon-box"><i class="fas fa-ship"></i></span> Helm Charts</li>
-                        <li><span class="icon-box"><i class="fab fa-docker"></i></span> Docker</li>
-                    </ul>
+                <div class="glass-card skill-card acc hidden-el" style="transition-delay: 100ms;">
+                    <button class="skill-toggle" type="button" aria-expanded="false" aria-controls="acc18">
+                        <span class="skill-header">
+                            <i class="fas fa-cloud"></i>
+                            <span class="skill-head-text"><h3>Cloud Infrastructure</h3><small>AWS · Oracle Cloud · GCP · multi-cloud governance</small></span>
+                        </span>
+                        <span class="skill-meta">4 areas &middot; 67 tools <i class="fas fa-chevron-down chev"></i></span>
+                    </button>
+                    <div class="acc-panel" id="acc18"><div class="acc-inner"><div class="acc acc-sub"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc6"><span class="acc-text"><span class="acc-title">Amazon Web Services</span><small>Primary production estate, multi-account and multi-region</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc6"><div class="acc-inner"><div class="acc acc-task leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc1"><span class="acc-text"><span class="acc-title">Compute &amp; Containers</span><small>Own hosting, scaling and container platforms for production and enterprise workloads</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc1"><div class="acc-inner"><div class="tool-group"><div class="skill-group-title">Compute</div><div class="chips"><span class="chip" style="--c:0;">EC2</span><span class="chip" style="--c:1;">Auto Scaling</span><span class="chip" style="--c:2;">Lightsail</span></div></div><div class="tool-group"><div class="skill-group-title">Containers</div><div class="chips"><span class="chip" style="--c:3;">ECS/Fargate</span><span class="chip" style="--c:4;">EKS</span></div></div></div></div></div><div class="acc acc-task leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc2"><span class="acc-text"><span class="acc-title">Network &amp; Edge</span><small>Design VPC topology, DNS, load balancing and traffic entry points</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc2"><div class="acc-inner"><div class="tool-group"><div class="skill-group-title">Connectivity</div><div class="chips"><span class="chip" style="--c:0;">VPC</span><span class="chip" style="--c:1;">Route53</span><span class="chip" style="--c:2;">Transit Gateway</span></div></div><div class="tool-group"><div class="skill-group-title">Traffic and TLS</div><div class="chips"><span class="chip" style="--c:3;">ALB + ACM TLS</span><span class="chip" style="--c:4;">WAF</span><span class="chip" style="--c:5;">Network Firewall</span><span class="chip" style="--c:6;">Security Groups</span></div></div></div></div></div><div class="acc acc-task leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc3"><span class="acc-text"><span class="acc-title">Data &amp; Storage</span><small>Govern data stores, retention and recoverability</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc3"><div class="acc-inner"><div class="tool-group"><div class="skill-group-title">Object and block storage</div><div class="chips"><span class="chip" style="--c:0;">S3</span><span class="chip" style="--c:1;">EBS</span><span class="chip" style="--c:2;">EFS</span></div></div><div class="tool-group"><div class="skill-group-title">Databases and warehouse</div><div class="chips"><span class="chip" style="--c:3;">RDS PostgreSQL Multi-AZ</span><span class="chip" style="--c:4;">DynamoDB</span><span class="chip" style="--c:5;">Redshift</span></div></div></div></div></div><div class="acc acc-task leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc4"><span class="acc-text"><span class="acc-title">Automation &amp; Monitoring</span><small>Drive event-driven operations, alerting and key hygiene</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc4"><div class="acc-inner"><div class="tool-group"><div class="skill-group-title">Event-driven</div><div class="chips"><span class="chip" style="--c:0;">Lambda</span><span class="chip" style="--c:1;">EventBridge</span><span class="chip" style="--c:2;">SNS</span></div></div><div class="tool-group"><div class="skill-group-title">Operations</div><div class="chips"><span class="chip" style="--c:3;">SSM</span><span class="chip" style="--c:4;">CloudWatch</span><span class="chip" style="--c:5;">IAM key rotation</span></div></div></div></div></div><div class="acc acc-task leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc5"><span class="acc-text"><span class="acc-title">Account Governance &amp; Security</span><small>Enforce guardrails across the multi-account, multi-region estate</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc5"><div class="acc-inner"><div class="tool-group"><div class="skill-group-title">Guardrails</div><div class="chips"><span class="chip" style="--c:0;">Multi-account, multi-region</span><span class="chip" style="--c:1;">IAM hardening</span></div></div><div class="tool-group"><div class="skill-group-title">Detection</div><div class="chips"><span class="chip" style="--c:2;">GuardDuty</span><span class="chip" style="--c:3;">Security Hub</span><span class="chip" style="--c:4;">SSM integrity checks</span></div></div></div></div></div></div></div></div><div class="acc acc-sub"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc11"><span class="acc-text"><span class="acc-title">Oracle Cloud (OCI)</span><small>Core banking platform: Oracle 19c RAC, backup and DR</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc11"><div class="acc-inner"><div class="acc acc-task leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc7"><span class="acc-text"><span class="acc-title">Compartments &amp; Network</span><small>Design tenancy structure and network topology</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc7"><div class="acc-inner"><div class="tool-group"><div class="skill-group-title">Tenancy</div><div class="chips"><span class="chip" style="--c:0;">Compartments</span></div></div><div class="tool-group"><div class="skill-group-title">Network</div><div class="chips"><span class="chip" style="--c:1;">VCN</span><span class="chip" style="--c:2;">Route tables</span><span class="chip" style="--c:3;">Internet gateways</span><span class="chip" style="--c:4;">Security lists</span></div></div></div></div></div><div class="acc acc-task leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc8"><span class="acc-text"><span class="acc-title">Database Platform</span><small>Run Oracle 19c RAC supporting core banking</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc8"><div class="acc-inner"><div class="tool-group"><div class="skill-group-title">Database</div><div class="chips"><span class="chip" style="--c:0;">Base Database (RAC)</span><span class="chip" style="--c:1;">Quarterly RU patching</span></div></div><div class="tool-group"><div class="skill-group-title">Protection</div><div class="chips"><span class="chip" style="--c:2;">Data Safe</span><span class="chip" style="--c:3;">RMAN</span></div></div></div></div></div><div class="acc acc-task leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc9"><span class="acc-text"><span class="acc-title">Backup &amp; Recovery</span><small>Keep backups recoverable and retention-compliant</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc9"><div class="acc-inner"><div class="tool-group"><div class="skill-group-title">Backup</div><div class="chips"><span class="chip" style="--c:0;">Autonomous Recovery Service</span><span class="chip" style="--c:1;">Commvault</span></div></div><div class="tool-group"><div class="skill-group-title">Retention</div><div class="chips"><span class="chip" style="--c:2;">Object Storage</span><span class="chip" style="--c:3;">Long-term retention (8.5 yrs)</span><span class="chip" style="--c:4;">PITR</span></div></div></div></div></div><div class="acc acc-task leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc10"><span class="acc-text"><span class="acc-title">Disaster Recovery</span><small>Own Mumbai-to-Hyderabad continuity design and test cycles</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc10"><div class="acc-inner"><div class="tool-group"><div class="skill-group-title">Orchestration</div><div class="chips"><span class="chip" style="--c:0;">Full Stack DR</span></div></div><div class="tool-group"><div class="skill-group-title">Objectives</div><div class="chips"><span class="chip" style="--c:1;">RPO / RTO design</span><span class="chip" style="--c:2;">Restore testing</span></div></div></div></div></div></div></div></div><div class="acc acc-sub"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc16"><span class="acc-text"><span class="acc-title">Google Cloud (GCP)</span><small>Landing zone and analytics platform</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc16"><div class="acc-inner"><div class="acc acc-task leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc12"><span class="acc-text"><span class="acc-title">Landing Zone &amp; Governance</span><small>Set the organisation structure, policies and shared network foundation</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc12"><div class="acc-inner"><div class="tool-group"><div class="skill-group-title">Foundation</div><div class="chips"><span class="chip" style="--c:0;">Shared VPC landing zone</span><span class="chip" style="--c:1;">Organisation policies</span></div></div><div class="tool-group"><div class="skill-group-title">Identity</div><div class="chips"><span class="chip" style="--c:2;">Cloud Identity SSO + 2SV</span></div></div></div></div></div><div class="acc acc-task leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc13"><span class="acc-text"><span class="acc-title">Compute, Storage &amp; Analytics</span><small>Provision workloads and the BigQuery data platform</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc13"><div class="acc-inner"><div class="tool-group"><div class="skill-group-title">Compute</div><div class="chips"><span class="chip" style="--c:0;">Compute Engine</span><span class="chip" style="--c:1;">Load Balancing</span></div></div><div class="tool-group"><div class="skill-group-title">Data</div><div class="chips"><span class="chip" style="--c:2;">Cloud Storage</span><span class="chip" style="--c:3;">BigQuery</span></div></div></div></div></div><div class="acc acc-task leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc14"><span class="acc-text"><span class="acc-title">Connectivity</span><small>Design private access, DNS and egress</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc14"><div class="acc-inner"><div class="tool-group"><div class="skill-group-title">Private access</div><div class="chips"><span class="chip" style="--c:0;">HA Cloud VPN + BGP</span><span class="chip" style="--c:1;">Private Service Connect</span></div></div><div class="tool-group"><div class="skill-group-title">Name and egress</div><div class="chips"><span class="chip" style="--c:2;">Cloud DNS</span><span class="chip" style="--c:3;">Cloud NAT</span></div></div></div></div></div><div class="acc acc-task leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc15"><span class="acc-text"><span class="acc-title">Security &amp; Observability</span><small>Apply encryption, posture management and monitoring</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc15"><div class="acc-inner"><div class="tool-group"><div class="skill-group-title">Protection</div><div class="chips"><span class="chip" style="--c:0;">Cloud KMS (CMEK)</span><span class="chip" style="--c:1;">Security Command Center</span><span class="chip" style="--c:2;">Identity-Aware Proxy</span></div></div><div class="tool-group"><div class="skill-group-title">Visibility</div><div class="chips"><span class="chip" style="--c:3;">Cloud Logging</span><span class="chip" style="--c:4;">Cloud Monitoring</span></div></div></div></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc17"><span class="acc-text"><span class="acc-title">Multi-cloud</span><small>Govern design, connectivity, backup and cost across AWS, OCI and GCP</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc17"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">Governance and landing zone design</span><span class="chip" style="--c:1;">Cross-cloud connectivity</span><span class="chip" style="--c:2;">Cross-cloud backup</span><span class="chip" style="--c:3;">Migration and DR feasibility</span><span class="chip" style="--c:4;">Cost modelling</span></div></div></div></div></div></div></div>
                 </div>
-
-                <div class="glass-card hidden-el" style="transition-delay: 300ms;">
-                    <div class="skill-header">
-                        <i class="fas fa-code-branch"></i>
-                        <h3>IaC & Config Mgmt</h3>
-                    </div>
-                    <ul class="skill-list">
-                        <li><span class="icon-box"><i class="fas fa-cubes"></i></span> Terraform</li>
-                        <li><span class="icon-box"><i class="fas fa-terminal"></i></span> Ansible</li>
-                        <li><span class="icon-box"><i class="fas fa-box-open"></i></span> Packer</li>
-                        <li><span class="icon-box"><i class="fas fa-file-code"></i></span> CloudFormation</li>
-                    </ul>
+                <div class="glass-card skill-card acc hidden-el" style="transition-delay: 200ms;">
+                    <button class="skill-toggle" type="button" aria-expanded="false" aria-controls="acc24">
+                        <span class="skill-header">
+                            <i class="fas fa-shield-alt"></i>
+                            <span class="skill-head-text"><h3>Security Engineering &amp; Operations</h3><small>Cloud, endpoint, application, identity and detection</small></span>
+                        </span>
+                        <span class="skill-meta">5 areas &middot; 28 tools <i class="fas fa-chevron-down chev"></i></span>
+                    </button>
+                    <div class="acc-panel" id="acc24"><div class="acc-inner"><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc19"><span class="acc-text"><span class="acc-title">Cloud security</span><small>Own cloud threat detection, firewalling and policy hardening</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc19"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">GuardDuty</span><span class="chip" style="--c:1;">Security Hub</span><span class="chip" style="--c:2;">Network Firewall</span><span class="chip" style="--c:3;">WAF rule design</span><span class="chip" style="--c:4;">IAM hardening</span><span class="chip" style="--c:5;">SSM integrity checks</span><span class="chip" style="--c:6;">TAXII/STIX threat intel</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc20"><span class="acc-text"><span class="acc-title">Detection &amp; response</span><small>Run SOC-facing log collection and incident workflows with the SOC vendor</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc20"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">Google SecOps (SIEM)</span><span class="chip" style="--c:1;">BindPlane log collection</span><span class="chip" style="--c:2;">SOC blocklist enforcement</span><span class="chip" style="--c:3;">Incident handling</span><span class="chip" style="--c:4;">Log-ingestion optimisation</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc21"><span class="acc-text"><span class="acc-title">Endpoint &amp; vulnerability</span><small>Govern agent coverage, scanning and remediation tracking</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc21"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">CrowdStrike</span><span class="chip" style="--c:1;">Trend Micro</span><span class="chip" style="--c:2;">SecPod</span><span class="chip" style="--c:3;">Tenable / Nessus</span><span class="chip" style="--c:4;">Agent-coverage monitoring</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc22"><span class="acc-text"><span class="acc-title">Infrastructure hardening</span><small>Define baselines for network, OS, database and certificates</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc22"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">Firewall and VPN architecture</span><span class="chip" style="--c:1;">PKI: EasyRSA, orapki, openssl, keytool</span><span class="chip" style="--c:2;">OS and DB hardening (STIG)</span><span class="chip" style="--c:3;">Patch governance</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc23"><span class="acc-text"><span class="acc-title">Application, data &amp; identity</span><small>Lead API, data-protection and privileged-access controls</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc23"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">OWASP API Top 10</span><span class="chip" style="--c:1;">Data discovery and masking</span><span class="chip" style="--c:2;">Consent management</span><span class="chip" style="--c:3;">DSPM</span><span class="chip" style="--c:4;">Encryption controls</span><span class="chip" style="--c:5;">Privileged access</span><span class="chip" style="--c:6;">Microsoft 365 / Teams impersonation response</span></div></div></div></div></div></div></div>
                 </div>
-
-                <div class="glass-card hidden-el" style="transition-delay: 400ms;">
-                    <div class="skill-header">
-                        <i class="fas fa-sync-alt"></i>
-                        <h3>CI/CD & Automation</h3>
-                    </div>
-                    <ul class="skill-list">
-                        <li><span class="icon-box"><i class="fab fa-jenkins"></i></span> Jenkins</li>
-                        <li><span class="icon-box"><i class="fab fa-github"></i></span> GitHub Actions</li>
-                        <li><span class="icon-box"><i class="fas fa-project-diagram"></i></span> ArgoCD (GitOps)</li>
-                        <li><span class="icon-box"><i class="fas fa-search-dollar"></i></span> SonarQube</li>
-                    </ul>
+                <div class="glass-card skill-card acc hidden-el" style="transition-delay: 300ms;">
+                    <button class="skill-toggle" type="button" aria-expanded="false" aria-controls="acc29">
+                        <span class="skill-header">
+                            <i class="fas fa-balance-scale"></i>
+                            <span class="skill-head-text"><h3>Governance, Risk &amp; Compliance</h3><small>RBI, DPDPA, audit assurance and access governance</small></span>
+                        </span>
+                        <span class="skill-meta">4 areas &middot; 15 tools <i class="fas fa-chevron-down chev"></i></span>
+                    </button>
+                    <div class="acc-panel" id="acc29"><div class="acc-inner"><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc25"><span class="acc-text"><span class="acc-title">Regulatory frameworks</span><small>Map controls to RBI, DPDPA and MITRE ATT&amp;CK</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc25"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">RBI IT framework</span><span class="chip" style="--c:1;">DPDPA</span><span class="chip" style="--c:2;">MITRE ATT&amp;CK mapping</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc26"><span class="acc-text"><span class="acc-title">Audit &amp; assurance</span><small>Drive audit and VAPT findings to closure with auditors and vendors</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc26"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">Configuration-audit remediation</span><span class="chip" style="--c:1;">VAPT closure</span><span class="chip" style="--c:2;">Internal audit support</span><span class="chip" style="--c:3;">Statutory audit support</span><span class="chip" style="--c:4;">Risk assessment</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc27"><span class="acc-text"><span class="acc-title">Access governance</span><small>Run periodic user and privileged access reviews</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc27"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">All-user access reviews</span><span class="chip" style="--c:1;">Privileged access reviews</span><span class="chip" style="--c:2;">AWS + OCI IAM review framework</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc28"><span class="acc-text"><span class="acc-title">Delivery governance</span><small>Keep changes, releases and vendor work accountable</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc28"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">RACI</span><span class="chip" style="--c:1;">Change control</span><span class="chip" style="--c:2;">Release governance</span><span class="chip" style="--c:3;">SOW and vendor accountability</span></div></div></div></div></div></div></div>
                 </div>
-
-                <div class="glass-card hidden-el" style="transition-delay: 100ms;">
-                    <div class="skill-header">
-                        <i class="fas fa-chart-line"></i>
-                        <h3>Observability & Logging</h3>
-                    </div>
-                    <ul class="skill-list">
-                        <li><span class="icon-box"><i class="fas fa-fire"></i></span> Prometheus & Grafana</li>
-                        <li><span class="icon-box"><i class="fas fa-search"></i></span> ELK Stack (Elastic, Kibana)</li>
-                        <li><span class="icon-box"><i class="fas fa-eye"></i></span> Splunk & CloudWatch</li>
-                    </ul>
+                <div class="glass-card skill-card acc hidden-el" style="transition-delay: 100ms;">
+                    <button class="skill-toggle" type="button" aria-expanded="false" aria-controls="acc34">
+                        <span class="skill-header">
+                            <i class="fas fa-database"></i>
+                            <span class="skill-head-text"><h3>DR, Backup &amp; Databases</h3><small>Core banking continuity, Oracle RAC and retention</small></span>
+                        </span>
+                        <span class="skill-meta">4 areas &middot; 20 tools <i class="fas fa-chevron-down chev"></i></span>
+                    </button>
+                    <div class="acc-panel" id="acc34"><div class="acc-inner"><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc30"><span class="acc-text"><span class="acc-title">Disaster recovery</span><small>Own continuity design and test cycles for core banking</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc30"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">Full Stack DR (Mumbai to Hyderabad)</span><span class="chip" style="--c:1;">BCP planning</span><span class="chip" style="--c:2;">RPO / RTO design</span><span class="chip" style="--c:3;">Restore testing</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc31"><span class="acc-text"><span class="acc-title">Oracle database</span><small>Govern 19c RAC operations, patching and auditing</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc31"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">19c RAC (CDB/PDB)</span><span class="chip" style="--c:1;">RMAN</span><span class="chip" style="--c:2;">Data Guard</span><span class="chip" style="--c:3;">GoldenGate</span><span class="chip" style="--c:4;">Quarterly RU patching</span><span class="chip" style="--c:5;">Data Safe auditing</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc32"><span class="acc-text"><span class="acc-title">Backup &amp; retention</span><small>Ensure backups are recoverable and retention-compliant</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc32"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">Autonomous Recovery Service</span><span class="chip" style="--c:1;">Commvault</span><span class="chip" style="--c:2;">Arcserve</span><span class="chip" style="--c:3;">Long-term retention (8.5 yrs)</span><span class="chip" style="--c:4;">PITR</span><span class="chip" style="--c:5;">Cross-cloud RMAN copy to S3</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc33"><span class="acc-text"><span class="acc-title">Managed data services</span><small>Oversee managed database and warehouse platforms</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc33"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">RDS PostgreSQL Multi-AZ</span><span class="chip" style="--c:1;">DynamoDB</span><span class="chip" style="--c:2;">Redshift</span><span class="chip" style="--c:3;">BigQuery</span></div></div></div></div></div></div></div>
                 </div>
-
-                <div class="glass-card hidden-el" style="transition-delay: 200ms;">
-                    <div class="skill-header">
-                        <i class="fas fa-shield-alt"></i>
-                        <h3>Cloud Net & Security</h3>
-                    </div>
-                    <ul class="skill-list">
-                        <li><span class="icon-box"><i class="fas fa-network-wired"></i></span> Route53, VPC, VPN</li>
-                        <li><span class="icon-box"><i class="fas fa-lock"></i></span> AWS WAF, Security Groups</li>
-                        <li><span class="icon-box"><i class="fas fa-server"></i></span> Nginx (Ingress/LB)</li>
-                        <li><span class="icon-box"><i class="fas fa-key"></i></span> SSL/TLS</li>
-                    </ul>
+                <div class="glass-card skill-card acc hidden-el" style="transition-delay: 200ms;">
+                    <button class="skill-toggle" type="button" aria-expanded="false" aria-controls="acc39">
+                        <span class="skill-header">
+                            <i class="fas fa-code-branch"></i>
+                            <span class="skill-head-text"><h3>Infrastructure as Code &amp; Automation</h3><small>Terraform, CloudFormation, Ansible/AWX and scripting</small></span>
+                        </span>
+                        <span class="skill-meta">4 areas &middot; 23 tools <i class="fas fa-chevron-down chev"></i></span>
+                    </button>
+                    <div class="acc-panel" id="acc39"><div class="acc-inner"><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc35"><span class="acc-text"><span class="acc-title">Provisioning</span><small>Standardise repeatable, drift-checked infrastructure builds</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc35"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">Terraform (modular, multi-cloud)</span><span class="chip" style="--c:1;">S3 remote state + DynamoDB locking</span><span class="chip" style="--c:2;">CloudFormation</span><span class="chip" style="--c:3;">Change Sets</span><span class="chip" style="--c:4;">Drift Detection</span><span class="chip" style="--c:5;">Packer</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc36"><span class="acc-text"><span class="acc-title">Configuration management</span><small>Automate server configuration through AWX</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc36"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">Ansible</span><span class="chip" style="--c:1;">AWX</span><span class="chip" style="--c:2;">Playbooks and roles</span><span class="chip" style="--c:3;">Handlers</span><span class="chip" style="--c:4;">Dynamic inventory</span><span class="chip" style="--c:5;">Bootstrap automation</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc37"><span class="acc-text"><span class="acc-title">Scripting &amp; languages</span><small>Build tooling and automation glue</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc37"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">Python</span><span class="chip" style="--c:1;">Bash</span><span class="chip" style="--c:2;">YAML</span><span class="chip" style="--c:3;">HCL</span><span class="chip" style="--c:4;">SQL</span><span class="chip" style="--c:5;">C++</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc38"><span class="acc-text"><span class="acc-title">Serverless automation</span><small>Design event-driven operational and security automation</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc38"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">Lambda</span><span class="chip" style="--c:1;">EventBridge</span><span class="chip" style="--c:2;">SNS</span><span class="chip" style="--c:3;">IAM key rotation</span><span class="chip" style="--c:4;">Blocklist enforcement design</span></div></div></div></div></div></div></div>
                 </div>
-
-                <div class="glass-card hidden-el" style="transition-delay: 300ms;">
-                    <div class="skill-header">
-                        <i class="fas fa-database"></i>
-                        <h3>Databases & Data</h3>
-                    </div>
-                    <ul class="skill-list">
-                        <li><span class="icon-box"><i class="fas fa-database"></i></span> RDS (SQL) & DynamoDB</li>
-                        <li><span class="icon-box"><i class="fas fa-hdd"></i></span> S3 Object Storage</li>
-                        <li><span class="icon-box"><i class="fas fa-envelope-open-text"></i></span> Kafka (Messaging)</li>
-                        <li><span class="icon-box"><i class="fab fa-linux"></i></span> RHEL, Ubuntu, CentOS</li>
-                    </ul>
+                <div class="glass-card skill-card acc hidden-el" style="transition-delay: 300ms;">
+                    <button class="skill-toggle" type="button" aria-expanded="false" aria-controls="acc44">
+                        <span class="skill-header">
+                            <i class="fas fa-dharmachakra"></i>
+                            <span class="skill-head-text"><h3>Containers &amp; CI/CD</h3><small>Kubernetes on EKS, Helm, Docker and delivery pipelines</small></span>
+                        </span>
+                        <span class="skill-meta">4 areas &middot; 17 tools <i class="fas fa-chevron-down chev"></i></span>
+                    </button>
+                    <div class="acc-panel" id="acc44"><div class="acc-inner"><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc40"><span class="acc-text"><span class="acc-title">Kubernetes (EKS)</span><small>Operate stateful and scalable workloads on EKS</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc40"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">Deployments</span><span class="chip" style="--c:1;">StatefulSets + volumeClaimTemplates</span><span class="chip" style="--c:2;">DaemonSets</span><span class="chip" style="--c:3;">HPA on custom metrics</span><span class="chip" style="--c:4;">Topology Spread Constraints</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc41"><span class="acc-text"><span class="acc-title">Packaging &amp; images</span><small>Standardise how applications are packaged and shipped</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc41"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">Helm multi-tier charts</span><span class="chip" style="--c:1;">Docker</span><span class="chip" style="--c:2;">Non-root images</span><span class="chip" style="--c:3;">Gunicorn</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc42"><span class="acc-text"><span class="acc-title">CI/CD &amp; source control</span><small>Govern build, scan and release pipelines</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc42"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">Jenkins</span><span class="chip" style="--c:1;">GitHub Actions</span><span class="chip" style="--c:2;">ArgoCD (GitOps)</span><span class="chip" style="--c:3;">SonarQube</span><span class="chip" style="--c:4;">Git</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc43"><span class="acc-text"><span class="acc-title">Platform services</span><small>Support messaging, ingress and log forwarding</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc43"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">Kafka</span><span class="chip" style="--c:1;">Nginx ingress / LB</span><span class="chip" style="--c:2;">Splunk forwarders</span></div></div></div></div></div></div></div>
                 </div>
-
-                <div class="glass-card lang-bar hidden-el" style="transition-delay: 400ms;">
-                    <div class="lang-item"><i class="fab fa-python"></i> Python</div>
-                    <div class="lang-item"><i class="fas fa-terminal"></i> Bash</div>
-                    <div class="lang-item"><i class="fas fa-code"></i> HCL</div>
-                    <div class="lang-item"><i class="fas fa-table"></i> SQL</div>
-                    <div class="lang-item"><i class="fas fa-file-code"></i> YAML</div>
+                <div class="glass-card skill-card acc hidden-el" style="transition-delay: 100ms;">
+                    <button class="skill-toggle" type="button" aria-expanded="false" aria-controls="acc49">
+                        <span class="skill-header">
+                            <i class="fas fa-network-wired"></i>
+                            <span class="skill-head-text"><h3>Networking</h3><small>Routing, VPN, cloud networking and edge security</small></span>
+                        </span>
+                        <span class="skill-meta">4 areas &middot; 22 tools <i class="fas fa-chevron-down chev"></i></span>
+                    </button>
+                    <div class="acc-panel" id="acc49"><div class="acc-inner"><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc45"><span class="acc-text"><span class="acc-title">Core networking</span><small>Maintain routing, DNS and TLS fundamentals</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc45"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">TCP/IP</span><span class="chip" style="--c:1;">DNS</span><span class="chip" style="--c:2;">SSL/TLS</span><span class="chip" style="--c:3;">Static routing</span><span class="chip" style="--c:4;">BGP</span><span class="chip" style="--c:5;">OSPF</span><span class="chip" style="--c:6;">Load balancing</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc46"><span class="acc-text"><span class="acc-title">VPN &amp; connectivity</span><small>Design secure remote and site-to-site access</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc46"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">OpenVPN + EasyRSA</span><span class="chip" style="--c:1;">HA Site-to-Site VPN</span><span class="chip" style="--c:2;">Transit Gateway</span><span class="chip" style="--c:3;">Private Service Connect</span><span class="chip" style="--c:4;">DNS cutover planning</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc47"><span class="acc-text"><span class="acc-title">Cloud networking</span><small>Design VPC and VCN topology across clouds</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc47"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">VPC / VCN design</span><span class="chip" style="--c:1;">Route53</span><span class="chip" style="--c:2;">Cloud DNS</span><span class="chip" style="--c:3;">Cloud NAT</span><span class="chip" style="--c:4;">Internet gateways</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc48"><span class="acc-text"><span class="acc-title">Firewalls &amp; edge</span><small>Control traffic with firewalls, WAF and routing</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc48"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">Network Firewall</span><span class="chip" style="--c:1;">WAF</span><span class="chip" style="--c:2;">Security Groups</span><span class="chip" style="--c:3;">Security lists</span><span class="chip" style="--c:4;">OCI firewall routing</span></div></div></div></div></div></div></div>
                 </div>
-
+                <div class="glass-card skill-card acc hidden-el" style="transition-delay: 200ms;">
+                    <button class="skill-toggle" type="button" aria-expanded="false" aria-controls="acc53">
+                        <span class="skill-header">
+                            <i class="fas fa-chart-line"></i>
+                            <span class="skill-head-text"><h3>Observability &amp; Monitoring</h3><small>Metrics, logs and diagnostics</small></span>
+                        </span>
+                        <span class="skill-meta">3 areas &middot; 12 tools <i class="fas fa-chevron-down chev"></i></span>
+                    </button>
+                    <div class="acc-panel" id="acc53"><div class="acc-inner"><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc50"><span class="acc-text"><span class="acc-title">Metrics &amp; dashboards</span><small>Keep infrastructure health visible</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc50"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">Prometheus</span><span class="chip" style="--c:1;">Grafana</span><span class="chip" style="--c:2;">Zabbix</span><span class="chip" style="--c:3;">CloudWatch</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc51"><span class="acc-text"><span class="acc-title">Logs &amp; SIEM health</span><small>Make sure logs reach the SIEM reliably</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc51"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">ELK Stack</span><span class="chip" style="--c:1;">Splunk</span><span class="chip" style="--c:2;">Cloud Logging</span><span class="chip" style="--c:3;">BindPlane silence alerts</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc52"><span class="acc-text"><span class="acc-title">Diagnostics</span><small>Troubleshoot network and database growth issues</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc52"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">Wireshark</span><span class="chip" style="--c:1;">Nmap</span><span class="chip" style="--c:2;">RAC growth monitor</span><span class="chip" style="--c:3;">OCI CLI checklists</span></div></div></div></div></div></div></div>
+                </div>
+                <div class="glass-card skill-card acc hidden-el" style="transition-delay: 300ms;">
+                    <button class="skill-toggle" type="button" aria-expanded="false" aria-controls="acc56">
+                        <span class="skill-header">
+                            <i class="fas fa-server"></i>
+                            <span class="skill-head-text"><h3>Platforms &amp; Operating Systems</h3><small>Linux, middleware and core banking stack</small></span>
+                        </span>
+                        <span class="skill-meta">2 areas &middot; 8 tools <i class="fas fa-chevron-down chev"></i></span>
+                    </button>
+                    <div class="acc-panel" id="acc56"><div class="acc-inner"><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc54"><span class="acc-text"><span class="acc-title">Operating systems</span><small>Administer the Linux estate</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc54"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">RHEL</span><span class="chip" style="--c:1;">Ubuntu</span><span class="chip" style="--c:2;">CentOS</span><span class="chip" style="--c:3;">Linux administration</span></div></div></div></div></div><div class="acc acc-sub leaf"><button class="acc-toggle" type="button" aria-expanded="false" aria-controls="acc55"><span class="acc-text"><span class="acc-title">Middleware &amp; apps</span><small>Support the core banking application stack</small></span><i class="fas fa-chevron-down chev"></i></button><div class="acc-panel" id="acc55"><div class="acc-inner"><div class="tool-group"><div class="chips"><span class="chip" style="--c:0;">WebLogic</span><span class="chip" style="--c:1;">Oracle Flexcube (core banking)</span><span class="chip" style="--c:2;">Nginx</span><span class="chip" style="--c:3;">Kafka</span></div></div></div></div></div></div></div>
+                </div>
             </div>
         </section>
 
@@ -419,65 +658,86 @@
             <h2 class="section-title hidden-el">Key Projects</h2>
             <div class="project-grid">
                 
-                <a href="https://github.com/ashwinseenu/monolith-to-cloud-devops.git" target="_blank" class="glass-card hidden-el project-link" style="transition-delay: 0ms;">
+                <div class="glass-card hidden-el" style="transition-delay: 0ms;">
                     <div class="project-header">
-                        <div class="project-title">Monolith to Cloud Migration (IaC)</div>
-                        <i class="fas fa-external-link-alt project-icon"></i>
+                        <div class="project-title">Multi-Cloud Active Defence (AWS + OCI)</div>
                     </div>
                     <div class="tags">
-                        <span class="tag">CloudFormation</span><span class="tag">Node.js/PM2</span><span class="tag">RDS (MySQL)</span>
+                        <span class="tag">AWS</span><span class="tag">OCI</span><span class="tag">MITRE ATT&amp;CK</span>
                     </div>
                     <ul style="color:var(--text-muted); font-size:0.9rem; padding-left:20px;">
-                        <li>Provisioned full AWS Stack (VPC, ALB, EC2, RDS) using CloudFormation.</li>
-                        <li>Automated bootstrapping (Node.js, PM2, systemd) via UserData scripts.</li>
-                        <li>Implemented real-time EC2 metadata dashboard for instance tracking.</li>
+                        <li>Designed a four-phase active-defence programme (threat intel, baseline compliance, hardening, auto-remediation) with the CISO and SOC vendor, with UAT and Prod schedules and RACI.</li>
+                        <li>Built a register of 17 AWS and 15 OCI remediation playbooks mapped to MITRE ATT&amp;CK; automated remediation is planned for phased rollout.</li>
+                        <li>Scope covers GuardDuty, Security Hub, Network Firewall, WAF and EventBridge, with Terraform IaC.</li>
                     </ul>
-                </a>
+                </div>
 
-                <a href="https://github.com/ashwinseenu/hybrid-cloud-ops-aws-gcp" target="_blank" class="glass-card hidden-el project-link" style="transition-delay: 100ms;">
+                <div class="glass-card hidden-el" style="transition-delay: 100ms;">
                     <div class="project-header">
-                        <div class="project-title">Hybrid Cloud Infrastructure</div>
-                        <i class="fas fa-external-link-alt project-icon"></i>
+                        <div class="project-title">Core Banking DR &amp; Backup on OCI</div>
                     </div>
                     <div class="tags">
-                        <span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">Terraform</span>
+                        <span class="tag">Full Stack DR</span><span class="tag">Oracle RAC</span><span class="tag">ARS</span>
                     </div>
                     <ul style="color:var(--text-muted); font-size:0.9rem; padding-left:20px;">
-                        <li>Designed multi-cloud environment orchestrating worker nodes on AWS & GCP.</li>
-                        <li>Developed modular Terraform scripts for VPCs, Subnets, and S3 backends.</li>
-                        <li>Automated "bootstrap" phase using Ansible playbooks.</li>
+                        <li>Full Stack DR runbook for core banking (GoldenGate, WebLogic, Data Guard) from Mumbai to Hyderabad.</li>
+                        <li>Autonomous Recovery Service backup: 95-day policy, 8.5-year retention, PITR.</li>
+                        <li>Commvault restore POC, cross-cloud RMAN copy to S3 and a quarterly RAC patching runbook.</li>
                     </ul>
-                </a>
+                </div>
 
-                <a href="https://github.com/ashwinseenu/Docker-ansible-flask-gunicorn" target="_blank" class="glass-card hidden-el project-link" style="transition-delay: 200ms;">
+                <div class="glass-card hidden-el" style="transition-delay: 200ms;">
                     <div class="project-header">
-                        <div class="project-title">Automated Container Deployment</div>
-                        <i class="fas fa-external-link-alt project-icon"></i>
+                        <div class="project-title">GCP Landing Zone &amp; BigQuery Platform</div>
                     </div>
                     <div class="tags">
-                        <span class="tag">Docker</span><span class="tag">Ansible</span><span class="tag">Python</span>
+                        <span class="tag">GCP</span><span class="tag">BigQuery</span><span class="tag">Shared VPC</span>
                     </div>
                     <ul style="color:var(--text-muted); font-size:0.9rem; padding-left:20px;">
-                        <li>Containerized Python Flask apps using Docker to eliminate OS mismatch.</li>
-                        <li>Automated deployment pipelines using Ansible server provisioning.</li>
-                        <li>Configured production-grade WSGI (Gunicorn) for high availability.</li>
+                        <li>Reviewed and signed off the architecture and security design before SOW signature, and own its infrastructure and security.</li>
+                        <li>Shared VPC landing zone with organisation policies, Mumbai primary and Delhi DR.</li>
+                        <li>HA Cloud VPN with BGP to AWS, CMEK-encrypted storage and bronze, silver and gold BigQuery datasets.</li>
                     </ul>
-                </a>
+                </div>
 
-                <a href="https://github.com/ashwinseenu/kubernetes/tree/master/k8s-helm" target="_blank" class="glass-card hidden-el project-link" style="transition-delay: 300ms;">
+                <div class="glass-card hidden-el" style="transition-delay: 0ms;">
                     <div class="project-header">
-                        <div class="project-title">Microservices Orchestration</div>
-                        <i class="fas fa-external-link-alt project-icon"></i>
+                        <div class="project-title">DPDPA Compliance Platform on EKS</div>
                     </div>
                     <div class="tags">
-                        <span class="tag">K8s</span><span class="tag">Helm</span><span class="tag">Splunk</span>
+                        <span class="tag">EKS</span><span class="tag">DPDPA</span><span class="tag">RDS</span>
                     </div>
                     <ul style="color:var(--text-muted); font-size:0.9rem; padding-left:20px;">
-                        <li>Architected unified Helm Charts for hybrid workloads (Nginx, Kafka, Splunk).</li>
-                        <li>Implemented auto-scaling (HPA) for Nginx pods based on traffic metrics.</li>
-                        <li>Engineered stateful storage using StatefulSets and PVCs for Kafka.</li>
+                        <li>Technical delivery of consent management and data discovery for DPDPA compliance.</li>
+                        <li>RDS PostgreSQL Multi-AZ, ALB ingress and three-phase rollout.</li>
                     </ul>
-                </a>
+                </div>
+
+                <div class="glass-card hidden-el" style="transition-delay: 100ms;">
+                    <div class="project-header">
+                        <div class="project-title">Multi-Cloud Audit &amp; Access Governance</div>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">Audit</span><span class="tag">VAPT</span><span class="tag">IAM</span>
+                    </div>
+                    <ul style="color:var(--text-muted); font-size:0.9rem; padding-left:20px;">
+                        <li>Remediation plan for an external configuration audit across OCI and three AWS accounts, grouped by fix effort.</li>
+                        <li>VAPT closure, all-user and privileged access reviews, and an AWS and OCI IAM review framework.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card hidden-el" style="transition-delay: 200ms;">
+                    <div class="project-header">
+                        <div class="project-title">SOC, SIEM &amp; Network Re-architecture</div>
+                    </div>
+                    <div class="tags">
+                        <span class="tag">Google SecOps</span><span class="tag">OpenVPN</span><span class="tag">Network Firewall</span>
+                    </div>
+                    <ul style="color:var(--text-muted); font-size:0.9rem; padding-left:20px;">
+                        <li>Explained a 30 GB per day SIEM volume gap and isolated duplicate firewall alerts (16.6 million hits).</li>
+                        <li>Re-architected VPN traffic through the central firewall, with an OpenVPN rebuild and DNS cutover.</li>
+                    </ul>
+                </div>
 
             </div>
         </section>
@@ -506,6 +766,13 @@
                         <span style="color: var(--text-muted); font-size: 0.9rem;">Cybrary.it</span>
                     </div>
                 </div>
+                <div class="glass-card cert-item hidden-el" style="transition-delay: 400ms;">
+                    <div class="cert-icon"><i class="fas fa-infinity"></i></div>
+                    <div>
+                        <h4 style="color: #fff;">Applied DevOps</h4>
+                        <span style="color: var(--text-muted); font-size: 0.9rem;">IBM</span>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -516,7 +783,7 @@
 
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script>
-        particlesJS("particles-js", {
+        if (typeof particlesJS !== "undefined") particlesJS("particles-js", {
             "particles": {
                 "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
                 "color": { "value": "#ff0033" },
@@ -543,6 +810,716 @@
         }, { threshold: 0.1 }); // Trigger when 10% visible
 
         document.querySelectorAll('.hidden-el').forEach((el) => observer.observe(el));
+
+        // Cursor spotlight on every card, gentle tilt on skill cards
+        const fine = window.matchMedia('(pointer: fine)').matches;
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        document.querySelectorAll('.glass-card').forEach((card) => {
+            card.addEventListener('pointermove', (e) => {
+                const r = card.getBoundingClientRect();
+                const x = e.clientX - r.left, y = e.clientY - r.top;
+                card.style.setProperty('--mx', x + 'px');
+                card.style.setProperty('--my', y + 'px');
+                if (fine && !calm && card.parentElement.classList.contains('skills-grid') && !card.classList.contains('lang-bar') && !card.classList.contains('skill-card')) {
+                    card.style.setProperty('--ry', ((x / r.width - 0.5) * 8).toFixed(2) + 'deg');
+                    card.style.setProperty('--rx', ((0.5 - y / r.height) * 8).toFixed(2) + 'deg');
+                }
+            });
+            card.addEventListener('pointerleave', () => {
+                card.style.setProperty('--rx', '0deg');
+                card.style.setProperty('--ry', '0deg');
+            });
+        });
+
+        // Nested skill accordion
+        const setAcc = (el, open) => {
+            el.classList.toggle('open', open);
+            el.querySelector(':scope > button').setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        const allBtn = document.getElementById('skillsAll');
+        const topLevels = () => document.querySelectorAll('.skill-card, .acc-sub');
+        const syncAll = () => {
+            const all = [...topLevels()].every((c) => c.classList.contains('open'));
+            allBtn.querySelector('span').textContent = all ? 'Collapse all' : 'Expand all';
+            allBtn.querySelector('i').className = all ? 'fas fa-angles-up' : 'fas fa-angles-down';
+        };
+        document.querySelectorAll('.skill-toggle, .acc-toggle').forEach((btn) => btn.addEventListener('click', () => {
+            const el = btn.closest('.acc');
+            setAcc(el, !el.classList.contains('open')); syncAll();
+        }));
+        allBtn.addEventListener('click', () => {
+            const all = [...topLevels()].every((c) => c.classList.contains('open'));
+            topLevels().forEach((c) => setAcc(c, !all));
+            if (all) document.querySelectorAll('.acc-task').forEach((c) => setAcc(c, false));
+            syncAll();
+        });
+        syncAll();
+
+        // Sparkle effects on mouse hover
+        (() => {
+            if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const layer = document.createElement('div');
+            layer.id = 'sparkles';
+            document.body.appendChild(layer);
+            const glyphs = ['\u2726', '\u2727', '\u2736', '\u2605'];
+            const spawn = (x, y, spread, n) => {
+                for (let i = 0; i < n; i++) {
+                    if (layer.childElementCount > 70) return;
+                    const s = document.createElement('span');
+                    s.className = 'spark' + (Math.random() < 0.3 ? ' w' : '');
+                    s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+                    const a = Math.random() * Math.PI * 2, d = spread * (0.4 + Math.random());
+                    s.style.setProperty('--x', (x - 6) + 'px');
+                    s.style.setProperty('--y', (y - 6) + 'px');
+                    s.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px');
+                    s.style.setProperty('--dy', (Math.sin(a) * d + 10).toFixed(1) + 'px');
+                    s.style.setProperty('--r', ((Math.random() - 0.5) * 180).toFixed(0) + 'deg');
+                    s.style.setProperty('--t', (600 + Math.random() * 500).toFixed(0) + 'ms');
+                    s.style.fontSize = (8 + Math.random() * 10).toFixed(0) + 'px';
+                    s.addEventListener('animationend', () => s.remove());
+                    layer.appendChild(s);
+                }
+            };
+            let last = 0;
+            document.addEventListener('pointermove', (e) => {
+                const now = performance.now();
+                if (now - last < 45) return;
+                last = now;
+                spawn(e.clientX, e.clientY, 26, 1);
+            });
+            const hot = '.chip, .glass-card, .acc-toggle, .skill-toggle, .skills-all, a, button';
+            document.addEventListener('pointerover', (e) => {
+                const t = e.target.closest && e.target.closest(hot);
+                if (!t || (e.relatedTarget && t.contains(e.relatedTarget))) return;
+                const small = t.matches('.chip');
+                spawn(e.clientX, e.clientY, small ? 40 : 70, small ? 6 : 10);
+            });
+        })();
+
+        // Portal-opening effect on expand clicks
+        (() => {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const portal = (x, y, opening) => {
+                const p = document.createElement('div');
+                p.className = 'portal' + (opening ? '' : ' closing');
+                p.style.left = x + 'px'; p.style.top = y + 'px';
+                p.innerHTML = '<i class="core"></i><i class="r2"></i><i class="r1"></i>';
+                const n = opening ? 34 : 14;
+                for (let i = 0; i < n; i++) {
+                    const a = (i / n) * Math.PI * 2 + Math.random() * 0.3, R = 72;
+                    const s = document.createElement('span');
+                    s.className = 'pspark';
+                    s.style.setProperty('--x', (Math.cos(a) * R).toFixed(1) + 'px');
+                    s.style.setProperty('--y', (Math.sin(a) * R).toFixed(1) + 'px');
+                    const v = 30 + Math.random() * 50;
+                    s.style.setProperty('--dx', (Math.cos(a + 1.2) * v + Math.cos(a) * 30).toFixed(1) + 'px');
+                    s.style.setProperty('--dy', (Math.sin(a + 1.2) * v + Math.sin(a) * 30 + 20).toFixed(1) + 'px');
+                    s.style.setProperty('--t', (700 + Math.random() * 600).toFixed(0) + 'ms');
+                    s.style.animationDelay = (Math.random() * 250).toFixed(0) + 'ms';
+                    p.appendChild(s);
+                }
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 1700);
+            };
+            document.addEventListener('click', (e) => {
+                const btn = e.target.closest && e.target.closest('.skill-toggle, .acc-toggle, .skills-all');
+                if (!btn) return;
+                const x = e.clientX || btn.getBoundingClientRect().left + 40;
+                const y = e.clientY || btn.getBoundingClientRect().top + 20;
+                setTimeout(() => {
+                    const opened = btn.classList.contains('skills-all')
+                        ? btn.textContent.includes('Collapse')
+                        : btn.closest('.acc').classList.contains('open');
+                    portal(x, y, opened);
+                }, 0);
+            });
+        })();
+
+        // Chaotic scroll motion: elements drift, rotate and jitter with scroll speed, then settle
+        (() => {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const items = [...document.querySelectorAll('.glass-card, .section-title')].map((el) => ({
+                el, vis: false, sx: Math.random() * 2 - 1, sy: Math.random() * 2 - 1, sr: Math.random() * 2 - 1, ph: Math.random() * 6.28, fr: 6 + Math.random() * 8, x: 0, y: 0, r: 0
+            }));
+            const io = new IntersectionObserver((es) => es.forEach((en) => {
+                const it = items.find((i) => i.el === en.target);
+                if (it) it.vis = en.isIntersecting;
+            }), { rootMargin: '150px' });
+            items.forEach((it) => io.observe(it.el));
+            let lastY = window.scrollY, v = 0, running = false;
+            const clamp = (n, m) => Math.max(-m, Math.min(m, n));
+            const frame = (t) => {
+                const y = window.scrollY;
+                v = v * 0.86 + (y - lastY) * 0.3;
+                lastY = y;
+                const sp = clamp(v, 40), k = t / 1000;
+                let moving = Math.abs(sp) > 0.05;
+                items.forEach((it) => {
+                    if (!it.vis && it.x === 0 && it.y === 0 && it.r === 0) return;
+                    const a = Math.abs(sp);
+                    const tx = it.sx * sp * 0.9 + Math.sin(k * it.fr + it.ph) * a * 0.6;
+                    const ty = it.sy * sp * 0.5 + Math.cos(k * it.fr * 0.8 + it.ph) * a * 0.4;
+                    const tr = it.sr * sp * 0.14 + Math.sin(k * it.fr * 1.3 + it.ph) * a * 0.05;
+                    it.x += (tx - it.x) * 0.2; it.y += (ty - it.y) * 0.2; it.r += (tr - it.r) * 0.2;
+                    if (Math.abs(it.x) < 0.05 && Math.abs(it.y) < 0.05 && Math.abs(it.r) < 0.01 && !moving) {
+                        it.x = it.y = it.r = 0;
+                        it.el.style.translate = ''; it.el.style.rotate = '';
+                    } else {
+                        moving = true;
+                        it.el.style.translate = it.x.toFixed(2) + 'px ' + it.y.toFixed(2) + 'px';
+                        it.el.style.rotate = it.r.toFixed(2) + 'deg';
+                    }
+                });
+                if (moving) requestAnimationFrame(frame); else running = false;
+            };
+            window.addEventListener('scroll', () => {
+                if (!running) { running = true; requestAnimationFrame(frame); }
+            }, { passive: true });
+        })();
+
+        // Mini spiders crawling over the name and section titles
+        (() => {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const svg = '<svg viewBox="0 0 24 24" aria-hidden="true">'
+                + '<g class="lg la" stroke="#ff3355" stroke-width="1.1" fill="none" stroke-linecap="round"><path d="M12 11 L5 6 L2 8"/><path d="M12 13 L4 14 L2 18"/><path d="M12 11 L19 6 L22 8"/><path d="M12 13 L20 14 L22 18"/></g>'
+                + '<g class="lg lb" stroke="#ff3355" stroke-width="1.1" fill="none" stroke-linecap="round"><path d="M12 12 L5 10 L2 12"/><path d="M12 14 L6 20 L4 23"/><path d="M12 12 L19 10 L22 12"/><path d="M12 14 L18 20 L20 23"/></g>'
+                + '<ellipse cx="12" cy="15" rx="4" ry="5" fill="#120405" stroke="#ff3355" stroke-width="0.8"/>'
+                + '<circle cx="12" cy="9" r="2.6" fill="#120405" stroke="#ff3355" stroke-width="0.8"/>'
+                + '<circle cx="11" cy="8.4" r="0.6" fill="#fff"/><circle cx="13" cy="8.4" r="0.6" fill="#fff"/></svg>';
+            const spiders = [];
+            const add = (host, count, size) => {
+                host.classList.add('has-spiders');
+                for (let i = 0; i < count; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'spider';
+                    el.style.setProperty('--sz', size + 'px');
+                    el.innerHTML = svg;
+                    host.appendChild(el);
+                    spiders.push({ el, host, size, x: Math.random() * host.offsetWidth, y: Math.random() * host.offsetHeight, tx: 0, ty: 0, sp: 35 + Math.random() * 25, wait: Math.random() * 1.5, ang: 0, flee: 0 });
+                }
+            };
+            document.querySelectorAll('.section-title').forEach((t) => add(t, 2, 17));
+            const mouse = { x: -999, y: -999 };
+            window.addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+            const pick = (s) => {
+                const w = s.host.offsetWidth, hh = s.host.offsetHeight;
+                s.tx = Math.random() * w; s.ty = Math.random() * hh * 0.9;
+            };
+            spiders.forEach(pick);
+            let prev = performance.now();
+            const loop = (now) => {
+                const dt = Math.min((now - prev) / 1000, 0.05); prev = now;
+                spiders.forEach((s) => {
+                    const r = s.host.getBoundingClientRect();
+                    if (r.bottom < -50 || r.top > innerHeight + 50) return;
+                    const cx = r.left + s.x, cy = r.top + s.y;
+                    const md = Math.hypot(cx - mouse.x, cy - mouse.y);
+                    if (md < 60 && s.flee <= 0) {
+                        s.flee = 0.8;
+                        const a = Math.atan2(cy - mouse.y, cx - mouse.x);
+                        s.tx = Math.max(0, Math.min(r.width, s.x + Math.cos(a) * 140));
+                        s.ty = Math.max(0, Math.min(r.height, s.y + Math.sin(a) * 60));
+                        s.wait = 0;
+                    }
+                    if (s.flee > 0) s.flee -= dt;
+                    let moving = false;
+                    if (s.wait > 0) { s.wait -= dt; }
+                    else {
+                        const dx = s.tx - s.x, dy = s.ty - s.y, d = Math.hypot(dx, dy);
+                        if (d < 3) { s.wait = 0.4 + Math.random() * 1.8; pick(s); }
+                        else {
+                            const v = (s.flee > 0 ? 220 : s.sp) * dt;
+                            s.x += dx / d * Math.min(v, d); s.y += dy / d * Math.min(v, d);
+                            s.ang = Math.atan2(dy, dx) + Math.PI / 2;
+                            moving = true;
+                        }
+                    }
+                    s.el.classList.toggle('walking', moving);
+                    s.el.style.transform = 'translate(' + (s.x - s.size / 2).toFixed(1) + 'px,' + (s.y - s.size / 2).toFixed(1) + 'px) rotate(' + s.ang.toFixed(2) + 'rad)';
+                });
+                requestAnimationFrame(loop);
+            };
+            requestAnimationFrame(loop);
+        })();
+
+        // 3D extruded name; mini spiders crawl over the letter faces and down their side walls
+        (() => {
+            const stage = document.getElementById('nameStage'), card = document.getElementById('nameCard'), cv = document.getElementById('nameSpiders');
+            const h1 = card.querySelector('h1'), ctx = cv.getContext('2d');
+            const PERSP = 1100, PAD = 30, NL = 26;
+            let CH = 90, CD = 44, HD = 22, SC = 1.05, SW = 0, SH = 0, dpr = 1;
+            let sdf = null, mw = 0, mh = 0, gw = 0, gh = 0;
+            const layers = [];
+            const buildLayers = () => {
+                layers.forEach((l) => l.remove()); layers.length = 0;
+                for (let i = 0; i < NL; i++) {
+                    const t = Math.pow(i / (NL - 1), 1.5);
+                    const c = 'rgb(' + Math.round(38 + 190 * t) + ',' + Math.round(5 + 18 * t) + ',' + Math.round(11 + 42 * t) + ')';
+                    const el = document.createElement('div');
+                    el.className = 'nl'; el.setAttribute('aria-hidden', 'true'); el.textContent = h1.textContent;
+                    el.style.setProperty('--z', (-HD + i * (CD / NL)).toFixed(2) + 'px');
+                    el.style.color = c; el.style.webkitTextStroke = '1px ' + c;
+                    if (i === 0) el.style.textShadow = '0 0 34px rgba(255,0,51,0.7)';
+                    card.insertBefore(el, h1); layers.push(el);
+                }
+                h1.style.setProperty('--z', HD + 'px');
+            };
+            const dist = (seed) => {
+                const N = mw * mh, d = new Float32Array(N).fill(1e6);
+                for (let i = 0; i < N; i++) if (seed[i]) d[i] = 0;
+                for (let y = 0; y < mh; y++) for (let x = 0; x < mw; x++) {
+                    const i = y * mw + x; let v = d[i];
+                    if (x > 0) v = Math.min(v, d[i - 1] + 1);
+                    if (y > 0) { v = Math.min(v, d[i - mw] + 1); if (x > 0) v = Math.min(v, d[i - mw - 1] + 1.414); if (x < mw - 1) v = Math.min(v, d[i - mw + 1] + 1.414); }
+                    d[i] = v;
+                }
+                for (let y = mh - 1; y >= 0; y--) for (let x = mw - 1; x >= 0; x--) {
+                    const i = y * mw + x; let v = d[i];
+                    if (x < mw - 1) v = Math.min(v, d[i + 1] + 1);
+                    if (y < mh - 1) { v = Math.min(v, d[i + mw] + 1); if (x < mw - 1) v = Math.min(v, d[i + mw + 1] + 1.414); if (x > 0) v = Math.min(v, d[i + mw - 1] + 1.414); }
+                    d[i] = v;
+                }
+                return d;
+            };
+            const buildMask = () => {
+                const oldT = card.style.transform, oldP = stage.style.perspective;
+                card.style.transform = 'none'; stage.style.perspective = 'none';
+                const w = h1.offsetWidth, hh = h1.offsetHeight, hr = h1.getBoundingClientRect();
+                const tn = h1.firstChild, txt = tn.textContent, rg = document.createRange(), chars = [];
+                for (let i = 0; i < txt.length; i++) {
+                    if (txt[i] === ' ') continue;
+                    rg.setStart(tn, i); rg.setEnd(tn, i + 1);
+                    const rc = rg.getBoundingClientRect();
+                    chars.push([txt[i], rc.left - hr.left, rc.top - hr.top]);
+                }
+                const cs = getComputedStyle(h1);
+                card.style.transform = oldT; stage.style.perspective = oldP;
+                gw = w; gh = hh; mw = Math.ceil(w) + PAD * 2; mh = Math.ceil(hh) + PAD * 2;
+                const oc = document.createElement('canvas'); oc.width = mw; oc.height = mh;
+                const o = oc.getContext('2d');
+                o.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+                o.fillStyle = '#fff'; o.textBaseline = 'alphabetic';
+                chars.forEach((c) => {
+                    const m = o.measureText(c[0]);
+                    const asc = m.fontBoundingBoxAscent !== undefined ? m.fontBoundingBoxAscent : parseFloat(cs.fontSize) * 0.95;
+                    o.fillText(c[0], c[1] + PAD, c[2] + asc + PAD);
+                });
+                const px = o.getImageData(0, 0, mw, mh).data, N = mw * mh;
+                const inside = new Uint8Array(N), outside = new Uint8Array(N);
+                for (let i = 0; i < N; i++) { const a = px[i * 4 + 3] > 127; inside[i] = a ? 1 : 0; outside[i] = a ? 0 : 1; }
+                const dOut = dist(outside), dIn = dist(inside);
+                const raw = new Float32Array(N);
+                for (let i = 0; i < N; i++) raw[i] = inside[i] ? dOut[i] - 0.5 : -(dIn[i] - 0.5);
+                sdf = new Float32Array(N);
+                for (let y = 0; y < mh; y++) for (let x = 0; x < mw; x++) {
+                    let s = 0, c = 0;
+                    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+                        const xx = x + dx, yy = y + dy;
+                        if (xx < 0 || yy < 0 || xx >= mw || yy >= mh) continue;
+                        s += raw[yy * mw + xx]; c++;
+                    }
+                    sdf[y * mw + x] = s / c;
+                }
+            };
+            const sd = (x, y) => {
+                let u = x + gw / 2 + PAD, v = y + gh / 2 + PAD;
+                u = Math.max(0, Math.min(mw - 1.001, u)); v = Math.max(0, Math.min(mh - 1.001, v));
+                const i = Math.floor(u), j = Math.floor(v), fu = u - i, fv = v - j, k = j * mw + i;
+                return (sdf[k] * (1 - fu) + sdf[k + 1] * fu) * (1 - fv) + (sdf[k + mw] * (1 - fu) + sdf[k + mw + 1] * fu) * fv;
+            };
+            const grad = (x, y) => [(sd(x + 1, y) - sd(x - 1, y)) / 2, (sd(x, y + 1) - sd(x, y - 1)) / 2];
+            const snap = (x, y) => {
+                for (let k = 0; k < 4; k++) {
+                    const d = sd(x, y), g = grad(x, y), gl = Math.hypot(g[0], g[1]);
+                    if (gl < 0.2) break;
+                    x -= g[0] / gl * d; y -= g[1] / gl * d;
+                }
+                const g = grad(x, y), gl = Math.hypot(g[0], g[1]) || 1;
+                return { x, y, mx: -g[0] / gl, my: -g[1] / gl };
+            };
+
+            const size = () => {
+                CH = h1.offsetHeight; CD = Math.round(Math.max(22, Math.min(48, CH * 0.5))); HD = CD / 2;
+                SC = Math.max(0.55, Math.min(1.1, h1.offsetWidth / 600));
+                stage.style.setProperty('--ch', CH + 'px');
+                SW = stage.offsetWidth; SH = stage.offsetHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
+                cv.width = SW * dpr; cv.height = SH * dpr;
+                buildLayers(); buildMask();
+            };
+            size();
+            let rt = 0;
+            window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 150); });
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+            const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+            const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+            const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+            const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+            const norm = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+            const rnd = (a, b) => a + Math.random() * (b - a);
+            const rotAbout = (hv, n, ang) => add(mul(hv, Math.cos(ang)), mul(cross(n, hv), Math.sin(ang)));
+
+            let ca = 1, sa = 0, cb = 1, sb = 0;
+            const setRot = (x, y) => { ca = Math.cos(x); sa = Math.sin(x); cb = Math.cos(y); sb = Math.sin(y); };
+            const rot = (p) => { const x1 = cb * p[0] + sb * p[2], z1 = -sb * p[0] + cb * p[2]; return [x1, ca * p[1] - sa * z1, sa * p[1] + ca * z1]; };
+            const pr = (p) => { const q = rot(p), s = PERSP / (PERSP - q[2]); return [SW / 2 + q[0] * s, SH / 2 + q[1] * s, s]; };
+
+            // nearest point on the letter surface for a foot target
+            const surfTop = (q) => {
+                if (sd(q[0], q[1]) >= 0) return [q[0], q[1], HD];
+                const b = snap(q[0], q[1]), o = Math.hypot(q[0] - b.x, q[1] - b.y);
+                return [b.x, b.y, Math.max(-HD, HD - o)];
+            };
+            const surfWall = (q) => {
+                const b = snap(q[0], q[1]);
+                if (q[2] > HD) return [b.x - b.mx * (q[2] - HD), b.y - b.my * (q[2] - HD), HD];
+                return [b.x, b.y, Math.max(-HD, q[2])];
+            };
+            const surf = (s, q) => (s.mode === 'top' ? surfTop(q) : surfWall(q));
+
+            const TAU = 0.12, ALONG = [1.5, 0.55, -0.4, -1.3];
+            const mk = () => {
+                let x = 0, y = 0;
+                for (let k = 0; k < 400; k++) { x = rnd(-gw / 2, gw / 2); y = rnd(-gh / 2, gh / 2); if (sd(x, y) > 3) break; }
+                const a = rnd(0, 6.28);
+                return { mode: 'top', P: [x, y, HD], n: [0, 0, 1], h: [Math.cos(a), Math.sin(a), 0], v: rnd(32, 46), wait: rnd(0, 1.5), moving: true, g: rnd(0, 5), feet: null, idx: -1, turn: 0, wallT: 0 };
+            };
+            const spiders = [mk(), mk(), mk(), mk()];
+            const frame = (s) => ({ f: s.h, n: s.n, r: cross(s.h, s.n) });
+            const restTarget = (s, j, side, B, lead) => surf(s, add(s.P, add(mul(B.f, ALONG[j] * 5.2 * SC + lead), mul(B.r, side * 12.5 * SC))));
+            const initFeet = (s) => {
+                const B = frame(s); s.feet = [];
+                for (let k = 0; k < 8; k++) { const side = k < 4 ? 1 : -1, j = k % 4, p = restTarget(s, j, side, B, 0); s.feet.push({ pos: p, from: p, to: p, side, j, grp: (j + (side > 0 ? 0 : 1)) % 2 }); }
+            };
+            spiders.forEach(initFeet);
+
+            const update = (s, dt) => {
+                if (s.wait > 0) { s.wait -= dt; s.moving = false; if (s.wait <= 0) s.moving = true; }
+                else if (Math.random() < dt * 0.2) { s.wait = rnd(0.7, 1.8); s.moving = false; }
+                if (s.moving) {
+                    const ds = s.v * dt;
+                    s.turn += (rnd(-2.4, 2.4) - s.turn) * Math.min(1, dt * 6);
+                    let steer = s.turn * 0.5;
+                    if (s.mode === 'top') {
+                        s.h = norm(rotAbout(s.h, s.n, steer * dt));
+                        const P2 = [s.P[0] + s.h[0] * ds, s.P[1] + s.h[1] * ds, HD];
+                        if (sd(P2[0], P2[1]) > 1.2) s.P = P2;
+                        else {
+                            const b = snap(P2[0], P2[1]);
+                            if (Math.random() < 0.5) {
+                                const al = s.h[0] * b.mx + s.h[1] * b.my;
+                                s.mode = 'wall'; s.P = [b.x, b.y, HD - 0.5]; s.n = [b.mx, b.my, 0];
+                                s.h = norm([(s.h[0] - al * b.mx) * 0.6, (s.h[1] - al * b.my) * 0.6, -0.85]);
+                                s.wallT = rnd(1.2, 3);
+                            } else {
+                                const d2 = s.h[0] * b.mx + s.h[1] * b.my;
+                                s.h = norm([s.h[0] - 2 * d2 * b.mx, s.h[1] - 2 * d2 * b.my, 0]);
+                            }
+                        }
+                    } else {
+                        s.wallT -= dt;
+                        if (s.wallT < 0) {
+                            const g = [0, 0, 1], df = Math.atan2(dot(cross(s.h, g), s.n), dot(s.h, g));
+                            steer += Math.max(-1.6, Math.min(1.6, df * 1.2));
+                        }
+                        s.h = norm(rotAbout(s.h, s.n, steer * dt));
+                        s.P = add(s.P, mul(s.h, ds));
+                        const b = snap(s.P[0], s.P[1]);
+                        s.P[0] = b.x; s.P[1] = b.y; s.n = [b.mx, b.my, 0];
+                        s.h = norm(sub(s.h, mul(s.n, dot(s.h, s.n))));
+                        if (s.P[2] > HD) {
+                            const hz = Math.max(0.3, s.h[2]);
+                            s.mode = 'top'; s.P = [b.x - b.mx * 1.5, b.y - b.my * 1.5, HD]; s.n = [0, 0, 1];
+                            s.h = norm([s.h[0] - b.mx * hz, s.h[1] - b.my * hz, 0]);
+                        } else if (s.P[2] < -HD) {
+                            s.P[2] = -HD; s.h[2] = Math.abs(s.h[2]); s.h = norm(sub(s.h, mul(s.n, dot(s.h, s.n))));
+                        }
+                    }
+                }
+                const B = frame(s);
+                let ph = s.g / TAU, frac = ph - Math.floor(ph);
+                if (s.moving || frac > 0.04) s.g += dt * (s.moving ? 1 : 1.6);
+                ph = s.g / TAU; const idx = Math.floor(ph); frac = ph - idx;
+                const lead = s.moving ? s.v * TAU * 1.05 : 0;
+                if (idx !== s.idx) {
+                    s.idx = idx;
+                    s.feet.forEach((ft) => { if (ft.grp === idx % 2) { ft.from = ft.pos; ft.to = restTarget(s, ft.j, ft.side, B, lead); } });
+                }
+                s.feet.forEach((ft) => {
+                    if (ft.grp === s.idx % 2) {
+                        const e = frac * frac * (3 - 2 * frac);
+                        ft.pos = add(add(mul(ft.from, 1 - e), mul(ft.to, e)), mul(B.n, Math.sin(Math.PI * frac) * 4.2 * SC));
+                    } else ft.pos = surf(s, ft.pos);
+                });
+            };
+
+            const ellipsoid = (C, a, b, c, B, fill, rim, hi) => {
+                const o = pr(C);
+                const v = [mul(B.f, a), mul(B.r, b), mul(B.n, c)].map((ax3) => { const p = pr(add(C, ax3)); return [p[0] - o[0], p[1] - o[1]]; });
+                let cxx = 0, cyy = 0, cxy = 0;
+                v.forEach((w) => { cxx += w[0] * w[0]; cyy += w[1] * w[1]; cxy += w[0] * w[1]; });
+                const tr = cxx + cyy, de = Math.sqrt(Math.max(0, (cxx - cyy) * (cxx - cyy) / 4 + cxy * cxy));
+                const l1 = tr / 2 + de, l2 = Math.max(0.01, tr / 2 - de);
+                const rx = Math.sqrt(l1), ry = Math.sqrt(l2), an = 0.5 * Math.atan2(2 * cxy, cxx - cyy), R = Math.max(rx, ry);
+                const g = ctx.createRadialGradient(o[0] - R * 0.3, o[1] - R * 0.4, R * 0.05, o[0], o[1], R * 1.05);
+                g.addColorStop(0, hi); g.addColorStop(0.5, fill); g.addColorStop(1, '#050102');
+                ctx.fillStyle = g; ctx.strokeStyle = rim; ctx.lineWidth = 0.7;
+                ctx.beginPath(); ctx.ellipse(o[0], o[1], Math.max(0.6, rx), Math.max(0.6, ry), an, 0, 6.2832); ctx.fill(); ctx.stroke();
+            };
+
+            const draw = (s) => {
+                const B = frame(s), n = B.n;
+                const q = rot(s.P), nq = rot(n);
+                const vis = dot(nq, sub([0, 0, PERSP], q)) / PERSP;
+                if (vis <= 0.02) return;
+                ctx.globalAlpha = Math.min(1, vis * 5);
+                const bob = Math.sin(s.g / TAU * 3.14159) * (s.moving ? 0.3 : 0);
+                const C = add(s.P, mul(n, 3.4 * SC + bob));
+                const Sh = add(s.P, mul(n, 0.3)), so = pr(Sh);
+                const sv = [mul(B.f, 6 * SC), mul(B.r, 7 * SC)].map((a3) => { const p = pr(add(Sh, a3)); return [p[0] - so[0], p[1] - so[1]]; });
+                ctx.fillStyle = 'rgba(0,0,0,0.3)';
+                ctx.beginPath(); ctx.ellipse(so[0], so[1], Math.max(1, Math.hypot(sv[1][0], sv[1][1])), Math.max(1, Math.hypot(sv[0][0], sv[0][1])), Math.atan2(sv[1][1], sv[1][0]), 0, 6.2832); ctx.fill();
+                const legs = s.feet.map((ft) => {
+                    const A = add(add(C, mul(B.f, ALONG[ft.j] * 2.1 * SC)), mul(B.r, ft.side * 2.2 * SC));
+                    const F = add(ft.pos, mul(n, 0.2));
+                    const d = Math.hypot(...sub(F, A)), L = 9.6 * SC, hgt = Math.sqrt(Math.max(0, L * L - d * d / 4));
+                    const M = mul(add(A, F), 0.5);
+                    const K = add(add(M, mul(n, hgt * 0.95)), mul(B.r, ft.side * hgt * 0.25));
+                    return { A, K, F, z: rot(M)[2] };
+                }).sort((a, b) => a.z - b.z);
+                ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+                ctx.shadowColor = 'rgba(255,0,51,0.55)'; ctx.shadowBlur = 4;
+                const strokeLeg = (l, w, col) => {
+                    const a = pr(l.A), k = pr(l.K), f = pr(l.F);
+                    ctx.strokeStyle = col; ctx.lineWidth = Math.max(0.5, w * (a[2] + f[2]) / 2);
+                    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(k[0], k[1]); ctx.lineTo(f[0], f[1]); ctx.stroke();
+                };
+                legs.forEach((l) => strokeLeg(l, 1.5 * SC + 0.3, '#2a0a10'));
+                ctx.shadowBlur = 0;
+                legs.forEach((l) => strokeLeg(l, 0.55, 'rgba(255,90,110,0.8)'));
+                const abd = add(C, add(mul(B.f, -6.4 * SC), mul(n, 0.4 * SC)));
+                ellipsoid(abd, 5.6 * SC, 4.1 * SC, 3.5 * SC, B, '#170608', 'rgba(255,60,90,0.55)', '#5a1a24');
+                const mk1 = pr(add(abd, mul(n, 3.4 * SC)));
+                ctx.fillStyle = '#ff2040'; ctx.shadowColor = '#ff0033'; ctx.shadowBlur = 4;
+                ctx.beginPath(); ctx.ellipse(mk1[0], mk1[1], 1.5 * SC * mk1[2], 2.0 * SC * mk1[2], 0, 0, 6.2832); ctx.fill(); ctx.shadowBlur = 0;
+                ellipsoid(add(C, mul(B.f, -0.8 * SC)), 3.3 * SC, 2.7 * SC, 2.1 * SC, B, '#1d0709', 'rgba(255,60,90,0.6)', '#6a2029');
+                ellipsoid(add(C, add(mul(B.f, 2.7 * SC), mul(n, 0.5 * SC))), 1.9 * SC, 1.8 * SC, 1.5 * SC, B, '#210a0d', 'rgba(255,60,90,0.6)', '#74242e');
+                [[0.9, 0.7, 0.9, 0.5], [0.9, -0.7, 0.9, 0.5], [1.5, 0.35, 0.7, 0.32], [1.5, -0.35, 0.7, 0.32]].forEach((e) => {
+                    const ep = pr(add(add(C, mul(B.f, (2.7 + e[0]) * SC)), add(mul(B.r, e[1] * SC), mul(n, (1.5 + e[2] * 0.3) * SC))));
+                    ctx.fillStyle = '#ff3355'; ctx.beginPath(); ctx.arc(ep[0], ep[1], Math.max(0.5, e[3] * SC * ep[2]), 0, 6.2832); ctx.fill();
+                    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ep[0] - 0.2, ep[1] - 0.2, Math.max(0.2, e[3] * SC * ep[2] * 0.35), 0, 6.2832); ctx.fill();
+                });
+                [-1, 1].forEach((sd2) => {
+                    const p0 = pr(add(add(C, mul(B.f, 4.3 * SC)), mul(B.r, sd2 * SC))), p1 = pr(add(add(C, mul(B.f, 6.6 * SC)), add(mul(B.r, sd2 * 1.5 * SC), mul(n, -1.2 * SC))));
+                    ctx.strokeStyle = '#3a0f17'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+                });
+                ctx.globalAlpha = 1;
+            };
+
+            let mx = 0, my = 0, tmx = 0, tmy = 0, prev = performance.now(), T = 0;
+            window.addEventListener('pointermove', (e) => { tmx = e.clientX / innerWidth - 0.5; tmy = e.clientY / innerHeight - 0.5; }, { passive: true });
+            const loop = (now) => {
+                const dt = Math.min((now - prev) / 1000, 0.05); prev = now; T += dt;
+                const rc = stage.getBoundingClientRect();
+                if (rc.bottom > -100 && rc.top < innerHeight + 100) {
+                    mx += (tmx - mx) * 0.05; my += (tmy - my) * 0.05;
+                    const yaw = 0.62 * Math.sin(T * 0.3) + mx * 0.5, pitch = 0.34 * Math.sin(T * 0.24 + 1) + my * 0.35;
+                    setRot(pitch, yaw);
+                    card.style.transform = 'rotateX(' + pitch.toFixed(4) + 'rad) rotateY(' + yaw.toFixed(4) + 'rad)';
+                    spiders.forEach((s) => update(s, dt));
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    ctx.clearRect(0, 0, SW, SH);
+                    spiders.slice().sort((a, b) => rot(a.P)[2] - rot(b.P)[2]).forEach(draw);
+                }
+                requestAnimationFrame(loop);
+            };
+            requestAnimationFrame(loop);
+        })();
+
+        // Web-slinging: shot on click, tether + item dragging on hold, elastic snap-back on release
+        (() => {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const cv = document.createElement('canvas'); cv.id = 'webfx'; document.body.appendChild(cv);
+            const ctx = cv.getContext('2d');
+            let W = 0, H = 0, dpr = 1;
+            const fit = () => { W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = W * dpr; cv.height = H * dpr; };
+            fit(); addEventListener('resize', fit);
+            const shots = [], splats = [], parts = [], springs = [];
+            let tether = null, running = false, prev = 0, side = 1, blockClick = false;
+            const rng = (seed) => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+            const clamp = (v, m) => Math.max(-m, Math.min(m, v));
+            const ease = (t) => 1 - Math.pow(1 - t, 3);
+
+            const silk = (x0, y0, x1, y1, sag, wob, width, alpha) => {
+                const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy) || 1;
+                const off = sag + wob, cx = mx - dy / l * off, cy = my + dx / l * off;
+                ctx.lineCap = 'round';
+                ctx.shadowColor = 'rgba(255,70,100,0.9)'; ctx.shadowBlur = 8;
+                ctx.strokeStyle = 'rgba(255,255,255,' + (0.22 * alpha) + ')'; ctx.lineWidth = width * 3.4;
+                ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1); ctx.stroke();
+                ctx.shadowBlur = 3;
+                ctx.strokeStyle = 'rgba(255,255,255,' + (0.95 * alpha) + ')'; ctx.lineWidth = width;
+                ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1); ctx.stroke();
+                ctx.shadowBlur = 0;
+            };
+            const web = (x, y, grow, alpha, seed, scale) => {
+                const r = rng(seed), N = 9, R = 34 * scale * grow, pts = [];
+                ctx.strokeStyle = 'rgba(255,255,255,' + (0.9 * alpha) + ')'; ctx.lineWidth = 1.1;
+                ctx.shadowColor = 'rgba(255,70,100,0.8)'; ctx.shadowBlur = 5;
+                for (let i = 0; i < N; i++) {
+                    const a = i / N * 6.2832 + (r() - 0.5) * 0.35, L = R * (0.82 + r() * 0.3);
+                    pts.push([a, L]);
+                    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); ctx.stroke();
+                }
+                ctx.lineWidth = 0.8; ctx.strokeStyle = 'rgba(255,255,255,' + (0.75 * alpha) + ')';
+                [0.32, 0.58, 0.85].forEach((f) => {
+                    ctx.beginPath();
+                    for (let i = 0; i <= N; i++) {
+                        const p = pts[i % N], q = pts[(i + 1) % N];
+                        const x1 = x + Math.cos(p[0]) * p[1] * f, y1 = y + Math.sin(p[0]) * p[1] * f;
+                        const x2 = x + Math.cos(q[0]) * q[1] * f, y2 = y + Math.sin(q[0]) * q[1] * f;
+                        if (i === 0) ctx.moveTo(x1, y1);
+                        ctx.quadraticCurveTo((x1 + x2) / 2 * 0.9 + x * 0.1, (y1 + y2) / 2 * 0.9 + y * 0.1, x2, y2);
+                    }
+                    ctx.stroke();
+                });
+                ctx.shadowBlur = 0;
+            };
+
+            const wake = () => { if (!running) { running = true; prev = performance.now(); requestAnimationFrame(tick); } };
+            const shoot = (x, y, hold) => {
+                side = -side;
+                const sp = { x0: innerWidth / 2 + side * Math.min(220, innerWidth * 0.3), y0: innerHeight + 12, x1: x, y1: y, t0: performance.now() };
+                shots.push(sp);
+                const splat = { x, y, t0: performance.now() + 120, life: 1000, seed: Math.floor(Math.random() * 1e6), hold, scale: 1 };
+                splats.push(splat); wake();
+                return splat;
+            };
+            const burst = (x, y, n, sp) => {
+                for (let i = 0; i < n; i++) { const a = Math.random() * 6.2832, v = sp * (0.4 + Math.random()); parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.4 + Math.random() * 0.4, t: 0 }); }
+                wake();
+            };
+            const DRAG = '.chip, .btn-glass, .glass-card';
+            const drag = (item, e) => {
+                let sp = springs.find((s) => s.el === item);
+                if (!sp) { sp = { el: item, x: 0, y: 0, vx: 0, vy: 0, r: 0, vr: 0, z: item.style.zIndex, tr: item.style.transition }; springs.push(sp); }
+                item.style.transition = 'none'; item.style.zIndex = '60'; item.classList.add('webbed');
+                return sp;
+            };
+
+            addEventListener('pointerdown', (e) => {
+                if (e.button !== 0 || e.target.closest('input, textarea, select, [contenteditable]')) return;
+                const now = performance.now();
+                const item = e.pointerType === 'touch' ? null : e.target.closest(DRAG);
+                const splat = shoot(e.clientX, e.clientY, true);
+                tether = { id: e.pointerId, ax: e.clientX, ay: e.clientY, px: e.clientX, py: e.clientY, gx: e.clientX, gy: e.clientY, t0: now, moved: false, phase: 'held', item, spring: null, splat, vx: 0, vy: 0, lx: e.clientX, ly: e.clientY, type: e.pointerType };
+            }, true);
+            addEventListener('pointermove', (e) => {
+                if (!tether || e.pointerId !== tether.id || tether.phase !== 'held') return;
+                tether.px = e.clientX; tether.py = e.clientY;
+                if (!tether.moved && tether.type !== 'touch' && Math.hypot(tether.px - tether.ax, tether.py - tether.ay) > 6) {
+                    tether.moved = true;
+                    document.body.classList.add('webbing');
+                    const sel = getSelection && getSelection(); if (sel && sel.removeAllRanges) sel.removeAllRanges();
+                    if (tether.item) tether.spring = drag(tether.item, e);
+                    wake();
+                }
+            }, { passive: true });
+            const release = (e) => {
+                if (!tether || e.pointerId !== tether.id || tether.phase !== 'held') return;
+                const t = tether;
+                document.body.classList.remove('webbing');
+                if (t.moved) { blockClick = true; setTimeout(() => { blockClick = false; }, 60); }
+                if (t.moved || performance.now() - t.t0 > 220) {
+                    t.phase = 'snap'; t.snapT0 = performance.now(); t.sx = t.gx; t.sy = t.gy;
+                    t.splat.hold = false; t.splat.t0 = performance.now() - 200;
+                    if (t.spring) t.spring.release = true;
+                    burst(t.gx, t.gy, 10, 160);
+                } else { t.splat.hold = false; tether = null; }
+                wake();
+            };
+            addEventListener('pointerup', release, true);
+            addEventListener('pointercancel', release, true);
+            addEventListener('click', (e) => { if (blockClick) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+            const tick = (now) => {
+                const dt = Math.min((now - prev) / 1000, 0.033); prev = now;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+                // springs (dragged / returning items)
+                for (let i = springs.length - 1; i >= 0; i--) {
+                    const s = springs[i], held = tether && tether.spring === s && tether.phase === 'held';
+                    const tx = held ? clamp(tether.px - tether.ax, 300) : 0, ty = held ? clamp(tether.py - tether.ay, 300) : 0, tr = held ? clamp((tether.px - tether.ax) * 0.03, 8) : 0;
+                    const k = held ? 260 : 170, c = held ? 24 : 8;
+                    const n = Math.ceil(dt / 0.008) || 1, h = dt / n;
+                    for (let j = 0; j < n; j++) {
+                        s.vx += ((tx - s.x) * k - s.vx * c) * h; s.vy += ((ty - s.y) * k - s.vy * c) * h; s.vr += ((tr - s.r) * k - s.vr * c) * h;
+                        s.x += s.vx * h; s.y += s.vy * h; s.r += s.vr * h;
+                    }
+                    s.el.style.translate = s.x.toFixed(1) + 'px ' + s.y.toFixed(1) + 'px'; s.el.style.rotate = s.r.toFixed(2) + 'deg';
+                    if (!held && s.release && Math.abs(s.x) + Math.abs(s.y) + Math.abs(s.vx) * 0.05 + Math.abs(s.vy) * 0.05 < 0.6) {
+                        s.el.style.translate = ''; s.el.style.rotate = ''; s.el.style.zIndex = s.z; s.el.style.transition = s.tr; s.el.classList.remove('webbed');
+                        springs.splice(i, 1);
+                    }
+                }
+                // shots
+                for (let i = shots.length - 1; i >= 0; i--) {
+                    const s = shots[i], a = now - s.t0;
+                    if (a > 620) { shots.splice(i, 1); continue; }
+                    const f = ease(Math.min(1, a / 140)), al = a < 260 ? 1 : 1 - (a - 260) / 360;
+                    silk(s.x0, s.y0, s.x0 + (s.x1 - s.x0) * f, s.y0 + (s.y1 - s.y0) * f, 10 * (1 - f), 0, 1.5, al);
+                }
+                // splats
+                for (let i = splats.length - 1; i >= 0; i--) {
+                    const s = splats[i], a = now - s.t0;
+                    if (a < 0) continue;
+                    if (!s.hold && a > s.life) { splats.splice(i, 1); continue; }
+                    const g = Math.min(1, a / 130), grow = ease(g) * (1 + 0.15 * Math.sin(g * 3.14159));
+                    const al = s.hold ? 1 : Math.max(0, 1 - Math.max(0, a - s.life * 0.55) / (s.life * 0.45));
+                    web(s.x, s.y, grow, al, s.seed, s.scale);
+                }
+                // tether
+                if (tether) {
+                    const t = tether;
+                    let gx = t.px, gy = t.py;
+                    if (t.spring) { gx = t.ax + t.spring.x; gy = t.ay + t.spring.y; }
+                    if (t.phase === 'held') {
+                        t.gx = gx; t.gy = gy;
+                        const st = Math.hypot(gx - t.ax, gy - t.ay);
+                        if (t.moved) {
+                            const wob = Math.sin(now / 35) * Math.min(3, st / 60);
+                            silk(t.ax, t.ay, gx, gy, 14 * Math.exp(-st / 140), wob, Math.max(0.8, 1.9 - st / 260), 1);
+                            if (t.item) {
+                                const r = t.item.getBoundingClientRect();
+                                const cs = [[r.left, r.top], [r.right, r.top], [r.left, r.bottom], [r.right, r.bottom]].sort((a, b) => Math.hypot(a[0] - t.ax, a[1] - t.ay) - Math.hypot(b[0] - t.ax, b[1] - t.ay)).slice(0, 2);
+                                cs.forEach((c2) => silk(t.ax, t.ay, c2[0], c2[1], 8, Math.sin(now / 40 + c2[0]) * 1.5, 0.9, 0.7));
+                            }
+                            if (Math.random() < 0.5) parts.push({ x: gx, y: gy, vx: (Math.random() - 0.5) * 120, vy: (Math.random() - 0.5) * 120, life: 0.35, t: 0 });
+                            web(gx, gy, 0.45, 0.9, t.splat.seed + 7, 0.6);
+                        }
+                    } else {
+                        const a = (now - t.snapT0) / 420;
+                        if (a >= 1) { tether = null; }
+                        else {
+                            const f = a * a, ex = t.sx + (t.ax - t.sx) * f, ey = t.sy + (t.ay - t.sy) * f;
+                            silk(t.ax, t.ay, ex, ey, 0, Math.sin(a * 42) * 26 * (1 - a), Math.max(0.8, 1.6 * (1 - a * 0.5)), 1 - a * 0.4);
+                        }
+                    }
+                }
+                // particles
+                for (let i = parts.length - 1; i >= 0; i--) {
+                    const p = parts[i]; p.t += dt;
+                    if (p.t > p.life) { parts.splice(i, 1); continue; }
+                    p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.94; p.vy *= 0.94;
+                    const al = 1 - p.t / p.life;
+                    ctx.strokeStyle = 'rgba(255,255,255,' + al.toFixed(2) + ')'; ctx.lineWidth = 1;
+                    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 0.06, p.y - p.vy * 0.06); ctx.stroke();
+                }
+                if (shots.length || splats.length || parts.length || springs.length || tether) requestAnimationFrame(tick);
+                else { running = false; ctx.clearRect(0, 0, W, H); }
+            };
+        })();
     </script>
 </body>
 </html>
