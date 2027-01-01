@@ -394,20 +394,6 @@
         @keyframes chipShine { 0% { box-shadow: 0 0 0 0 rgba(255,0,51,0.7); } 100% { box-shadow: 0 0 0 12px rgba(255,0,51,0); } }
         @media (prefers-reduced-motion: reduce), (pointer: coarse) { #sparks2 { display: none; } .chip:hover { animation: none; } }
 
-        /* --- PORTAL OPEN --- */
-        .portal { position: fixed; width: 0; height: 0; pointer-events: none; z-index: 9998; }
-        .portal i { position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%) scale(0); }
-        .portal .r1 { width: 75px; height: 75px; border: 3px dotted #ffa53a; box-shadow: 0 0 10px #ff7a00, inset 0 0 10px #ff7a00; animation: portalOpen 1s cubic-bezier(.2,.9,.3,1) forwards; }
-        .portal .r2 { width: 56px; height: 56px; border: 2px dashed #ffd27a; box-shadow: 0 0 7px #ffb000; animation: portalOpen2 1s cubic-bezier(.2,.9,.3,1) forwards; }
-        .portal .core { width: 50px; height: 50px; background: radial-gradient(circle, rgba(255,122,0,0.35) 0%, rgba(255,0,51,0.18) 55%, transparent 72%); animation: portalCore 1s ease-out forwards; }
-        .portal.closing .r1, .portal.closing .r2, .portal.closing .core { animation-direction: reverse; animation-duration: 0.6s; }
-        @keyframes portalOpen { 0% { transform: translate(-50%,-50%) scale(0) rotate(0deg); opacity: 0; } 25% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(-50%,-50%) scale(1.4) rotate(300deg); opacity: 0; } }
-        @keyframes portalOpen2 { 0% { transform: translate(-50%,-50%) scale(0) rotate(0deg); opacity: 0; } 25% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(-50%,-50%) scale(1.5) rotate(-360deg); opacity: 0; } }
-        @keyframes portalCore { 0% { transform: translate(-50%,-50%) scale(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(-50%,-50%) scale(1.8); opacity: 0; } }
-        .pspark { position: absolute; left: 0; top: 0; width: 3px; height: 3px; border-radius: 50%; background: #ffb13d; box-shadow: 0 0 4px 1px #ff7a00; animation: pspark var(--t, 900ms) ease-out forwards; }
-        @keyframes pspark { 0% { transform: translate(var(--x), var(--y)) scale(1); opacity: 1; } 100% { transform: translate(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy))) scale(0.2); opacity: 0; } }
-        @media (prefers-reduced-motion: reduce) { .portal { display: none; } }
-
         /* --- 3D EXTRUDED NAME --- */
         .name-stage { position: relative; width: 100%; max-width: 1000px; height: calc(var(--ch, 90px) + 190px); margin: 0 auto 0.5rem; perspective: 1100px; }
         .name-card { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
@@ -431,10 +417,24 @@
 
         /* --- ROAMING RARE SPIDERS --- */
         #roam { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9000; }
-        #spTag { position: fixed; z-index: 10001; pointer-events: none; padding: 6px 10px; border-radius: 10px; background: rgba(10,10,12,0.92); border: 1px solid var(--tag, #fff); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; line-height: 1.45; box-shadow: 0 0 16px var(--tag, #fff); opacity: 0; transition: opacity 0.15s; white-space: nowrap; }
-        #spTag b { display: block; font-size: 0.78rem; }
-        #spTag i { font-style: italic; color: #aaa; }
-        @media (prefers-reduced-motion: reduce) { #roam, #spTag { display: none; } }
+        #spCard { position: fixed; left: 0; top: 0; z-index: 10001; width: 264px; max-width: calc(100vw - 16px); pointer-events: none; box-sizing: border-box; padding: 12px 14px; color: #fff; font-family: 'Inter', sans-serif; font-size: 12px; line-height: 1.4; text-align: left; background: linear-gradient(160deg, rgba(26,20,26,0.97), rgba(8,8,11,0.97)); border: 1px solid var(--rc); border-radius: 4px 16px 4px 16px; box-shadow: 0 0 22px -4px var(--rc), 0 12px 30px rgba(0,0,0,0.6); opacity: 0; transition: opacity 0.14s; }
+        #spCard.on { opacity: 1; }
+        #spCard .sh { display: flex; justify-content: space-between; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #c9c5d0; }
+        #spCard .sh em { font-style: normal; font-weight: 700; color: var(--rc); }
+        #spCard h6 { margin: 5px 0 0; font-family: 'Orbitron', sans-serif; font-size: 15px; line-height: 1.25; font-weight: 700; color: #fff; text-transform: none; letter-spacing: 0; }
+        #spCard small { display: block; margin-bottom: 8px; font-size: 11px; font-style: italic; color: #a9a5b2; }
+        #spCard .sb { display: grid; grid-template-columns: 56px 1fr 18px; align-items: center; gap: 8px; margin: 3px 0; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #c9c5d0; }
+        #spCard .sb i { height: 6px; background: rgba(255,255,255,0.13); transform: skewX(-20deg); overflow: hidden; }
+        #spCard .sb u { display: block; height: 100%; background: var(--rc); animation: spFill 0.45s ease-out; }
+        #spCard .sb b { text-align: right; color: #fff; }
+        #spCard .sa { margin: 10px 0 8px; padding: 8px 10px; background: rgba(255,255,255,0.07); border-radius: 4px 10px 4px 10px; }
+        #spCard .sa strong { display: block; font-family: 'Orbitron', sans-serif; font-size: 12px; color: var(--rc); }
+        #spCard .sa p { margin: 2px 0 0; font-size: 12px; line-height: 1.4; color: #eeecf2; }
+        #spCard .sf div { display: flex; gap: 8px; font-size: 11px; color: #e4e1ea; }
+        #spCard .sf span { flex: 0 0 50px; font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 1.6; color: #a9a5b2; }
+        #spCard .sf .st { color: var(--rc); font-weight: 600; }
+        @keyframes spFill { from { width: 0; } }
+        @media (prefers-reduced-motion: reduce) { #roam, #spCard { display: none; } }
     </style>
 </head>
 <body>
@@ -924,45 +924,6 @@
                     const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.2, v = (small ? 170 : 300) * (0.35 + Math.random() * 0.9);
                     emit(e.clientX, e.clientY, Math.cos(a) * v, Math.sin(a) * v, 0.5 + Math.random() * 0.8, 0.9 + Math.random() * 1.2, Math.random() < 0.15);
                 }
-            });
-        })();
-
-        // Portal-opening effect on expand clicks
-        (() => {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            const portal = (x, y, opening) => {
-                const p = document.createElement('div');
-                p.className = 'portal' + (opening ? '' : ' closing');
-                p.style.left = x + 'px'; p.style.top = y + 'px';
-                p.innerHTML = '<i class="core"></i><i class="r2"></i><i class="r1"></i>';
-                const n = opening ? 24 : 10;
-                for (let i = 0; i < n; i++) {
-                    const a = (i / n) * Math.PI * 2 + Math.random() * 0.3, R = 36;
-                    const s = document.createElement('span');
-                    s.className = 'pspark';
-                    s.style.setProperty('--x', (Math.cos(a) * R).toFixed(1) + 'px');
-                    s.style.setProperty('--y', (Math.sin(a) * R).toFixed(1) + 'px');
-                    const v = 15 + Math.random() * 25;
-                    s.style.setProperty('--dx', (Math.cos(a + 1.2) * v + Math.cos(a) * 15).toFixed(1) + 'px');
-                    s.style.setProperty('--dy', (Math.sin(a + 1.2) * v + Math.sin(a) * 15 + 10).toFixed(1) + 'px');
-                    s.style.setProperty('--t', (700 + Math.random() * 600).toFixed(0) + 'ms');
-                    s.style.animationDelay = (Math.random() * 250).toFixed(0) + 'ms';
-                    p.appendChild(s);
-                }
-                document.body.appendChild(p);
-                setTimeout(() => p.remove(), 1700);
-            };
-            document.addEventListener('click', (e) => {
-                const btn = e.target.closest && e.target.closest('.skill-toggle, .acc-toggle, .skills-all');
-                if (!btn) return;
-                const x = e.clientX || btn.getBoundingClientRect().left + 40;
-                const y = e.clientY || btn.getBoundingClientRect().top + 20;
-                setTimeout(() => {
-                    const opened = btn.classList.contains('skills-all')
-                        ? btn.textContent.includes('Collapse')
-                        : btn.closest('.acc').classList.contains('open');
-                    portal(x, y, opened);
-                }, 0);
             });
         })();
 
@@ -1620,346 +1581,502 @@
             };
         })();
 
-        // 50 rare / powerful / special spider species roaming the whole page with physics
+        // ===== 100 rare spider species: hunting, webs, burrows, duels, signature abilities, game-style cards =====
         (() => {
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            const PH = window.PHYS || { g: 1500, wind: () => 0 };
-            const G = PH.g * 0.9, PI2 = Math.PI * 2, SCALE = 0.75;
-            const cv = document.createElement('canvas'); cv.id = 'roam'; document.body.appendChild(cv);
-            const ctx = cv.getContext('2d');
-            const tag = document.createElement('div'); tag.id = 'spTag'; document.body.appendChild(tag);
-            let VW = 0, VH = 0, dpr = 1;
-            const fit = () => { VW = innerWidth; VH = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = VW * dpr; cv.height = VH * dpr; };
-            fit(); addEventListener('resize', () => { fit(); refresh(); });
-            const RAR = { L: ['Legendary', '#ffd24a'], E: ['Epic', '#c77dff'], R: ['Rare', '#5ac8ff'] };
-            // name, latin, rarity, size, body, abdomen, legs, accent, pattern, flags(J jump W weave H hairy S spines I iridescent X sideways F fast D dance), speed, power, legLen, abdomen scale
-            const S = (n, l, r, sz, b, a, lg, ac, pt, fl, sp, pw, ll = 2, ak = 1) => ({ n, l, r, sz, b, a, lg, ac, pt, fl, sp, pw, ll, ak });
-            const SP = [
-                S('Goliath Birdeater', 'Theraphosa blondi', 'L', 34, '#4a3021', '#5a3a26', '#3f2819', '#c98b5a', 'plain', 'H', 0.55, 10, 1.6, 1.15),
-                S('Sydney Funnel-web', 'Atrax robustus', 'L', 22, '#10151f', '#0b0f18', '#121824', '#5aa0ff', 'gloss', 'F', 1.2, 9, 1.8),
-                S('Brazilian Wandering Spider', 'Phoneutria fera', 'L', 24, '#5b4630', '#6b5238', '#4a3826', '#d9b46a', 'bands', 'F', 1.5, 10, 2.4),
-                S('Black Widow', 'Latrodectus mactans', 'E', 16, '#0a0a0d', '#07070a', '#0d0d12', '#ff1a2e', 'hourglass', 'W', 0.9, 7, 2.1, 1.25),
-                S('Brown Recluse', 'Loxosceles reclusa', 'E', 14, '#a98b62', '#b49a70', '#9a7f58', '#4a3520', 'violin', '', 1.0, 6, 2.3),
-                S('Peacock Spider', 'Maratus volans', 'L', 11, '#2a2a35', '#1f4fd8', '#3a3a48', '#ff5a1f', 'fan', 'JD', 1.0, 4, 1.5, 0.95),
-                S('Redback', 'Latrodectus hasselti', 'E', 15, '#0a0a0a', '#0a0a0a', '#111111', '#ff2a1a', 'stripe', 'W', 0.9, 7, 2.1, 1.25),
-                S('Hercules Baboon', 'Hysterocrates hercules', 'E', 28, '#3b2a1f', '#4a3526', '#33241a', '#a07a52', 'plain', 'H', 0.7, 8, 1.7, 1.1),
-                S('Cobalt Blue Tarantula', 'Cyriopagopus lividus', 'L', 26, '#243a7a', '#23438f', '#2f6bd6', '#7fb6ff', 'plain', 'HI', 0.8, 8, 1.8, 1.05),
-                S('Gooty Sapphire Ornamental', 'Poecilotheria metallica', 'L', 26, '#3a5ea8', '#6c8fd0', '#4d78c9', '#e8f0ff', 'chevron', 'HI', 1.0, 8, 2.5),
-                S('Mexican Redknee', 'Brachypelma hamorii', 'E', 28, '#0d0d0f', '#1a1a1c', '#121214', '#ff5a1a', 'knees', 'H', 0.6, 7, 1.8, 1.1),
-                S('Greenbottle Blue', 'Chromatopelma cyaneoventris', 'E', 24, '#3fa86a', '#d23b2a', '#2d6fe0', '#9bff5f', 'plain', 'HI', 0.8, 6, 1.8, 1.1),
-                S('Giant Huntsman', 'Heteropoda maxima', 'L', 26, '#a88d66', '#b59a70', '#98805a', '#e8d5aa', 'bands', 'F', 1.6, 8, 3.0, 0.85),
-                S('Golden Silk Orb-weaver', 'Nephila clavipes', 'E', 20, '#7a5a20', '#e3b022', '#4a3a18', '#ffe27a', 'spots', 'W', 0.6, 6, 2.4, 1.4),
-                S("Darwin's Bark Spider", 'Caerostris darwini', 'L', 18, '#5a5048', '#6f6459', '#4d453e', '#c4b8a8', 'bumps', 'W', 0.7, 9, 2.0, 1.35),
-                S('Regal Jumper', 'Phidippus regius', 'R', 12, '#0c0c10', '#0e0e14', '#18181f', '#39ff88', 'dotsWhite', 'J', 1.3, 4, 1.4, 0.9),
-                S('Zebra Jumper', 'Salticus scenicus', 'R', 9, '#1a1a1a', '#2a2a2a', '#222222', '#f0f0f0', 'stripes', 'J', 1.4, 3, 1.4, 0.9),
-                S('Spiny Orb-weaver', 'Gasteracantha cancriformis', 'E', 14, '#1a1a1a', '#f2f2f2', '#222222', '#ff2a2a', 'spine', 'WS', 0.7, 6, 1.7, 1.3),
-                S('Bolas Spider', 'Mastophora hutchinsoni', 'E', 14, '#d8c9a8', '#e8dcc0', '#c9b890', '#ffffff', 'plain', 'W', 0.6, 5, 1.9, 1.3),
-                S('Ogre-faced Net-casting', 'Deinopis spinosa', 'E', 16, '#6b5c48', '#5c4e3c', '#54483a', '#ffffff', 'eyesBig', '', 0.9, 6, 2.5, 0.6),
-                S('Hellfire Trapdoor', 'Cyclocosmia ricketti', 'L', 20, '#4a2f1c', '#3a2416', '#3a2a1e', '#c86a2a', 'disc', '', 0.5, 9, 1.4),
-                S('Carolina Wolf Spider', 'Hogna carolinensis', 'R', 18, '#6a5a48', '#5a4c3c', '#5a4c3c', '#c8b496', 'stripeLong', 'F', 1.7, 5, 2.1),
-                S('Fishing Spider', 'Dolomedes triton', 'R', 20, '#5c5044', '#6a5c4e', '#4e4438', '#f0e8d8', 'sideStripe', '', 1.3, 5, 2.3),
-                S('Goldenrod Crab Spider', 'Misumena vatia', 'R', 11, '#f2e06a', '#f8f1a8', '#e9d24a', '#ffffff', 'plain', 'X', 0.9, 3, 1.6, 1.15),
-                S('Mouse Spider', 'Missulena bradleyi', 'R', 18, '#0a0a0e', '#0a0a0e', '#121218', '#d42a2a', 'headRed', '', 0.9, 7, 1.7),
-                S('Six-eyed Sand Spider', 'Hexophthalma hahni', 'L', 16, '#b69a6a', '#c8ad7c', '#a8905e', '#7a6238', 'mottle', '', 1.1, 10, 2.0),
-                S('Fringed Ornamental', 'Poecilotheria ornata', 'E', 24, '#9a8f88', '#b6a6a0', '#8a7f78', '#ffc0d0', 'chevron', 'H', 1.1, 7, 2.5),
-                S('Orange Baboon Tarantula', 'Pterinochilus murinus', 'E', 22, '#d8781e', '#e68a2c', '#c9661a', '#ffd0a0', 'plain', 'H', 1.2, 7, 1.8, 1.1),
-                S('Pinkfoot Goliath', 'Theraphosa apophysis', 'E', 30, '#3a2a22', '#4a382c', '#30221a', '#ff9ab8', 'plain', 'H', 0.6, 8, 1.7, 1.15),
-                S('Mexican Fireleg', 'Brachypelma boehmei', 'E', 26, '#1a1a1a', '#d8481a', '#e0661e', '#ffa04a', 'plain', 'H', 0.6, 6, 1.8, 1.1),
-                S('Salmon Pink Birdeater', 'Lasiodora parahybana', 'E', 30, '#6e4a3a', '#8e5f4a', '#ff9b86', '#ffc4b4', 'plain', 'H', 0.6, 8, 1.7, 1.15),
-                S('Chilean Rose', 'Grammostola rosea', 'R', 24, '#7a5a52', '#8a6a60', '#8a5a58', '#ffb0b0', 'plain', 'H', 0.5, 4, 1.7, 1.1),
-                S('Curly Hair Tarantula', 'Tliltocatl albopilosus', 'R', 24, '#3a2a1a', '#4a3a24', '#3a2a1a', '#f2d8a0', 'plain', 'H', 0.6, 4, 1.7, 1.1),
-                S('Tiger Rump', 'Davus fasciatus', 'R', 18, '#1a1a1a', '#e0c030', '#2a2a2a', '#ff7a1a', 'stripes', '', 0.9, 4, 1.8),
-                S('Arrow-shaped Micrathena', 'Micrathena sagittata', 'R', 12, '#1a1a1a', '#f0e070', '#222222', '#d02020', 'spine', 'WS', 0.7, 4, 1.6, 1.3),
-                S('Bird-dropping Spider', 'Phrynarachne decipiens', 'R', 14, '#efe9dc', '#fbf7ee', '#8a7a66', '#3a2f26', 'blotch', '', 0.4, 3, 1.5, 1.3),
-                S('Ant-mimic Jumper', 'Myrmarachne plataleoides', 'R', 9, '#1a1410', '#221a14', '#2a2018', '#c25a1a', 'plain', 'J', 1.6, 3, 1.5, 0.8),
-                S('Spitting Spider', 'Scytodes thoracica', 'R', 12, '#d8caa8', '#e4d8b8', '#c8b890', '#1a1a1a', 'dots', '', 0.9, 5, 2.4, 0.95),
-                S('Diving Bell Spider', 'Argyroneta aquatica', 'E', 12, '#a8b0b8', '#d0e4f0', '#8a9098', '#ffffff', 'bubble', '', 0.8, 5, 1.9, 1.2),
-                S('Mirror Spider', 'Thwaitesia argentiopunctata', 'E', 10, '#707070', '#c8d0d8', '#505058', '#ffffff', 'mirror', 'W', 0.6, 4, 1.7, 1.2),
-                S('Christmas Jewel Spider', 'Austracantha minax', 'R', 12, '#1a1a1a', '#f2d21a', '#222222', '#e01a1a', 'spine', 'WS', 0.7, 4, 1.6, 1.3),
-                S('Giant Lichen Huntsman', 'Pandercetes gracilis', 'E', 22, '#6a7a5a', '#7a8a6a', '#5a6a4a', '#c8d8b0', 'mottle', 'F', 1.3, 7, 2.6),
-                S('Martinique Pinktoe', 'Caribena versicolor', 'E', 22, '#2a2a1a', '#7a2a4a', '#1a6a5a', '#ff5ad8', 'plain', 'HI', 1.0, 5, 2.0, 1.1),
-                S('Venezuelan Suntiger', 'Psalmopoeus irminia', 'R', 20, '#3a2a14', '#d8781e', '#2a1a0a', '#ffb04a', 'stripes', 'H', 1.1, 5, 2.0),
-                S('Desert Blond Tarantula', 'Aphonopelma chalcodes', 'R', 24, '#d2b48a', '#e0c59c', '#c2a47a', '#fff0d0', 'plain', 'H', 0.6, 4, 1.7, 1.1),
-                S('Brazilian Whiteknee', 'Acanthoscurria geniculata', 'E', 26, '#1a1a1a', '#2a2a2a', '#1a1a1a', '#fafafa', 'knees', 'H', 0.7, 7, 1.8, 1.1),
-                S('King Baboon', 'Pelinobius muticus', 'E', 30, '#c8901a', '#d8a030', '#b8801a', '#ffe08a', 'plain', 'H', 0.6, 8, 1.7, 1.15),
-                S('Tasmanian Cave Spider', 'Hickmania troglodytes', 'R', 24, '#e8e0c8', '#f2ecd8', '#dcd2b4', '#fffaf0', 'plain', '', 0.7, 6, 3.0, 0.8),
-                S('Trinidad Chevron', 'Psalmopoeus cambridgei', 'R', 22, '#5a5a28', '#6a6a30', '#4a4a20', '#c8d860', 'chevron', 'H', 1.0, 4, 2.0),
-                S('Giant Forest Jumper', 'Hyllus giganteus', 'E', 14, '#141414', '#181818', '#1a1a1a', '#ff8a1a', 'dotsWhite', 'J', 1.3, 6, 1.5, 0.9)
-            ];
-            const rnd = (a, b) => a + Math.random() * (b - a);
-            const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-            const turn = (a, b, k) => { const d = ((b - a + Math.PI) % PI2 + PI2) % PI2 - Math.PI; return a + d * Math.min(1, k); };
-            const mulb = (seed) => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+            const PH = window.PHYS || { g: 1500, wind: () => 0 }, G = PH.g * 0.9, PI = Math.PI, PI2 = PI * 2, SCALE = 0.74;
+            const DATA = `Goliath Birdeater|Theraphosa blondi|L|34|#4a3021|#5a3a26|#3f2819|#c98b5a|plain|T|1.6|1.15|H|ambush|hairs|creep|hairs|9,4,3,4|Northern South America|Hair Storm|Heaviest spider known. Kicks clouds of barbed hairs.
+Sydney Funnel-web|Atrax robustus|L|22|#10151f|#0b0f18|#121824|#5aa0ff|gloss|N|1.8|1|f|burrow|threat|burst|strike|10,6,6,6|Sydney, Australia|Funnel Strike|Bursts from a silk funnel with venom dangerous to people.
+Brazilian Wandering Spider|Phoneutria fera|L|24|#5b4630|#6b5238|#4a3826|#d9b46a|bands|N|2.3|1||chase|threat|burst|threat|10,8,2,5|Amazon basin|War Stance|Rears up, arms high, and sways before it strikes.
+Black Widow|Latrodectus mactans|E|16|#0a0a0d|#07070a|#15151c|#ff1a2e|hourglass|O|2.1|1.25||tangle|drop|creep|glow|8,3,8,5|North America|Hourglass Warning|Red hourglass warns of a potent nerve venom.
+Brown Recluse|Loxosceles reclusa|E|14|#a98b62|#b49a70|#9a7f58|#4a3520|violin|N|2.3|1||chase|dash|steady|strike|7,6,3,9|Central and southern USA|Silent Bite|Six-eyed night hunter. Venom can destroy tissue.
+Peacock Spider|Maratus volans|L|11|#2a2a35|#1f4fd8|#3a3a48|#ff5a1f|fan|J|1.5|0.95|JD|pounce|jump|stop|fan|2,8,2,5|Australia|Rainbow Fan|Male raises a dazzling flap and dances to court.
+Redback|Latrodectus hasselti|E|15|#0a0a0a|#0a0a0a|#15151a|#ff2a1a|stripe|O|2.1|1.25||tangle|curl|creep|reel|8,3,8,5|Australia|Tripwire Trap|Taut sticky lines yank crawling prey off the ground.
+Hercules Baboon|Hysterocrates hercules|E|28|#3b2a1f|#4a3526|#33241a|#a07a52|plain|T|1.7|1.1|H|burrow|threat|creep|burst|8,4,3,7|Nigeria|Deep Digger|Heavyweight burrower that is almost never seen.
+Cobalt Blue Tarantula|Cyriopagopus lividus|L|26|#243a7a|#23438f|#2f6bd6|#7fb6ff|plain|T|1.8|1.05|HI|burrow|threat|burst|shimmer|8,7,4,6|Myanmar and Thailand|Blue Flash|Fast, fierce burrower with electric-blue legs.
+Gooty Sapphire|Poecilotheria metallica|L|26|#3a5ea8|#6c8fd0|#4d78c9|#e8f0ff|chevron|T|2.2|1|HI|ambush|dash|burst|shimmer|8,8,3,6|Andhra Pradesh, India|Sapphire Skin|Blue from nanostructures, not pigment. Very rare.
+Mexican Redknee|Brachypelma hamorii|E|28|#0d0d0f|#1a1a1c|#17171a|#ff5a1a|knees|T|1.8|1.1|H|ambush|hairs|creep|hairs|6,3,3,4|Pacific Mexico|Hair Kick|Calm and long-lived. Flicks itchy hairs if pushed.
+Greenbottle Blue|Chromatopelma cyaneopubescens|E|24|#3fa86a|#d23b2a|#2d6fe0|#9bff5f|plain|T|1.8|1.1|HI|ambush|hairs|creep|web|6,6,7,3|Venezuela|Silk Carpet|Covers its home ground in sheets of silk.
+Giant Huntsman|Heteropoda maxima|L|27|#a88d66|#b59a70|#98805a|#e8d5aa|bands|C|2.7|0.85||chase|dash|burst|run|7,9,1,7|Laos|Widest Reach|Largest known leg span, up to about 30 cm.
+Golden Silk Orb-weaver|Trichonephila clavipes|E|20|#8a8a80|#e3a022|#6a4a18|#ffe27a|spots|O|2.3|1.2|lgb|orb|shake|steady|web|5,3,10,3|Americas|Golden Web|Spins yellow silk that gleams in sunlight.
+Darwin's Bark Spider|Caerostris darwini|L|18|#5a5048|#6f6459|#4d453e|#c4b8a8|bumps|O|1.9|1.3|b|orb|drop|steady|web|5,3,10,7|Madagascar|River Bridge|Toughest silk known. Webs can span a river.
+Regal Jumper|Phidippus regius|R|13|#0c0c10|#0e0e14|#22222a|#39ff88|dotsWhite|J|1.4|0.95|J|pounce|jump|stop|leap|4,8,3,5|Southeastern USA|Precision Leap|Big front eyes lock on, then it leaps on a safety line.
+Zebra Jumper|Salticus scenicus|R|9|#1a1a1a|#2a2a2a|#2c2c2c|#f0f0f0|stripes|J|1.4|0.95|J|pounce|jump|stop|leap|2,8,3,6|Northern Hemisphere|Wall Stalker|Creeps up sunny walls, anchors a thread, pounces.
+Spiny Orb-weaver|Gasteracantha cancriformis|E|14|#1a1a1a|#f2f2f2|#2a2a2a|#ff2a2a|spine|O|1.5|1.3||orb|drop|creep|spike|4,2,8,4|Americas|Spike Armour|Six hard spines make it a painful mouthful.
+Bolas Spider|Mastophora hutchinsoni|E|14|#d8c9a8|#e8dcc0|#c9b890|#ffffff|bumps|O|1.7|1.35||bolas|curl|creep|bolas|4,2,8,7|North America|Moth Lasso|Fakes moth scent, then swings a sticky blob.
+Net-casting Spider|Deinopis spinosa|E|16|#6b5c48|#5c4e3c|#64563f|#ffffff|eyesBig|S|2.6|0.75|l|net|hide|sway|net|4,6,9,8|Southeastern USA|Net Throw|Huge night eyes. Throws a stretchy net over prey.
+Hourglass Trapdoor|Cyclocosmia ricketti|L|20|#4a2f1c|#3a2416|#3a2a1e|#c86a2a|disc|T|1.3|1.1|d|burrow|burrow|creep|plug|6,2,5,9|China|Shield Plug|Blocks its burrow with an armoured disc on its rear.
+Carolina Wolf Spider|Hogna carolinensis|R|19|#6a5a48|#5a4c3c|#5a4c3c|#c8b496|stripeLong|N|2|1||chase|dash|burst|run|5,9,1,6|North America|Night Sprint|Runs prey down. Eyes shine back in torchlight.
+Six-spotted Fishing Spider|Dolomedes triton|R|20|#5c5044|#6a5c4e|#4e4438|#f0e8d8|sideStripe|N|2.3|1|w|fish|dash|burst|ripple|5,7,2,6|North America|Water Walk|Reads ripples, rows over water and dives for prey.
+Goldenrod Crab Spider|Misumena vatia|R|11|#f2e06a|#f8f1a8|#e9d24a|#ff8a8a|plain|C|1.6|1.15|X|ambush|hide|creep|color|4,2,1,10|North America and Europe|Colour Shift|Turns white or yellow to match its flower.
+Red-headed Mouse Spider|Missulena occatoria|R|18|#0a0a0e|#10142a|#15151c|#e02a2a|headRed|T|1.4|1|d|burrow|threat|creep|strike|8,4,4,6|Australia|Red Alert|Scarlet-headed males roam in broad daylight.
+Six-eyed Sand Spider|Hexophthalma hahni|L|16|#b69a6a|#c8ad7c|#a8905e|#7a6238|mottle|C|1.9|1||ambush|hide|creep|hide|9,7,1,10|Southern Africa|Sand Cloak|Buries itself in sand, then strikes in a flash.
+Fringed Ornamental|Poecilotheria ornata|E|24|#9a8f88|#b6a6a0|#8a7f78|#ffc0d0|chevron|T|2.2|1|H|ambush|dash|burst|hide|8,8,3,8|Sri Lanka|Tree Phantom|Bark camouflage and a lightning retreat uphill.
+Orange Baboon Tarantula|Pterinochilus murinus|E|22|#d8781e|#e68a2c|#c9661a|#ffd0a0|plain|T|1.8|1.1|H|burrow|threat|burst|threat|8,8,6,3|Africa|Orange Fury|Famous temper. Rears and hisses at the least threat.
+Pinkfoot Goliath|Theraphosa apophysis|E|30|#3a2a22|#4a382c|#33241c|#ff9ab8|feet|T|1.7|1.15|H|ambush|hairs|creep|hairs|8,4,3,4|Venezuela and Colombia|Pink Steps|Young wear pink feet that fade as they grow up.
+Mexican Fireleg|Brachypelma boehmei|E|26|#c8702a|#1a1a1a|#e0661e|#ffa04a|plain|T|1.8|1.1|H|ambush|hairs|creep|hairs|6,3,3,2|Guerrero, Mexico|Fire Legs|Blazing orange legs and quick to kick hairs.
+Salmon Pink Birdeater|Lasiodora parahybana|E|30|#4a3230|#5e403a|#54383a|#ff9b86|plain|T|1.7|1.15|H|ambush|hairs|creep|threat|8,5,3,4|Brazil|Giant Stride|One of the largest tarantulas in the world.
+Chilean Rose|Grammostola rosea|R|24|#7a5a52|#8a6a60|#8a5a58|#ffb0b0|plain|T|1.7|1.1|H|ambush|curl|creep|curl|4,2,2,5|Chile|Desert Fast|Can go for months without a single meal.
+Curly Hair Tarantula|Tliltocatl albopilosus|R|24|#3a2a1a|#4a3a24|#3a2a1a|#f2d8a0|plain|T|1.7|1.1|H|burrow|hairs|creep|hairs|4,3,3,5|Central America|Curly Coat|Long curled hairs cover its whole body.
+Tiger Rump|Davus fasciatus|R|18|#7a3a1a|#1a1a1a|#2a2a2a|#ff7a1a|stripes|T|1.7|1.05|H|burrow|dash|burst|run|4,7,4,6|Central America|Tiger Stripes|Bold striped rear and a bolt straight into cover.
+Arrow-shaped Micrathena|Micrathena sagittata|R|12|#8a2a1a|#f0d040|#7a2a1a|#d02020|horns|O|1.6|1.15|l|orb|drop|creep|spike|3,2,8,4|North and Central America|Arrow Spines|Two flared spines turn it into an arrowhead.
+Bird-dropping Spider|Phrynarachne decipiens|R|14|#efe9dc|#fbf7ee|#8a7a66|#3a2f26|blotch|C|1.4|1.3|X|ambush|curl|creep|curl|3,1,1,10|Southeast Asia|Dropping Disguise|Poses as bird droppings so flies come to it.
+Kerengga Ant-mimic|Myrmaplata plataleoides|R|10|#a8481a|#b85a22|#9a4418|#ffb060|plain|M|1.6|0.75|JM|pounce|jump|zig|wave|2,8,2,10|South and Southeast Asia|Ant Mask|Copies weaver ants, feelers and all.
+Spitting Spider|Scytodes thoracica|R|12|#e0cfa0|#e4d8b8|#c8b890|#1a1a1a|dots|N|2.3|0.95||spit|spit|creep|spit|6,2,8,6|Europe, now widespread|Glue Shot|Fires zigzag venom-glue that pins prey down.
+Diving Bell Spider|Argyroneta aquatica|E|13|#8a7a68|#a8b0b8|#7a6a58|#ffffff|bubble|N|1.9|1.15|wO|fish|dash|steady|bubble|5,5,7,6|Europe and Asia|Air Bell|Lives underwater inside a silk bubble of air.
+Mirror Spider|Thwaitesia argentiopunctata|E|10|#a8a060|#c8d0d8|#8a8a58|#ffffff|mirror|O|1.8|1.25||tangle|drop|creep|pulse|2,3,7,8|Australia|Mirror Shift|Silver plates shrink and grow when disturbed.
+Christmas Jewel Spider|Austracantha minax|R|12|#1a1a1a|#f2d21a|#222222|#e01a1a|spine|O|1.5|1.25|S|orb|drop|creep|spike|3,2,8,4|Australia|Jewel Colony|Spiny weavers that link their webs side by side.
+Lichen Huntsman|Pandercetes gracilis|E|22|#6a7a5a|#7a8a6a|#5a6a4a|#c8d8b0|mottle|C|2.4|1|H|ambush|hide|burst|hide|6,8,1,10|Queensland and New Guinea|Lichen Cloak|Fringed legs erase its outline on bark.
+Martinique Pinktoe|Caribena versicolor|E|22|#2a7a6a|#a02a4a|#2a6a7a|#ff7ad8|feet|T|1.8|1.1|HI|ambush|jump|stop|shimmer|4,6,5,4|Martinique|Colour Evolve|Hatches bright blue, grows up green and red.
+Venezuelan Suntiger|Psalmopoeus irminia|R|21|#1a1410|#2a1a10|#1e1610|#ff8a1a|stripes|T|2|1|Hk|ambush|dash|burst|run|6,9,4,6|Venezuela|Sun Flash|Orange leg bolts on black velvet. Very quick.
+Desert Blond Tarantula|Aphonopelma chalcodes|R|24|#d2b48a|#a08058|#c2a47a|#fff0d0|plain|T|1.7|1.1|H|burrow|hairs|creep|burst|4,2,3,5|Arizona and Mexico|Long Life|Females can live for more than 20 years.
+Brazilian Whiteknee|Acanthoscurria geniculata|E|27|#1a1a1a|#2a2024|#1c1c1c|#fafafa|knees|T|1.8|1.1|H|ambush|hairs|burst|strike|7,6,3,3|Brazil|Feeding Frenzy|Charges at almost any prey that moves.
+King Baboon|Pelinobius muticus|E|31|#b87a2a|#a86a22|#a8682a|#ffe08a|plain|T|1.7|1.15|H|burrow|threat|creep|threat|9,4,3,6|East Africa|Rumble|Rubs its legs to hiss. Digs very deep burrows.
+Tasmanian Cave Spider|Hickmania troglodytes|R|22|#7a5a40|#8a6a4c|#6a4e38|#e0c8a0|plain|S|3|0.9||tangle|hide|sway|web|4,3,8,7|Tasmania|Ancient Line|Lives for decades. Its lineage dates to Gondwana.
+Trinidad Chevron|Psalmopoeus cambridgei|R|22|#5a5a28|#6a6a30|#4a4a20|#ff8a3a|chevron|T|2|1|H|ambush|dash|burst|run|6,9,4,7|Trinidad|Chevron Dash|Green arrow markings and explosive speed.
+Giant Jumper|Hyllus giganteus|E|16|#2a2420|#3a3028|#2a2420|#ffb060|stripeLong|J|1.5|1|JH|pounce|jump|stop|leap|6,7,2,5|Southeast Asia|Heavy Leap|Largest jumping spider, up to about 2.5 cm.
+Fringed Portia|Portia fimbriata|L|13|#4a3a2c|#5a4636|#4a3a2c|#e0c8a0|mottle|J|1.8|0.95|JH|raid|jump|sway|pluck|6,6,5,10|Australia and Asia|Web Hacker|Plucks other spiders' webs to lure the owner out.
+Golden Wheel Spider|Carparachne aureoflava|L|16|#d8b060|#e8c478|#cfa452|#fff0c0|plain|C|1.9|1||chase|wheel|burst|wheel|4,10,2,7|Namib Desert|Cartwheel|Rolls down dunes to escape hunting wasps.
+Flic-flac Spider|Cebrennus rechenbergi|L|17|#d0b088|#dcc098|#c4a47a|#fff4dc|plain|C|2.2|0.95||chase|flip|burst|flip|4,10,2,7|Morocco|Flic-Flac|Somersaults away at about twice its running speed.
+Ray Spider|Theridiosoma gemmosum|E|8|#7a6a50|#c8c8b8|#8a7a5a|#ffffff|mirror|O|1.5|1.35||sling|drop|creep|sling|2,9,9,6|Europe and North America|Slingshot Web|Pulls its web into a cone and fires it at prey.
+Triangle Weaver|Hyptiotes cavatus|E|9|#7a6450|#8a7258|#6a5644|#d8c0a0|bumps|O|1.3|1.3||sling|hide|creep|sling|2,9,9,8|North America|Spring Trap|Stores power in its web, then launches with it.
+Pelican Spider|Eriauchenius workmani|L|12|#a83a2a|#b85a3a|#a04a34|#ffb090|plain|S|2.3|1.05|N|raid|drop|sway|lance|7,3,3,8|Madagascar|Long-Neck Lance|Impales other spiders on jaws held at arm's length.
+Trap-jaw Spider|Chilarchaea quellon|E|10|#8a5a30|#9a6a3c|#8a5a34|#ffd090|plain|N|1.7|1.1|N|ambush|curl|creep|snapjaw|6,9,2,7|Chile|Trap Jaw|Jaws lock wide open, then snap shut in an instant.
+Cave Robber|Trogloraptor marchingtoni|L|18|#b88a50|#c89a5c|#b08048|#ffe0a0|plain|S|2.5|1|Q|ambush|hide|sway|hook|6,5,4,9|Oregon and California|Hook Claws|Huge hooked feet hang ready in cave darkness.
+Bagheera|Bagheera kiplingi|E|10|#3a2a24|#a8542a|#c8903a|#7dff9a|stripeLong|J|1.7|0.9|JI|graze|jump|stop|chew|1,9,2,6|Mexico and Central America|Plant Raider|Mostly vegetarian. Steals buds from guard ants.
+Vampire Spider|Evarcha culicivora|E|10|#5a2a22|#8a2a22|#6a3a2c|#ff3a3a|plain|J|1.4|0.95|J|pounce|jump|stop|blood|3,8,2,6|Lake Victoria, East Africa|Blood Hunter|Picks out mosquitoes that have just fed on blood.
+Social Velvet Spider|Stegodyphus dumicola|E|13|#8a8478|#b0a898|#8a8070|#3a342c|dots|T|1.3|1.15|SH|social|curl|steady|swarm|5,4,8,5|Southern Africa|Pack Hunt|The colony pours out together to pin big prey.
+Colony Cobweb Spider|Anelosimus eximius|E|9|#a85a2a|#b87a4a|#a8683a|#fff0d8|sideStripe|O|1.7|1.2|S|social|drop|zig|swarm|3,5,9,5|Tropical Americas|Mega Colony|Thousands share one web and attack in sync.
+Ladybird Spider|Eresus kollari|E|14|#0e0e10|#f0281a|#1c1c1e|#0a0a0a|ladybird|T|1.25|1.1|Ht|burrow|threat|creep|glow|5,3,5,5|Europe|Ladybird Suit|Males turn scarlet with four black spots.
+Dewdrop Thief|Argyrodes elevatus|E|7|#3a2a20|#d8dce4|#5a4a3a|#ffffff|mirror|O|2|1.2||thief|drop|zig|hide|1,6,4,10|Americas|Silver Thief|Sneaks into bigger spiders' webs to steal food.
+Komac's Golden Orb-weaver|Trichonephila komaci|L|25|#9a9a8a|#c89a3a|#5a3a1a|#ffe9a0|bands|O|2.5|1.15|lgb|orb|shake|creep|web|6,3,10,3|Southern Africa and Madagascar|Metre Web|Largest golden orb-weaver, with webs to match.
+Writing Spider|Argiope aurantia|R|19|#c8c8c0|#f0d020|#3a2010|#1a1a1a|stripeLong|O|2.1|1.2|lzx|orb|shake|creep|script|5,3,9,3|North America|Zigzag Script|Stitches a bold silk zigzag down its web.
+Wasp Spider|Argiope bruennichi|R|17|#d0d0c4|#f8e040|#b89a50|#1a1a1a|stripes|O|2|1.15|lzx|orb|shake|creep|wrap|5,3,9,4|Europe and Asia|Silk Sheets|Wasp-striped. Smothers prey in wide bands of silk.
+Feather-legged Weaver|Uloborus plumipes|E|10|#a89880|#b8a890|#98886e|#f0e4d0|bumps|O|1.9|1.1|V|orb|hide|creep|wrap|1,3,10,8|Old World tropics|Venom-Free|No venom glands. Crushes prey in layers of silk.
+Northern Tree Funnel-web|Hadronyche formidabilis|L|25|#0c0c10|#16121a|#14141a|#b06aff|gloss|T|1.7|1.05|f|burrow|threat|burst|strike|10,6,6,8|Eastern Australia|Canopy Ambush|Tree-living funnel-web with dangerous venom.
+Noble False Widow|Steatoda nobilis|R|14|#3a1a10|#2a1a18|#5a2a18|#e8d0b0|violin|O|1.9|1.25||tangle|drop|creep|reel|6,4,8,5|Canary Islands, now Europe|Invader|Spreads fast and has been seen catching lizards.
+Tiny Patu|Patu digua|L|5|#d0a060|#e0b878|#c89858|#fff0c0|plain|O|1.5|1.25||orb|drop|creep|tiny|1,2,7,10|Colombia|Micro Mode|Among the smallest spiders. Males are under 0.5 mm.
+Mediterranean Widow|Latrodectus tredecimguttatus|E|16|#0a0a0c|#0a0a0c|#16161c|#ff2a20|thirteen|O|2|1.25||tangle|curl|creep|glow|8,3,8,5|Mediterranean to Central Asia|Thirteen Spots|Up to 13 red spots and a strong nerve venom.
+Red Widow|Latrodectus bishopi|L|15|#e0522a|#1a0a0a|#e85a2a|#ffd040|thirteen|O|2.1|1.25||tangle|drop|creep|reel|8,3,8,6|Florida, USA|Palmetto Trap|Rare widow that hangs its web in palmetto leaves.
+Yellow Sac Spider|Cheiracanthium punctorium|R|14|#e08a3a|#c8c070|#e0b060|#fff0a0|sideStripe|N|2|1.05||chase|threat|steady|sac|6,6,5,6|Europe|Silk Bunker|Mother guards her brood inside a sealed silk sac.
+David Bowie Huntsman|Heteropoda davidbowie|E|21|#e0701a|#e88a2a|#d8681a|#ffe04a|plain|C|2.4|0.95|H|chase|dash|burst|star|6,9,1,6|Malaysia|Glam Strike|Orange-haired hunter named after the rock star.
+Intertidal Spider|Desis marina|E|14|#8a3a2a|#9a9088|#a85a3a|#c0e8ff|plain|N|1.7|1.05|wG|fish|burrow|steady|tide|5,5,6,7|New Zealand coast|Tide Lock|Seals itself in silk and waits out high tide.
+Giant Fishing Spider|Ancylometes rufus|E|27|#6a4028|#7a5034|#6a4028|#f0d8b0|sideStripe|N|2.2|1|w|fish|dash|burst|ripple|8,8,2,6|South America|Deep Dive|Dives after prey wearing a film of air.
+Pirate Spider|Mimetus puritanus|E|11|#e0c890|#d0b880|#d8c088|#7a3a2a|dots|N|2.1|1.1|V|raid|drop|creep|pluck|6,5,2,9|North America|False Signal|Plucks a web like trapped prey, then bites its owner.
+Himalayan Jumper|Euophrys omnisuperstes|L|8|#2a2a30|#3a3a42|#33333a|#bfe8ff|plain|J|1.35|0.95|JH|pounce|jump|stop|cold|2,8,2,6|Himalaya|Summit Hunter|Lives as high as 6,700 m, near Mount Everest.
+Coastal Peacock|Maratus speciosus|E|10|#2a2a30|#2a5ae8|#4a4a50|#ff7a1a|fan|J|1.5|0.95|JD|pounce|jump|stop|fan|2,8,2,5|Western Australia|Flame Fan|Orange-fringed fan raised in a rapid dance.
+Blue-faced Peacock|Maratus personatus|E|10|#3a8aff|#6a5a4a|#5a4a40|#9ad4ff|plain|J|1.5|0.95|J|pounce|jump|stop|wave|2,8,2,5|Western Australia|Blue Mask|No fan at all. Courts with a bright blue face.
+Ornate UV Jumper|Cosmophasis umbratica|E|11|#1a3a3a|#2ac8a0|#2a4a4a|#b48aff|stripes|J|1.5|0.95|JI|pounce|jump|stop|shimmer|3,8,2,5|Southeast Asia|UV Signal|Males flash ultraviolet that only rivals can see.
+Jewelled Ant Hunter|Siler semiglaucus|E|9|#1a8ac8|#e84a2a|#1a5a8a|#6affea|sideStripe|J|1.5|0.95|JIV|pounce|jump|zig|wave|3,8,2,6|South and Southeast Asia|Ant Raider|Metallic jumper that makes a living hunting ants.
+White Crab Spider|Thomisus spectabilis|R|13|#ffffff|#fbfbff|#f0f0f8|#b48aff|plain|C|1.6|1.25|X|ambush|hide|creep|uv|4,2,1,9|Australia and Asia|UV Lure|Shines in ultraviolet, drawing bees to its flower.
+Wrap-around Spider|Dolophones conifera|E|14|#7a6a54|#8a7860|#6e5e4a|#c8b090|bumps|C|1.3|1.35||orb|hide|creep|hide|3,2,7,10|Australia|Twig Wrap|Flattens around a branch and seems to vanish.
+Long-horned Orb-weaver|Macracantha arcuata|L|14|#1a1a1a|#e8401a|#2a1a1a|#1a1a1a|horns|O|1.5|1.25|K|orb|drop|creep|spike|4,2,8,4|India to Southeast Asia|Curved Horns|Two great spines arch far longer than its body.
+Decoy Spider|Cyclosa mulmeinensis|E|9|#5a5048|#b0a898|#6a5e50|#e8e0d0|blotch|O|1.5|1.2|e|orb|shake|creep|decoy|2,4,8,10|Asia|Body Double|Builds copies of itself from prey and debris.
+Cellar Spider|Pholcus phalangioides|R|11|#c8b898|#b8ac94|#b0a080|#6a5a44|plain|S|4|0.85|l|tangle|whirl|bob|whirl|4,4,7,6|Worldwide|Blur Whirl|Whirls so fast that its body becomes a blur.
+Armoured Trapdoor|Liphistius malayanus|L|22|#5a2a1a|#4a3428|#4a2a1e|#d8a070|plain|T|1.5|1.1|dA|burrow|burrow|creep|burst|7,4,5,8|Malaysia|Living Fossil|Segmented back. Silk tripwires fan out from its door.
+Purse-web Spider|Atypus affinis|E|14|#4a3a2a|#5a4838|#4a3a2c|#c8a880|plain|T|1.2|1.05|tP|burrow|burrow|creep|sock|7,2,6,10|Europe|Silk Sock|Stabs prey straight through its silk tube.
+Green-fanged Tube Spider|Segestria florentina|E|18|#14141a|#1e1e22|#1a1a20|#2affa0|gloss|N|1.7|1.1|tG|burrow|burrow|burst|fangs|7,7,7,7|Southern Europe|Emerald Fangs|Metallic green jaws. Trip-lines ring its tube.
+Socotra Blue Baboon|Monocentropus balfouri|L|24|#4a6aa8|#d8c0a0|#4a78c8|#c8e0ff|plain|T|1.7|1.05|HSI|burrow|threat|burst|shimmer|7,6,6,5|Socotra, Yemen|Family Burrow|Rare tarantula that tolerates living in groups.
+Brazilian Jewel|Typhochlaena seladonia|L|15|#2a8a6a|#2a2a3a|#3a5a8a|#ffd060|chevron|T|1.5|1.1|HId|burrow|hide|creep|shimmer|3,4,6,8|Brazil|Bark Trapdoor|Jewel-coloured. Builds its trapdoor in tree bark.
+Neon Blue-leg|Birupes simoroxigorum|L|24|#8a7a6a|#9a8a7a|#1a5aff|#6ad0ff|plain|T|1.9|1|HI|burrow|threat|burst|shimmer|7,7,4,7|Sarawak, Borneo|Neon Legs|Electric-blue legs. First described in 2019.
+Horned Baboon|Ceratogyrus darlingi|E|24|#8a7454|#7a6648|#7a6648|#f0e0b8|mottle|T|1.7|1.1|HC|burrow|threat|creep|threat|8,5,7,5|Southern Africa|Back Horn|Carries a horn on its back. Its purpose is debated.
+Blue Fang Skeleton|Ephebopus cyanognathus|L|23|#5a4a30|#3a2a20|#4a4030|#f0e090|chevron|T|1.8|1.05|HU|burrow|hairs|burst|fangs|7,7,5,6|French Guiana|Palp Flick|Blue fangs. Flicks hairs from its front palps.
+Flattie Spider|Selenops insularis|E|17|#a08868|#b09878|#948060|#f0e0c0|bands|C|2.2|1||ambush|snap|burst|turn|4,10,1,8|Caribbean|Snap Turn|Flatties spin to strike in about an eighth of a second.
+Two-tailed Spider|Hersilia savignyi|E|14|#8a7a62|#a0907a|#7c6c56|#e8d8b8|mottle|C|2.6|1|B|circle|dash|burst|wrap|3,9,9,9|South Asia|Silk Orbit|Races around its prey, wrapping it as it runs.
+Green Lynx Spider|Peucetia viridans|E|15|#4ac83a|#6ae04a|#a8d860|#ff6a3a|chevron|N|2|1|lV|pounce|spit|stop|spit|5,8,3,7|Southern USA to Central America|Venom Squirt|Leaps on prey. Guarding mothers can spray venom.
+Milk-feeding Ant-mimic|Toxeus magnus|L|10|#1a1a1e|#2a2a30|#2a2424|#ffe8c0|plain|M|1.6|0.75|JMS|pounce|jump|zig|milk|2,8,2,9|East Asia|Milk Mother|Feeds its young a milk-like fluid. Very rare in spiders.`;
+            const RAR = { L: ['LEGENDARY', '#ffd24a', 3], E: ['EPIC', '#c77dff', 2], R: ['RARE', '#5ac8ff', 1] };
+            const CLASS = { ambush: 'Ambusher', burrow: 'Burrow Lord', pounce: 'Leaper', orb: 'Web Architect', chase: 'Runner', tangle: 'Trapper', fish: 'Water Hunter', raid: 'Spider Assassin', sling: 'Web Slinger', social: 'Pack Hunter', bolas: 'Lasso Hunter', net: 'Net Caster', spit: 'Gunner', graze: 'Forager', thief: 'Thief', circle: 'Silk Racer' };
+            const POST = { // leg angles from heading, and relative leg lengths, per body plan
+                N: [[0.5, 1.15, 1.95, 2.6], [1.1, 1, 0.85, 1.15]], T: [[0.5, 1.1, 1.95, 2.6], [1.1, 1, 0.92, 1.12]], C: [[0.8, 1.2, 1.65, 2.15], [1.18, 1.22, 0.9, 0.85]],
+                O: [[0.34, 0.75, 1.85, 2.7], [1.2, 1.05, 0.66, 1.02]], J: [[0.6, 1.15, 1.95, 2.55], [1.12, 0.88, 0.9, 1.05]], S: [[0.42, 1.05, 2, 2.7], [1.2, 1.05, 0.85, 1.1]], M: [[0.3, 1.15, 1.9, 2.5], [1, 0.9, 0.9, 1.1]], X: [[0.42, 0.62, 2.45, 2.7], [1.15, 1.1, 0.72, 1.05]]
+            };
+            const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), pick = (a) => a[Math.floor(Math.random() * a.length)];
+            const wrapA = (d) => ((d + PI) % PI2 + PI2) % PI2 - PI, turn = (a, b, k) => a + wrapA(b - a) * Math.min(1, k);
+            const mulb = (sd) => () => { sd |= 0; sd = sd + 0x6D2B79F5 | 0; let t = Math.imul(sd ^ sd >>> 15, 1 | sd); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+            const ss = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, bump = (p, a, b) => p <= a || p >= b ? 0 : Math.sin(PI * (p - a) / (b - a));
+            const hyp = Math.hypot;
+            const SP = DATA.trim().split('\n').map((l) => { const f = l.split('|'), st = f[17].split(',').map(Number); return { n: f[0], l: f[1], r: f[2], sz: +f[3], b: f[4], a: f[5], lg: f[6], ac: f[7], pt: f[8], po: f[9], ll: +f[10], ak: +f[11], fl: f[12], h: f[13], d: f[14], g: f[15], sg: f[16], st, pw: st[0], sp: 0.35 + st[1] * 0.12, reg: f[18], ab: f[19], tx: f[20] }; });
 
-            // ---- platforms = real page elements the spiders walk around and jump between
+            const cv = document.createElement('canvas'); cv.id = 'roam'; document.body.appendChild(cv); const ctx = cv.getContext('2d');
+            let VW = 0, VH = 0, dpr = 1;
+            const fit = () => { VW = innerWidth; VH = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = VW * dpr; cv.height = VH * dpr; }; fit();
+            let DW = innerWidth, DH = innerHeight;
+
+            // ---------- page elements are the terrain
             const plats = [], pmap = new Map();
             const refresh = () => {
+                DW = document.documentElement.clientWidth; DH = Math.max(innerHeight, document.documentElement.scrollHeight);
                 const sx = scrollX, sy = scrollY; plats.forEach((p) => { p.live = false; });
-                document.querySelectorAll('.glass-card, .section-title, .btn-glass, .name-stage, .typewriter').forEach((el) => {
+                document.querySelectorAll('.glass-card, .section-title, .btn-glass, .typewriter').forEach((el) => {
                     const r = el.getBoundingClientRect(); if (r.width < 70 || r.height < 16) return;
-                    let p = pmap.get(el); if (!p) { p = { el }; pmap.set(el, p); plats.push(p); }
+                    let p = pmap.get(el); if (!p) { p = { el, title: el.classList.contains('section-title') }; pmap.set(el, p); plats.push(p); }
                     p.x = r.left + sx; p.y = r.top + sy; p.w = r.width; p.h = r.height; p.P = 2 * (p.w + p.h); p.live = true;
                 });
                 for (let i = plats.length - 1; i >= 0; i--) if (!plats[i].live) { pmap.delete(plats[i].el); plats.splice(i, 1); }
             };
-            refresh(); setInterval(refresh, 600);
-            const perimPt = (p, s) => {
-                s = ((s % p.P) + p.P) % p.P; const { x, y, w, h } = p;
-                if (s < w) return [x + s, y, 0, -1, 1, 0];
-                s -= w; if (s < h) return [x + w, y + s, 1, 0, 0, 1];
-                s -= h; if (s < w) return [x + w - s, y + h, 0, 1, -1, 0];
-                s -= w; return [x, y + h - s, -1, 0, 0, -1];
-            };
-            const perimNear = (p, px, py) => {
-                const dl = px - p.x, dr = p.x + p.w - px, dt = py - p.y, db = p.y + p.h - py;
-                if (dl >= 0 && dr >= 0 && dt >= 0 && db >= 0) {
-                    const m = Math.min(dl, dr, dt, db);
-                    if (m === dt) return dl; if (m === dr) return p.w + dt; if (m === db) return p.w + p.h + dr; return 2 * p.w + p.h + db;
-                }
-                const ox = px < p.x ? p.x - px : px > p.x + p.w ? px - p.x - p.w : 0, oy = py < p.y ? p.y - py : py > p.y + p.h ? py - p.y - p.h : 0;
-                if (oy >= ox) return py < p.y ? clamp(dl, 0, p.w) : p.w + p.h + clamp(dr, 0, p.w);
-                return px > p.x + p.w ? p.w + clamp(dt, 0, p.h) : 2 * p.w + p.h + clamp(db, 0, p.h);
-            };
+            refresh(); setInterval(refresh, 600); addEventListener('resize', () => { fit(); refresh(); });
+            const perim = (p, s) => { s = ((s % p.P) + p.P) % p.P; const { x, y, w, h } = p; if (s < w) return [x + s, y, 0, -1, 1, 0]; s -= w; if (s < h) return [x + w, y + s, 1, 0, 0, 1]; s -= h; if (s < w) return [x + w - s, y + h, 0, 1, -1, 0]; s -= w; return [x, y + h - s, -1, 0, 0, -1]; };
+            const cx_ = (x) => clamp(x, 14, DW - 14), cy_ = (y) => clamp(y, 14, DH - 14);
 
-            // ---- the 50 spiders
-            const docW = () => Math.max(innerWidth, document.documentElement.scrollWidth), docH = () => Math.max(innerHeight, document.documentElement.scrollHeight);
+            // ---------- effects
+            const parts = [], lines = [], rings = [], texts = [];
+            const puff = (x, y, n, c, sp, o = {}) => { for (let i = 0; i < n && parts.length < 420; i++) { const a = o.a === undefined ? Math.random() * PI2 : o.a + rnd(-1, 1) * (o.spread || 0.5), v = sp * rnd(0.35, 1); parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, T: rnd(0.4, 1) * (o.T || 1), c, r: rnd(0.6, 1.5) * (o.r || 1), g: o.g === undefined ? 0.15 : o.g, k: o.k || 'dot' }); } };
+            const strand = (x0, y0, x1, y1, T, zig, c) => lines.push({ x0, y0, x1, y1, t: 0, T, zig: zig || 0, c: c || '255,255,255' });
+            const ring = (x, y, R, T, c, d) => rings.push({ x, y, R, T, t: -(d || 0), c });
+            const shout = (s, tx) => { if (!s.vis || texts.length > 5) return; if (hyp(s.sx - mouse.cx, s.sy - mouse.cy) > 320 && s !== hov) return; texts.push({ s, tx, t: 0, c: RAR[s.sp.r][1] }); };
+
+            // ---------- prey
+            const KIND = [['fly', '#9fb4c8'], ['moth', '#d8c8a8'], ['mosquito', '#d86a6a'], ['ant', '#b8603a'], ['bee', '#f0c040']];
+            const spawn = (p) => { const k = pick(KIND); p.k = k[0]; p.c = k[1]; const inView = Math.random() < 0.65; p.x = rnd(20, DW - 20); p.y = inView ? scrollY + rnd(20, innerHeight - 20) : rnd(20, DH - 20); p.y = cy_(p.y); p.vx = p.vy = 0; p.st = 'fly'; p.t = rnd(1, 4); p.a = rnd(0, PI2); p.by = null; p.wr = 0; p.al = 0; return p; };
+            const prey = []; for (let i = 0; i < (innerWidth < 700 ? 13 : 32); i++) prey.push(spawn({ id: i }));
+            const freeP = (p) => p.st === 'fly' || p.st === 'land';
+            const updPrey = (p, dt, T) => {
+                p.al = Math.min(1, p.al + dt * 2);
+                if (p.st === 'dead') { p.t -= dt; if (p.t <= 0) spawn(p); return; }
+                if (p.st === 'held') { if (!p.by || p.by.prey !== p) { p.st = 'dead'; p.t = 1; } return; }
+                if (p.st === 'stuck') { p.t -= dt; if (p.web) p.web.shake = Math.max(p.web.shake, 0.5); if (p.t <= 0) { p.st = 'fly'; p.web = null; p.t = 3; p.safe = 4; } return; }
+                p.t -= dt; p.safe = Math.max(0, (p.safe || 0) - dt);
+                const crawl = p.k === 'ant';
+                if (p.st === 'land') { if (p.t <= 0) { p.st = 'fly'; p.t = rnd(2, 6); } if (crawl) { p.a += rnd(-3, 3) * dt; p.x += Math.cos(p.a) * 14 * dt; p.y += Math.sin(p.a) * 14 * dt; } return; }
+                if (p.t <= 0) { p.st = 'land'; p.t = rnd(1, 3.5); return; }
+                p.a += rnd(-9, 9) * dt; const v = crawl ? 26 : p.k === 'moth' ? 45 : 70;
+                p.vx += (Math.cos(p.a) * v - p.vx) * dt * 4; p.vy += (Math.sin(p.a) * v + (p.k === 'moth' ? Math.sin(T * 9 + p.id) * 50 : 0) - p.vy) * dt * 4;
+                p.x += (p.vx + (crawl ? 0 : PH.wind(T) * 0.1)) * dt; p.y += p.vy * dt;
+                if (p.x < 15 || p.x > DW - 15 || p.y < 15 || p.y > DH - 15) { p.a = Math.atan2(DH / 2 - p.y, DW / 2 - p.x); p.x = cx_(p.x); p.y = cy_(p.y); }
+            };
+            const nearPrey = (x, y, R, f) => { let b = null, bd = R; for (const p of prey) { if (!freeP(p) || p.safe > 0 || (f && !f(p))) continue; const d = hyp(p.x - x, p.y - y); if (d < bd) { bd = d; b = p; } } return b; };
+
+            // ---------- webs & burrows
+            const webs = [];
+            const makeWeb = (s, x, y) => {
+                const sp = s.sp, h = sp.h, r = s.rand, c = [], big = sp.fl.includes('b');
+                const R = clamp((big ? 46 : 26) + sp.sz * 1.3, 24, DW < 600 ? 54 : 84) * (0.9 + r() * 0.2); let hubY = 0;
+                if (h === 'orb' || h === 'net') {
+                    const N = 11 + Math.floor(r() * 12), rot = r() * PI2, L = [];
+                    for (let i = 0; i < N; i++) { const a = rot + (i + (r() - 0.5) * 0.4) / N * PI2, l = R * (0.86 + r() * 0.24); L.push([Math.cos(a) * l, Math.sin(a) * l]); c.push([0, 0, L[i][0] * 1.14, L[i][1] * 1.14]); }
+                    const turns = 5 + Math.floor(r() * 6), M = N * turns, hole = sp.fl.includes('K') || sp.pt === 'horns' ? 0.3 : 0.14;
+                    const pt = (i) => { const f = 0.96 - (0.96 - hole) * i / M, q = L[i % N]; return [q[0] * f, q[1] * f]; };
+                    for (let i = 0; i < M; i++) { const p = pt(i), q = pt(i + 1); c.push([p[0], p[1], q[0], q[1]]); }
+                } else if (h === 'sling') {
+                    const A = -0.45, F = [0, 0.3, 0.6, 0.9]; const E = F.map((a) => [Math.cos(A + a) * R * 1.3, Math.sin(A + a) * R * 1.3]);
+                    E.forEach((e) => c.push([0, 0, e[0], e[1]]));
+                    for (let k = 3; k < 11; k++) for (let i = 0; i < 3; i++) { const f = k / 11; c.push([E[i][0] * f, E[i][1] * f, E[i + 1][0] * f, E[i + 1][1] * f]); }
+                } else { // three-dimensional cobweb with sticky trip-lines
+                    const P = []; for (let i = 0; i < 26; i++) { const a = r() * PI2, l = R * Math.sqrt(r()); P.push([Math.cos(a) * l * 1.15, Math.sin(a) * l * 0.62]); }
+                    for (let i = 0; i < 46; i++) { const p = P[Math.floor(r() * 26)], q = P[Math.floor(r() * 26)]; c.push([p[0], p[1], q[0], q[1]]); }
+                    for (let i = 0; i < 7; i++) { const px = (i - 3) * R * 0.3 + r() * 5; c.push([px, R * 0.3, px + r() * 4, R * (0.95 + r() * 0.3)]); }
+                }
+                const full = new Path2D(); c.forEach((q) => { full.moveTo(q[0], q[1]); full.lineTo(q[2], q[3]); });
+                const w = { x, y, R, c, full, n: 0, shake: 0, own: s, age: 0, life: rnd(45, 100), al: 1, gold: sp.fl.includes('g'), zig: sp.fl.includes('z'), dec: sp.fl.includes('e'), kind: h }; webs.push(w); return w;
+            };
+            const burrows = [];
+            const makeBurrow = (s, x, y) => { const fl = s.sp.fl, b = { x, y, r: s.U * 0.62 + 4, own: s, n: 0, lid: 1, al: 1, life: rnd(40, 95), kind: fl.includes('d') ? 'lid' : fl.includes('f') ? 'funnel' : fl.includes('t') ? 'tube' : 'hole', rot: s.rand() * PI2, sd: Math.floor(s.rand() * 1e6) }; burrows.push(b); return b; };
+
+            // ---------- spiders
             const spiders = SP.map((sp, i) => {
-                const k = rnd(0.88, 1.12), U = sp.sz * SCALE * k, rand = mulb(i * 9973 + 17);
-                const s = { sp, id: i, k, U, rand, x: rnd(20, docW() - 20), y: rnd(20, docH() - 20), ang: rnd(0, PI2), vx: 0, vy: 0, mode: 'wander', t: 0, spd: 42 * sp.sp * rnd(0.9, 1.1), feet: null, gt: 0, gi: -1, flee: 0, fan: 0, squash: 0, vis: false, sx: 0, sy: 0, spin: 0, px: 0, py: 0, moveSp: 0 };
-                s.jumper = sp.fl.includes('J'); s.weaver = sp.fl.includes('W') || sp.pw >= 8; s.hairy = sp.fl.includes('H'); s.irid = sp.fl.includes('I'); s.crab = sp.fl.includes('X');
-                s.hair = []; for (let j = 0; j < 44; j++) s.hair.push([rand() * PI2, 0.6 + rand() * 0.6]);
+                const U = Math.max(5.5, sp.sz * SCALE) * (innerWidth < 600 ? 0.85 : 1), rand = mulb(i * 9973 + 17);
+                const s = { sp, id: i, U, rand, x: 0, y: 0, ang: rnd(0, PI2), mode: 'idle', t: rnd(0, 2), gt: rand() * 2, gi: -1, gT: 0, gOn: true, flee: 0, hun: rnd(1, 12), cd: rnd(2, 6), home: null, site: null, prey: null, sig: null, sigW: 0, v: 0, lean: 0, tone: 0, o: null, vx: 0, vy: 0, squash: 0 };
+                s.has = (c) => sp.fl.includes(c); s.hairy = s.has('H'); s.irid = s.has('I');
+                s.feet = []; for (let k = 0; k < 8; k++) s.feet.push({ x: 0, y: 0, fx: 0, fy: 0, tx: 0, ty: 0, side: k < 4 ? 1 : -1, j: k % 4, init: false, lift: 0 });
+                s.hair = []; for (let j = 0; j < 40; j++) s.hair.push([rand() * PI2, 0.6 + rand() * 0.8]);
                 s.dots = []; for (let j = 0; j < 9; j++) s.dots.push([rand() * 2 - 1, rand() * 2 - 1, 0.04 + rand() * 0.07]);
-                if (plats.length && Math.random() < 0.6) {
-                    const p = plats[Math.floor(Math.random() * plats.length)]; s.plat = p; s.s = rnd(0, p.P); s.dir = Math.random() < 0.5 ? -1 : 1; s.mode = 'edge'; s.t = rnd(3, 9);
-                    const q = perimPt(p, s.s); s.x = q[0] + q[2] * U * 0.3; s.y = q[1] + q[3] * U * 0.3;
-                } else pickWander(s);
-                return s;
+                s.spd = 40 * sp.sp * rnd(0.9, 1.1); s.minis = s.has('S') && sp.h === 'social' ? 7 : 0; return s;
             });
-            function pickWander(s) {
-                s.mode = 'wander'; s.tplat = null;
-                if (plats.length && Math.random() < 0.55) {
-                    const near = plats.filter((p) => Math.hypot(p.x + p.w / 2 - s.x, p.y + p.h / 2 - s.y) < 1100);
-                    const p = (near.length ? near : plats)[Math.floor(Math.random() * (near.length || plats.length))];
-                    const ps = rnd(0, p.P), q = perimPt(p, ps);
-                    s.tplat = p; s.ts = ps; s.tx = q[0] + q[2] * s.U * 0.3; s.ty = q[1] + q[3] * s.U * 0.3;
-                } else { s.tx = clamp(s.x + rnd(-420, 420), 10, docW() - 10); s.ty = clamp(s.y + rnd(-260, 260), 10, docH() - 10); }
-            }
-            const startJump = (s, tx, ty, plat, ps) => {
-                const d = Math.hypot(tx - s.x, ty - s.y), T = clamp(0.2 + d / 800, 0.25, 0.7);
-                s.mode = 'jump'; s.j = { x0: s.x, y0: s.y, tx, ty, T, t: 0, plat, ps, vx: (tx - s.x) / T, vy: (ty - s.y - 0.5 * G * T * T) / T };
+            const WEBBY = { orb: 1, tangle: 1, sling: 1, net: 1, bolas: 1 };
+            const settle = (s, x, y) => { s.x = cx_(x); s.y = cy_(y); };
+            const site = (s) => { // a corner or edge of a real element, leaning into the gutter so text stays readable
+                const list = plats.filter((p) => p.w > 120); const near = list.filter((p) => hyp(p.x + p.w / 2 - s.x, p.y + p.h / 2 - s.y) < 1300);
+                for (let k = 0; k < 14; k++) { const p = pick(near.length ? near : list); if (!p) break; const left = Math.random() < 0.5, top = Math.random() < 0.6; const x = (left ? p.x : p.x + p.w) + (left ? -1 : 1) * rnd(4, 26), y = (top ? p.y : p.y + p.h) + (top ? -1 : 1) * rnd(0, 18); if (x < 30 || x > DW - 30 || y < 60 || y > DH - 40) continue; if (webs.concat(burrows).some((w) => hyp(w.x - x, w.y - y) < (w.R || 30) + 75)) continue; return { x, y }; }
+                return null;
             };
-            const startDrop = (s) => {
-                s.mode = 'drop'; s.d = { ax: s.x, ay: s.y, L: 4, Lmax: rnd(70, 220), th: 0, om: rnd(-1, 1), ph: 'down', w: 0 };
+            const sit = (s) => { s.mode = s.home && s.home.c ? 'web' : 'burrow'; s.t = rnd(4, 9); };
+            const onEdge = (s, p, ps) => { s.plat = p; s.s = ps; s.dir = Math.random() < 0.5 ? -1 : 1; s.mode = 'edge'; s.t = rnd(4, 11); };
+            const wander = (s) => {
+                s.mode = 'wander'; s.tp = null; s.site = null;
+                const near = plats.filter((p) => hyp(p.x + p.w / 2 - s.x, p.y + p.h / 2 - s.y) < 1000);
+                if (near.length && Math.random() < 0.72) { const p = pick(near), ps = rnd(0, p.P), q = perim(p, ps); s.tp = p; s.ts = ps; s.tx = q[0] + q[2] * s.U * 0.3; s.ty = q[1] + q[3] * s.U * 0.3; }
+                else { s.tx = cx_(s.x + rnd(-380, 380)); s.ty = cy_(s.y + rnd(-260, 260)); }
             };
-            const nextAction = (s) => {
-                const r = Math.random();
-                if (s.jumper && plats.length && r < 0.5) {
-                    const near = plats.filter((p) => { const d = Math.hypot(p.x + p.w / 2 - s.x, p.y + p.h / 2 - s.y); return d > 60 && d < 420; });
-                    if (near.length) { const p = near[Math.floor(Math.random() * near.length)], ps = rnd(0, p.P), q = perimPt(p, ps); return startJump(s, q[0] + q[2] * s.U * 0.3, q[1] + q[3] * s.U * 0.3, p, ps); }
-                }
-                if (s.weaver && r < 0.35) return startDrop(s);
-                if (r < 0.55) { s.mode = 'idle'; s.t = rnd(1.2, 3.2); s.ia = s.ang; return; }
-                if (r < 0.7 && s.mode === 'edge') { s.dir *= -1; s.t = rnd(3, 8); return; }
-                pickWander(s);
+            const initAll = () => {
+                const titles = plats.filter((p) => p.title); let ti = 0;
+                spiders.forEach((s, i) => {
+                    settle(s, rnd(20, DW - 20), (i + 0.5) / 100 * DH + rnd(-60, 60));
+                    if (titles.length && i % 9 === 0) { const p = titles[ti++ % titles.length]; onEdge(s, p, rnd(0, p.P)); const q = perim(p, s.s); settle(s, q[0], q[1]); return; }
+                    if ((WEBBY[s.sp.h] || s.sp.h === 'burrow') && Math.random() < 0.75) { const q = site(s); if (q) { settle(s, q.x, q.y); if (WEBBY[s.sp.h] && s.sp.h !== 'net' && s.sp.h !== 'bolas') { s.home = makeWeb(s, q.x, q.y); s.home.n = s.home.c.length; sit(s); return; } if (s.sp.h === 'burrow') { s.home = makeBurrow(s, q.x, q.y); s.home.n = 1; sit(s); return; } } }
+                    if (plats.length && Math.random() < 0.6) { const p = pick(plats.filter((q) => Math.abs(q.y - s.y) < 700).concat(plats[0])); onEdge(s, p, rnd(0, p.P)); const q = perim(p, s.s); settle(s, q[0], q[1]); } else wander(s);
+                });
             };
 
-            // ---- interaction: web impact, pointer flee, tooltip
-            const mouse = { x: -999, y: -999, vx: 0, vy: 0, t: 0 };
-            addEventListener('pointermove', (e) => {
-                const now = performance.now(), dt = Math.max(1, now - mouse.t) / 1000;
-                mouse.vx = (e.clientX + scrollX - mouse.x) / dt; mouse.vy = (e.clientY + scrollY - mouse.y) / dt;
-                mouse.x = e.clientX + scrollX; mouse.y = e.clientY + scrollY; mouse.t = now; mouse.cx = e.clientX; mouse.cy = e.clientY;
-                let best = null, bd = 30;
-                spiders.forEach((s) => { if (!s.vis) return; const d = Math.hypot(s.sx - e.clientX, s.sy - e.clientY) - s.U * 0.4; if (d < bd) { bd = d; best = s; } });
-                hov = best;
-                if (best) {
-                    const r = RAR[best.sp.r];
-                    tag.style.setProperty('--tag', r[1]);
-                    tag.innerHTML = '<b style="color:' + r[1] + '">' + best.sp.n + '</b><i>' + best.sp.l + '</i><br>' + r[0] + ' \u00b7 Power ' + best.sp.pw + '/10';
-                    tag.style.left = Math.min(innerWidth - 230, e.clientX + 16) + 'px'; tag.style.top = (e.clientY + 16) + 'px'; tag.style.opacity = 1;
-                } else tag.style.opacity = 0;
-            }, { passive: true });
-            let hov = null;
-            addEventListener('webimpact', (e) => {
-                const x = e.detail.x + scrollX, y = e.detail.y + scrollY, R = e.detail.r;
-                spiders.forEach((s) => {
-                    const d = Math.hypot(s.x - x, s.y - y), pw = s.sp.pw;
-                    if (d < R + s.U * 0.5) {
-                        if (Math.random() * 10 > pw * 0.85) { s.mode = 'stuck'; s.t = rnd(2.2, 4.2) * (1.2 - pw / 12); s.stx = s.x; s.sty = s.y; s.stuckWeb = Math.floor(rnd(0, 1e6)); }
-                        else { s.flee = 0.6; s.mode = 'wander'; s.tx = s.x + rnd(-80, 80); s.ty = s.y + rnd(-60, 60); }
-                    } else if (d < 230) {
-                        const v = (230 - d) * 5.5 * (1 - pw / 13), a = Math.atan2(s.y - y, s.x - x);
-                        if (v > 110) { s.mode = 'fall'; s.vx = Math.cos(a) * v; s.vy = Math.sin(a) * v - 120; s.spin = rnd(-8, 8); s.fall = { x0: s.x, y0: s.y, t: 0 }; }
-                        else { s.flee = 0.7; s.tx = s.x + Math.cos(a) * 160; s.ty = s.y + Math.sin(a) * 160; s.mode = 'wander'; s.tplat = null; }
-                    }
-                });
-            });
+            // ---------- input
+            const mouse = { cx: -9999, cy: -9999, v: 0, t: 0 }; let hov = null, hovT = 0;
+            const setM = (e) => { const now = performance.now(), dt = Math.max(8, now - mouse.t) / 1000; mouse.v = e.pointerType === 'touch' || mouse.cx < -999 || now - mouse.t > 200 ? 0 : hyp(e.clientX - mouse.cx, e.clientY - mouse.cy) / dt; mouse.cx = e.clientX; mouse.cy = e.clientY; mouse.t = now; mouse.touch = e.pointerType === 'touch'; };
+            addEventListener('pointermove', setM, { passive: true }); addEventListener('pointerdown', setM, { passive: true });
+            document.documentElement.addEventListener('pointerleave', () => { if (!mouse.touch) mouse.cx = mouse.cy = -9999; });
+            addEventListener('scroll', () => { if (mouse.touch) mouse.cx = mouse.cy = -9999; }, { passive: true });
 
-            // ---- per-frame behaviour + physics
-            const updateSpider = (s, dt, now) => {
-                const wnd = PH.wind(now / 1000), ox = s.x, oy = s.y;
-                const pm = Math.hypot(mouse.vx, mouse.vy);
-                if (pm > 900 && (s.mode === 'wander' || s.mode === 'edge' || s.mode === 'idle') && Math.hypot(s.x - mouse.x, s.y - mouse.y) < 90) {
-                    const a = Math.atan2(s.y - mouse.y, s.x - mouse.x);
-                    if (s.jumper && plats.length) { const p = plats[Math.floor(Math.random() * plats.length)]; const ps = rnd(0, p.P), q = perimPt(p, ps); startJump(s, clamp(s.x + Math.cos(a) * 200, 10, docW() - 10), clamp(s.y + Math.sin(a) * 120, 10, docH() - 10), null, 0); }
-                    else { s.flee = 0.8; s.mode = 'wander'; s.tplat = null; s.tx = clamp(s.x + Math.cos(a) * 240, 10, docW() - 10); s.ty = clamp(s.y + Math.sin(a) * 240, 10, docH() - 10); }
+            // ---------- moves shared by every behaviour
+            const gaitF = (s, dt, T) => {
+                if (s.flee > 0) return 1; s.gT -= dt;
+                switch (s.sp.g) {
+                    case 'stop': if (s.gT <= 0) { s.gOn = !s.gOn; s.gT = s.gOn ? rnd(0.2, 0.55) : rnd(0.2, 0.9); if (!s.gOn) s.look = rnd(-0.6, 0.6); } return s.gOn ? 1.8 : 0;
+                    case 'burst': if (s.gT <= 0) { s.gOn = !s.gOn; s.gT = s.gOn ? rnd(0.4, 1.1) : rnd(0.5, 2); } return s.gOn ? 1.9 : 0;
+                    case 'creep': return 0.7 + 0.3 * Math.sin(s.gt * PI);
+                    case 'sway': return Math.max(0, Math.sin(T * 2.6 + s.id)) * 1.5;
+                    case 'zig': s.wob = Math.sin(T * 7 + s.id) * 0.75; return 1.1;
+                    case 'bob': return 0.8 + 0.5 * Math.sin(T * 5 + s.id); default: return 1;
                 }
-                const spd = s.spd * (s.flee > 0 ? 2.4 : 1); if (s.flee > 0) s.flee -= dt;
-                s.squash = Math.max(0, s.squash - dt * 4);
-                switch (s.mode) {
-                    case 'wander': {
-                        const dx = s.tx - s.x, dy = s.ty - s.y, d = Math.hypot(dx, dy);
-                        if (d < 6) {
-                            if (s.tplat && s.tplat.live) { s.plat = s.tplat; s.s = s.ts; s.dir = Math.random() < 0.5 ? -1 : 1; s.mode = 'edge'; s.t = rnd(4, 10); }
-                            else nextAction(s);
-                            break;
-                        }
-                        const want = Math.atan2(dy, dx) - (s.crab ? Math.PI / 2 : 0);
-                        s.ang = turn(s.ang, want, dt * 5);
-                        const md = s.ang + (s.crab ? Math.PI / 2 : 0), ramp = clamp(1 - Math.abs(((want - s.ang + Math.PI) % PI2 + PI2) % PI2 - Math.PI) / 2, 0.2, 1);
-                        s.x += Math.cos(md) * spd * ramp * dt; s.y += Math.sin(md) * spd * ramp * dt;
-                        break;
-                    }
-                    case 'edge': {
-                        const p = s.plat; if (!p || !p.live) { pickWander(s); break; }
-                        s.s += s.dir * spd * dt;
-                        const q = perimPt(p, s.s), off = s.U * 0.3, tx = q[0] + q[2] * off, ty = q[1] + q[3] * off;
-                        s.x += (tx - s.x) * Math.min(1, dt * 10); s.y += (ty - s.y) * Math.min(1, dt * 10);
-                        s.ang = turn(s.ang, Math.atan2(q[5] * s.dir, q[4] * s.dir) - (s.crab ? Math.PI / 2 * s.dir : 0), dt * 9);
-                        s.t -= dt; if (s.t <= 0) nextAction(s);
-                        break;
-                    }
-                    case 'idle': {
-                        s.t -= dt; s.ang = turn(s.ang, s.ia + Math.sin(now / 700 + s.id) * 0.25, dt * 3);
-                        s.fan += ((s.sp.fl.includes('D') ? 1 : 0) - s.fan) * Math.min(1, dt * 4);
-                        if (s.t <= 0) nextAction(s);
-                        break;
-                    }
-                    case 'jump': {
-                        const j = s.j; j.t += dt; const t = Math.min(j.t, j.T);
-                        s.x = j.x0 + j.vx * t; s.y = j.y0 + j.vy * t + 0.5 * G * t * t + wnd * 0.0008 * t * t * 200;
-                        s.ang = turn(s.ang, Math.atan2(j.vy + G * t, j.vx), dt * 14);
-                        if (j.t >= j.T) {
-                            s.x = j.tx; s.y = j.ty; s.squash = 1;
-                            if (j.plat && j.plat.live) { s.plat = j.plat; s.s = j.ps; s.dir = Math.random() < 0.5 ? -1 : 1; s.mode = 'edge'; s.t = rnd(3, 8); } else pickWander(s);
-                        }
-                        break;
-                    }
-                    case 'drop': {
-                        const d = s.d;
-                        if (d.ph === 'down') { d.L += (40 + s.sp.sp * 25) * dt; if (d.L >= d.Lmax) { d.ph = 'wait'; d.w = rnd(0.8, 2); } }
-                        else if (d.ph === 'wait') { d.w -= dt; if (d.w <= 0) d.ph = 'up'; }
-                        else { d.L -= (60 + s.sp.sp * 25) * dt; if (d.L <= 8) { s.x = d.ax; s.y = d.ay; pickWander(s); break; } }
-                        const L = Math.max(d.L, 30);
-                        d.om += (-(G / L) * 0.45 * Math.sin(d.th) + wnd * 0.9 / L * Math.cos(d.th)) * dt; d.om *= Math.exp(-0.5 * dt); d.th += d.om * dt;
-                        s.x = d.ax + Math.sin(d.th) * d.L; s.y = d.ay + Math.cos(d.th) * d.L;
-                        const toAnchor = Math.atan2(d.ay - s.y, d.ax - s.x);
-                        s.ang = turn(s.ang, d.ph === 'up' ? toAnchor : toAnchor + Math.PI, dt * 8);
-                        break;
-                    }
-                    case 'fall': {
-                        const f = s.fall; f.t += dt; const py = s.y;
-                        s.vy += G * dt; s.vx += wnd * 0.5 * dt; s.vx *= Math.exp(-0.5 * dt); s.vy *= Math.exp(-0.2 * dt);
-                        s.x += s.vx * dt; s.y += s.vy * dt; s.ang += s.spin * dt; s.spin *= Math.exp(-1.2 * dt);
-                        let landed = false;
-                        if (s.vy > 0) for (const p of plats) { if (py <= p.y && s.y >= p.y && s.x > p.x && s.x < p.x + p.w) { s.plat = p; s.s = s.x - p.x; s.dir = Math.random() < 0.5 ? -1 : 1; s.mode = 'edge'; s.t = rnd(3, 7); s.squash = 1; landed = true; break; } }
-                        if (!landed && (Math.hypot(s.x - f.x0, s.y - f.y0) > 150 || f.t > 0.9)) {
-                            const L = Math.hypot(s.x - f.x0, s.y - f.y0) || 10, th = Math.atan2(s.x - f.x0, s.y - f.y0);
-                            s.mode = 'drop'; s.d = { ax: f.x0, ay: f.y0, L, Lmax: L, th, om: (s.vx * Math.cos(th) - s.vy * Math.sin(th)) / L * 0.6, ph: 'wait', w: rnd(0.8, 1.6) };
-                        }
-                        break;
-                    }
-                    case 'stuck': {
-                        s.t -= dt; s.x = s.stx + Math.sin(now / 35) * 1.2; s.y = s.sty + Math.cos(now / 42) * 1.2;
-                        if (s.t <= 0) { s.flee = 0.5; pickWander(s); }
-                        break;
-                    }
-                }
-                s.moveSp = Math.hypot(s.x - ox, s.y - oy) / Math.max(dt, 1e-3);
-                if (s.mode !== 'idle') s.fan += (0 - s.fan) * Math.min(1, dt * 6);
+            };
+            const go = (s, tx, ty, v, dt, k) => {
+                const dx = tx - s.x, dy = ty - s.y, d = hyp(dx, dy); if (d < 1) return d; const side = s.has('X') ? PI / 2 : 0, want = Math.atan2(dy, dx) + (s.wob || 0) * (d > 40 ? 1 : 0) - side; s.ang = turn(s.ang, want, dt * (k || 6));
+                const md = s.ang + side, st = Math.min(v * dt * clamp(1.1 - Math.abs(wrapA(want - s.ang)) / 1.8, 0.1, 1), d); s.x += Math.cos(md) * st; s.y += Math.sin(md) * st; if (d < 12) { s.x += dx * Math.min(1, dt * 6); s.y += dy * Math.min(1, dt * 6); } return d;
+            };
+            const jumpTo = (s, tx, ty, after) => { const d = hyp(tx - s.x, ty - s.y), Tt = clamp(0.2 + d / 850, 0.24, 0.65); s.mode = 'jump'; s.j = { x0: s.x, y0: s.y, tx, ty, T: Tt, t: 0, after }; puff(s.x, s.y, 4, '#aaa', 40); };
+            const dropOn = (s, L) => { s.mode = 'drop'; s.dr = { ax: s.x, ay: s.y, L: 4, M: L || rnd(60, 170), th: 0, om: rnd(-1, 1), ph: 'down', w: 0 }; };
+            const runFrom = (s, x, y, D) => { const a = Math.atan2(s.y - y, s.x - x) + rnd(-0.4, 0.4); s.mode = 'wander'; s.tp = null; s.site = null; s.flee = 1.1; s.tx = cx_(s.x + Math.cos(a) * (D || 190)); s.ty = cy_(s.y + Math.sin(a) * (D || 190)); };
+            const act = (s, mode, t, x, y) => { s.mode = mode; s.t = s.t0 = t; s.fx = x; s.fy = y; };
+            const letGo = (s) => { if (s.prey) { if (s.prey.st === 'held') { s.prey.st = 'dead'; s.prey.t = 1; } s.prey = null; } s.h = null; s.du = null; };
+            const defend = (s, x, y) => { // every species escapes in its own way
+                letGo(s); s.sig = null; s.cd = rnd(3, 7); const d = s.sp.d, away = Math.atan2(s.y - y, s.x - x);
+                if (s.home && !s.home.c && s.mode === 'burrow') { s.home.hide = 3; return; }
+                if (d === 'hairs') { act(s, 'puff', 1.1, x, y); shout(s, 'HAIR STORM'); } else if (d === 'threat') { act(s, 'threat', 1.4, x, y); shout(s, 'THREAT POSE'); }
+                else if (d === 'drop') { if (s.home && s.home.c) s.home.shake = 1; dropOn(s, rnd(80, 190)); shout(s, 'SILK DROP'); } else if (d === 'wheel') { act(s, 'roll', 1.1, x, y); s.dir2 = away; shout(s, 'CARTWHEEL'); } else if (d === 'flip') { act(s, 'flip', 1.35, x, y); s.dir2 = away; shout(s, 'FLIC-FLAC'); }
+                else if (d === 'whirl') { act(s, 'whirl', 1.6, x, y); shout(s, 'BLUR WHIRL'); } else if (d === 'jump') jumpTo(s, cx_(s.x + Math.cos(away) * rnd(90, 170)), cy_(s.y + Math.sin(away) * rnd(70, 130)), 'flee'); else if (d === 'hide' || d === 'burrow') { act(s, 'hide', 2.6, x, y); shout(s, 'CAMOUFLAGE'); }
+                else if (d === 'curl') { act(s, 'curl', 2, x, y); shout(s, 'PLAYS DEAD'); } else if (d === 'spit') { strand(s.x, s.y, x, y, 0.5, 6, '190,255,170'); puff(x, y, 8, '#c8ff9a', 60); runFrom(s, x, y); shout(s, 'VENOM SPIT'); } else if (d === 'snap') { s.ang += PI; runFrom(s, x, y, 240); shout(s, 'SNAP TURN'); }
+                else if (d === 'shake' && s.home && s.mode === 'web') { act(s, 'shake', 1.5, x, y); shout(s, 'WEB SHAKE'); } else runFrom(s, x, y);
+            };
+            const caught = (s, p) => { p.st = 'held'; p.by = s; p.web = null; s.prey = p; s.h = null; s.mode = 'feed'; s.t = s.t0 = rnd(3, 5); p.wr = WEBBY[s.sp.h] || s.sp.h === 'circle' || s.sp.h === 'social' ? 1 : 0; s.hun = rnd(10, 24); puff(p.x, p.y, 5, s.sp.ac, 50); if (s.sp.h === 'social') s.rally = 4; };
+            const fed = (s) => { if (s.prey) { s.prey.st = 'dead'; s.prey.t = rnd(1, 4); s.prey = null; } if (s.home && s.home.al > 0.5) { s.mode = 'return'; } else next(s); };
+            const next = (s) => {
+                const sp = s.sp, r = Math.random(); s.h = null; s.wob = 0;
+                if (!s.home && (WEBBY[sp.h] || sp.h === 'burrow') && r < 0.55) { const q = site(s); if (q) { wander(s); s.tp = null; s.site = q; s.tx = q.x; s.ty = q.y; return; } }
+                if (s.has('J') && r < 0.45) { const near = plats.filter((p) => { const d = hyp(p.x + p.w / 2 - s.x, p.y - s.y); return d > 50 && d < 420; }); if (near.length) { const p = pick(near), ps = rnd(0, p.w), q = perim(p, ps); jumpTo(s, q[0], q[1] - s.U * 0.3, [p, ps]); return; } }
+                if (WEBBY[sp.h] && r < 0.68) { dropOn(s); return; }
+                if (r < 0.8) { s.mode = 'idle'; s.t = rnd(1, sp.h === 'ambush' ? 7 : 3); s.ia = s.ang; return; } wander(s);
             };
 
-            // ---- rendering
-            const col = (hex, a) => { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; };
-            const drawSpider = (s, sx, sy, now) => {
-                const sp = s.sp, U = s.U, a = s.ang, ca = Math.cos(a), sa = Math.sin(a), wx = scrollX, wy = scrollY;
-                const Ll = U * sp.ll * 0.85;
-                // ---- feet (doc space) with tetrapod gait
-                const ANG = [0.62, 1.2, 1.9, 2.55];
-                if (!s.feet) { s.feet = []; for (let k = 0; k < 8; k++) s.feet.push({ x: 0, y: 0, fx: 0, fy: 0, tx: 0, ty: 0, side: k < 4 ? 1 : -1, j: k % 4, init: false }); }
-                const mode = s.mode, walking = (mode === 'wander' || mode === 'edge') && s.moveSp > 4;
-                const stride = U * 0.55, tau = clamp(stride / Math.max(s.moveSp, 1), 0.05, 0.26);
-                if (walking) s.gt += 1 / 60 / tau * (60 * (1 / 60));
-                const gphase = s.gt; const idx = Math.floor(gphase), frac = gphase - idx;
-                const rest = (ft, extra) => {
-                    const ax = s.x + ca * U * (0.28 - ft.j * 0.1), ay = s.y + sa * U * (0.28 - ft.j * 0.1);
-                    const da = a + ft.side * ANG[ft.j] * (mode === 'drop' ? 1.15 : 1);
-                    return [ax + Math.cos(da) * Ll + ca * (extra || 0), ay + Math.sin(da) * Ll + sa * (extra || 0), ax, ay];
-                };
-                const lead = Math.min(stride, s.moveSp * tau);
-                if (idx !== s.gi) { s.gi = idx; s.feet.forEach((ft) => { if (((ft.j + (ft.side > 0 ? 0 : 1)) % 2) === idx % 2) { ft.fx = ft.x; ft.fy = ft.y; const r = rest(ft, lead); ft.tx = r[0]; ft.ty = r[1]; } }); }
-                s.feet.forEach((ft) => {
-                    const r = rest(ft, 0);
-                    if (!ft.init || Math.hypot(ft.x - r[0], ft.y - r[1]) > Ll * 2.6) { ft.x = r[0]; ft.y = r[1]; ft.init = true; ft.fx = ft.x; ft.fy = ft.y; ft.tx = ft.x; ft.ty = ft.y; }
-                    ft.lift = 0;
-                    if (mode === 'stuck') { ft.x = r[0] + Math.sin(now / 28 + ft.j * 2 + ft.side) * Ll * 0.28; ft.y = r[1] + Math.cos(now / 31 + ft.j * 3) * Ll * 0.28; ft.lift = 0.5; }
-                    else if (mode === 'jump') { const tk = ft.j < 2 ? 0.75 : -0.35; ft.x += (r[0] + ca * Ll * tk - ft.x) * 0.5; ft.y += (r[1] + sa * Ll * tk - ft.y) * 0.5; ft.lift = 1; }
-                    else if (mode === 'fall' || mode === 'drop') { ft.x = r[0] + Math.sin(now / 90 + ft.j * 1.7 + ft.side) * Ll * 0.16; ft.y = r[1] + Math.cos(now / 80 + ft.j * 1.3) * Ll * 0.16; ft.lift = 0.6; }
-                    else if (walking && ((ft.j + (ft.side > 0 ? 0 : 1)) % 2) === idx % 2) { const e = frac * frac * (3 - 2 * frac); ft.x = ft.fx + (ft.tx - ft.fx) * e; ft.y = ft.fy + (ft.ty - ft.fy) * e; ft.lift = Math.sin(Math.PI * frac); }
-                    else if (mode === 'idle' && ft.j === 0) { ft.x = r[0] + Math.sin(now / 160 + ft.side) * Ll * 0.12 + ca * Ll * 0.08 * Math.sin(now / 240); ft.y = r[1] + Math.cos(now / 200) * Ll * 0.08; ft.lift = 0.4; }
-                    else if (mode === 'idle' && s.fan > 0.5 && ft.j === 2) { ft.x = r[0] - ca * Ll * 0.3 + (-sa) * ft.side * Ll * 0.3 * Math.sin(now / 150 + ft.side); ft.y = r[1] - sa * Ll * 0.3 + ca * ft.side * Ll * 0.3 * Math.sin(now / 150 + ft.side); ft.lift = 0.9; }
-                });
-                // ---- aura by rarity
-                const lw = U * 0.07 + 0.7;
-                if (sp.r === 'L') { const g = ctx.createRadialGradient(sx, sy, U * 0.2, sx, sy, U * 1.7); const pu = 0.35 + 0.15 * Math.sin(now / 400 + s.id); g.addColorStop(0, col(sp.ac, pu)); g.addColorStop(1, col(sp.ac, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, U * 1.7, 0, PI2); ctx.fill(); }
-                else if (sp.r === 'E') { ctx.strokeStyle = col(sp.ac, 0.35 + 0.15 * Math.sin(now / 500 + s.id)); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(sx, sy, U * 0.95, 0, PI2); ctx.stroke(); }
-                if (hov === s) { ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(sx, sy, U * 1.3 + 4, 0, PI2); ctx.stroke(); ctx.setLineDash([]); }
-                // silk line for dropping spiders
-                if (mode === 'drop') { const d = s.d; ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 0.8; ctx.shadowColor = 'rgba(255,70,100,0.7)'; ctx.shadowBlur = 3; ctx.beginPath(); ctx.moveTo(d.ax - wx, d.ay - wy); ctx.lineTo(sx, sy); ctx.stroke(); ctx.shadowBlur = 0; }
-                // shadow
-                ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(sx + 2, sy + 3, U * 0.55, U * 0.3, a, 0, PI2); ctx.fill();
-                // ---- legs
-                const legs = s.feet.map((ft) => {
-                    const r = rest(ft, 0), Ax = r[2] - wx, Ay = r[3] - wy, Fx = ft.x - wx, Fy = ft.y - wy;
-                    const dx = Fx - Ax, dy = Fy - Ay, d = Math.hypot(dx, dy) || 1, hgt = Math.sqrt(Math.max(0, (Ll * 0.62) ** 2 - (d / 2) ** 2)) * (0.55 + ft.lift * 0.5) + Ll * 0.08;
-                    let nx = -dy / d * ft.side, ny = dx / d * ft.side; const mx = (Ax + Fx) / 2, my = (Ay + Fy) / 2;
-                    if ((mx + nx - sx) ** 2 + (my + ny - sy) ** 2 < (mx - nx - sx) ** 2 + (my - ny - sy) ** 2) { nx = -nx; ny = -ny; }
-                    return { Ax, Ay, Fx, Fy, Kx: mx + nx * hgt, Ky: my + ny * hgt, j: ft.j, side: ft.side };
-                });
-                ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-                const legCol = sp.lg;
-                legs.forEach((l) => {
-                    const w = lw * (s.hairy ? 1.45 : 1) * (sp.pw >= 8 ? 1.15 : 1);
-                    ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = w + 1.2;
-                    ctx.beginPath(); ctx.moveTo(l.Ax, l.Ay); ctx.lineTo(l.Kx, l.Ky); ctx.lineTo(l.Fx, l.Fy); ctx.stroke();
-                    ctx.strokeStyle = legCol; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(l.Ax, l.Ay); ctx.lineTo(l.Kx, l.Ky); ctx.stroke();
-                    ctx.lineWidth = w * 0.78; ctx.strokeStyle = sp.pt === 'bands' && l.j % 2 ? sp.ac : legCol;
-                    ctx.beginPath(); ctx.moveTo(l.Kx, l.Ky); ctx.lineTo(l.Fx, l.Fy); ctx.stroke();
-                    if (sp.pt === 'bands') { ctx.strokeStyle = col(sp.ac, 0.85); ctx.lineWidth = w * 0.8; const bx = l.Kx + (l.Fx - l.Kx) * 0.5, by = l.Ky + (l.Fy - l.Ky) * 0.5; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(l.Kx + (l.Fx - l.Kx) * 0.75, l.Ky + (l.Fy - l.Ky) * 0.75); ctx.stroke(); }
-                    if (sp.pt === 'knees') { ctx.fillStyle = sp.ac; ctx.beginPath(); ctx.arc(l.Kx, l.Ky, w * 0.85, 0, PI2); ctx.fill(); }
-                    if (sp.r === 'L' && sp.pt !== 'knees') { ctx.fillStyle = col(sp.ac, 0.9); ctx.beginPath(); ctx.arc(l.Fx, l.Fy, w * 0.55, 0, PI2); ctx.fill(); }
-                    if (s.hairy) { ctx.strokeStyle = col(sp.ac, 0.35); ctx.lineWidth = w * 0.4; ctx.beginPath(); ctx.moveTo(l.Ax, l.Ay); ctx.lineTo(l.Kx, l.Ky); ctx.lineTo(l.Fx, l.Fy); ctx.stroke(); }
-                });
-                // ---- body (local space: +x = forward)
-                ctx.save(); ctx.translate(sx, sy); ctx.rotate(a);
-                const sq = 1 - s.squash * 0.12; ctx.scale(sq, 1 + s.squash * 0.1);
-                const abK = sp.ak, ax0 = -U * 0.3, arx = U * 0.36 * abK, ary = U * 0.29 * abK;
-                const grad = (cx, cy, rx, ry, c0, c1) => { const g = ctx.createRadialGradient(cx - rx * 0.3, cy - ry * 0.35, 0.5, cx, cy, Math.max(rx, ry)); g.addColorStop(0, c0); g.addColorStop(1, c1); return g; };
-                const lighten = (hex, f) => { const n = parseInt(hex.slice(1), 16), c = (v) => clamp(Math.round(v + (255 - v) * f), 0, 255); return 'rgb(' + c(n >> 16) + ',' + c(n >> 8 & 255) + ',' + c(n & 255) + ')'; };
-                // peacock fan
-                if (sp.pt === 'fan' && s.fan > 0.02) {
-                    const fr = U * 0.95 * s.fan; ctx.save(); ctx.translate(ax0 * 0.6, 0); const fg = ctx.createRadialGradient(0, 0, 1, 0, 0, fr); fg.addColorStop(0, '#ff4a1a'); fg.addColorStop(0.5, '#ffd21a'); fg.addColorStop(0.75, '#1f6bff'); fg.addColorStop(1, '#ff2a6a');
-                    ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, fr, Math.PI * 0.55, Math.PI * 1.45); ctx.lineTo(0, 0); ctx.fill();
-                    ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 0.6; for (let k = 0; k < 7; k++) { const aa = Math.PI * (0.6 + k * 0.13); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(aa) * fr, Math.sin(aa) * fr); ctx.stroke(); }
-                    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-fr * 0.6, 0, fr * 0.09, 0, PI2); ctx.fill(); ctx.fillStyle = '#10103a'; ctx.beginPath(); ctx.arc(-fr * 0.6, 0, fr * 0.05, 0, PI2); ctx.fill();
-                    ctx.restore();
+            // ---------- hunting: one pattern per class
+            const startHunt = (s) => {
+                const sp = s.sp, h = sp.h; let R = { pounce: 210, chase: 230, ambush: 90 + s.U, fish: 130, spit: 170, circle: 200, net: 100, bolas: 150, social: 220, graze: 200, raid: 0, thief: 0 }[h] || 0;
+                if (h === 'raid') { let b = null, bd = 330; spiders.forEach((o) => { if (o === s || o.sp.h === 'raid' || o.sp.pw > 7 || !(o.mode === 'web' || o.mode === 'edge' || o.mode === 'idle')) return; const d = hyp(o.x - s.x, o.y - s.y) * (o.mode === 'web' ? 0.6 : 1); if (d < bd) { bd = d; b = o; } }); if (b) { s.mode = 'raid'; s.h = { o: b, t: 0, ph: 0 }; return true; } s.hun = 4; return false; }
+                if (h === 'thief') { const w = webs.find((q) => q.own !== s && q.n >= q.c.length && hyp(q.x - s.x, q.y - s.y) < 700); if (w) { s.mode = 'steal'; s.h = { w, t: 0 }; return true; } s.hun = 5; return false; }
+                if (!R) return false; const p = nearPrey(s.x, s.y, R, sp.sg === 'blood' ? (q) => q.k === 'mosquito' || q.k === 'fly' : h === 'bolas' ? (q) => q.k === 'moth' || q.k === 'fly' : null); if (!p) { s.hun = 0.6; return false; }
+                s.mode = 'hunt'; s.h = { p, t: 0, ph: 0, n: 0 }; if (h === 'social') spiders.forEach((o) => { if (o !== s && o.sp.h === 'social' && hyp(o.x - s.x, o.y - s.y) < 700 && calm(o)) { o.mode = 'hunt'; o.h = { p, t: 0, ph: 0, n: 0 }; } }); return true;
+            };
+            const miss = (s) => { s.hun = rnd(5, 11); s.h = null; if (s.home && s.home.al > 0.5) s.mode = 'return'; else wander(s); };
+            const hunt = (s, dt, T) => {
+                const H = s.h, p = H && H.p; if (!p || !(freeP(p) || (p.st === 'stuck'))) return miss(s); H.t += dt; const h = s.sp.h, d = hyp(p.x - s.x, p.y - s.y), reach = s.U * 0.7 + 7, face = Math.atan2(p.y - s.y, p.x - s.x);
+                if (H.t > 7) return miss(s);
+                const grab = () => caught(s, p);
+                switch (h) {
+                    case 'pounce': if (H.ph === 0) { s.low = 1; go(s, p.x, p.y, s.spd * (Math.sin(T * 9) > -0.2 ? 0.85 : 0), dt, 9); if (d < 105) { H.ph = 1; H.w = 0.38; } } else if (H.ph === 1) { s.low = 2; s.ang = turn(s.ang, face, dt * 16); H.w -= dt; if (H.w <= 0) { shout(s, 'POUNCE'); jumpTo(s, p.x + p.vx * 0.25, p.y + p.vy * 0.25, { p }); strand(s.x, s.y, p.x, p.y, 0.7); } } break;
+                    case 'chase': case 'graze': case 'social': if (H.ph === 0) { s.ang = turn(s.ang, face, dt * 14); s.low = 1; if (H.t > 0.35) H.ph = 1; } else { go(s, p.x, p.y, s.spd * 2.7 + 50, dt, 14); if (d < reach) grab(); else if (H.t > 3) miss(s); } break;
+                    case 'fish': case 'ambush': if (H.ph === 0) { s.low = 2; s.ang = turn(s.ang, face, dt * (s.sp.d === 'snap' ? 40 : 8)); if (h === 'fish' && H.t > H.n * 0.25) { H.n++; ring(s.x, s.y, 46, 0.8, '140,210,255'); } if (d > 190) miss(s); if (H.t > 0.5 && d < 70 + s.U) { H.ph = 1; H.w = 0.4; H.sx = s.x; H.sy = s.y; shout(s, h === 'fish' ? 'DIVE' : 'STRIKE'); } } else { H.w -= dt; go(s, p.x, p.y, 430, dt, 30); if (d < reach) { if (h === 'fish') puff(p.x, p.y, 10, '#a8dcff', 120, { a: -PI / 2, spread: 1, g: 0.5 }); grab(); } else if (H.w <= 0) miss(s); } break;
+                    case 'spit': if (H.ph === 0) { go(s, p.x, p.y, s.spd, dt); if (d < 95) { H.ph = 1; H.w = 0.3; } } else if (H.ph === 1) { s.ang = turn(s.ang, face, dt * 14); H.w -= dt; if (H.w <= 0) { for (let k = -1; k <= 1; k += 2) { const a = face + k * 0.16; strand(s.x, s.y, p.x + Math.cos(a) * 4, p.y + k * 5, 1.6, 7); } p.st = 'stuck'; p.t = 9; shout(s, 'GLUE SHOT'); H.ph = 2; } } else { go(s, p.x, p.y, s.spd * 1.2, dt); if (d < reach) grab(); } break;
+                    case 'circle': if (H.ph === 0) { go(s, p.x, p.y, s.spd * 2, dt, 12); if (d < 30) { H.ph = 1; H.a = Math.atan2(s.y - p.y, s.x - p.x); H.n = 0; p.st = 'stuck'; p.t = 9; shout(s, 'SILK ORBIT'); } } else { H.a += dt * 11; H.n += dt * 11; const rr = 26 - H.n * 0.5, ox = s.x, oy = s.y; s.x = p.x + Math.cos(H.a) * rr; s.y = p.y + Math.sin(H.a) * rr; s.ang = H.a + PI * 0.95; strand(ox, oy, s.x, s.y, 1.2); if (H.n > PI2 * 3) grab(); } break;
+                    case 'net': s.ang = turn(s.ang, face, dt * 7); s.netP = Math.min(1, H.t * 2); if (d > 130) miss(s); else if (H.t > 0.6 && d < 75) { p.st = 'stuck'; p.t = 9; s.netP = 0; const q = s.ang + PI / 2; for (let k = -3; k <= 3; k++) { strand(p.x + Math.cos(q) * k * 5 - Math.cos(s.ang) * 14, p.y + Math.sin(q) * k * 5 - Math.sin(s.ang) * 14, p.x + Math.cos(q) * k * 5 + Math.cos(s.ang) * 14, p.y + Math.sin(q) * k * 5 + Math.sin(s.ang) * 14, 1); strand(p.x + Math.cos(s.ang) * k * 5 - Math.cos(q) * 14, p.y + Math.sin(s.ang) * k * 5 - Math.sin(q) * 14, p.x + Math.cos(s.ang) * k * 5 + Math.cos(q) * 14, p.y + Math.sin(s.ang) * k * 5 + Math.sin(q) * 14, 1); } shout(s, 'NET THROW'); s.x += (p.x - s.x) * 0.6; s.y += (p.y - s.y) * 0.6; grab(); } break;
+                    case 'bolas': s.ang = turn(s.ang, face, dt * 6); s.bol = 1; p.a = Math.atan2(s.y - p.y, s.x - p.x); p.t = 2; if (H.t > 0.9 && d < 78) { strand(s.x, s.y, p.x, p.y, 0.8); shout(s, 'MOTH LASSO'); p.x = s.x + Math.cos(s.ang) * s.U; p.y = s.y + Math.sin(s.ang) * s.U; grab(); } break;
+                    default: miss(s);
                 }
-                // abdomen
-                ctx.fillStyle = grad(ax0, 0, arx, ary, lighten(sp.a, 0.35), sp.a);
-                if (sp.pt === 'spine') { ctx.fillStyle = grad(ax0, 0, arx, ary, lighten(sp.a, 0.25), sp.a); }
-                ctx.beginPath(); ctx.ellipse(ax0, 0, arx, ary, 0, 0, PI2); ctx.fill();
-                ctx.save(); ctx.beginPath(); ctx.ellipse(ax0, 0, arx, ary, 0, 0, PI2); ctx.clip();
-                const pt = sp.pt;
+            };
+            const calm = (s) => s.mode === 'wander' || s.mode === 'edge' || s.mode === 'idle' || s.mode === 'web' || s.mode === 'burrow';
+
+            // ---------- spider to spider
+            const meet = (a, b) => {
+                const A = a.sp, B = b.sp; a.cd = rnd(5, 10); b.cd = rnd(5, 10);
+                const duel = (k, t) => { [a, b].forEach((s, i) => { s.sig = null; s.mode = 'duel'; s.du = { o: i ? a : b, k, t: 0, T: t, lead: !i }; }); };
+                if (a.has('S') && b.has('S')) return duel('greet', 1.6);
+                if (A.h === 'raid' || B.h === 'raid') { const r = A.h === 'raid' ? a : b, v = r === a ? b : a; if (v.sp.pw <= 7 && v.sp.h !== 'raid' && calm(r)) { r.mode = 'raid'; r.h = { o: v, t: 0, ph: 0 }; return; } }
+                if (a.has('J') && b.has('J')) return duel(a.has('D') || b.has('D') ? 'dance' : 'display', 2.2);
+                if (Math.abs(A.pw - B.pw) <= 1 && Math.max(a.U, b.U) < 1.7 * Math.min(a.U, b.U)) return duel('fight', 2.4);
+                const w = A.pw * a.U > B.pw * b.U ? b : a, g = w === a ? b : a; defend(w, g.x, g.y); if (g.mode !== 'web' && g.mode !== 'burrow') { act(g, 'threat', 0.9, w.x, w.y); g.win = 1; }
+            };
+            let meetT = 0;
+            const encounters = (dt) => { meetT -= dt; if (meetT > 0) return; meetT = 0.2; for (let i = 0; i < spiders.length; i++) { const a = spiders[i]; if (a.cd > 0 || !calm(a) || a === hov || a.flee > 0) continue; for (let j = i + 1; j < spiders.length; j++) { const b = spiders[j]; if (b.cd > 0 || !calm(b) || b === hov || b.flee > 0) continue; if (hyp(a.x - b.x, a.y - b.y) < (a.U + b.U) * 1.25 + 14) { meet(a, b); break; } } } };
+            const duel = (s, dt, T) => {
+                const D = s.du, o = D && D.o; if (!o || o.mode !== 'duel' || o.du.o !== s) { s.du = null; return next(s); } D.t += dt; const a = Math.atan2(o.y - s.y, o.x - s.x), d = hyp(o.x - s.x, o.y - s.y), want = (s.U + o.U) * (D.k === 'greet' ? 0.95 : 1.25) + (D.k === 'fight' && Math.sin(D.t * 7) > 0.75 ? -s.U * 0.7 : 6);
+                s.ang = turn(s.ang, a, dt * 9); const k = (d - want) * Math.min(1, dt * 6) * 0.5; s.x += Math.cos(a) * k - Math.sin(a) * 16 * dt; s.y += Math.sin(a) * k + Math.cos(a) * 16 * dt;
+                if (D.lead && D.k === 'fight' && Math.sin(D.t * 7) > 0.9 && Math.random() < 0.3) puff((s.x + o.x) / 2, (s.y + o.y) / 2, 3, '#ffd0a0', 90);
+                if (D.lead && D.t > D.T) { if (D.k === 'greet') { wander(s); wander(o); o.tx = s.tx + 20; o.ty = s.ty + 12; o.tp = s.tp; o.ts = (s.ts || 0) + 30; } else { const w = Math.random() * (s.sp.pw * s.U + o.sp.pw * o.U) < s.sp.pw * s.U ? s : o, l = w === s ? o : s; shout(w, D.k === 'fight' ? 'WINS DUEL' : 'WINS DISPLAY'); w.du = null; w.mode = 'idle'; w.t = 1.6; w.ia = w.ang; l.du = null; if (D.k === 'fight') defend(l, w.x, w.y); else runFrom(l, w.x, w.y, 130); } }
+            };
+            const raid = (s, dt) => {
+                const H = s.h, o = H && H.o; if (!o || o.mode === 'ko' || H.t > 9) return miss(s); H.t += dt; const a = Math.atan2(o.y - s.y, o.x - s.x), d = hyp(o.x - s.x, o.y - s.y); s.low = 1;
+                if (H.ph === 0) { go(s, o.x, o.y, s.spd * 0.9 + 10, dt, 8); if (d < 62 + o.U) { H.ph = 1; H.w = 1.7; H.n = 0; shout(s, s.sp.ab.toUpperCase()); } }
+                else if (H.ph === 1) { s.ang = turn(s.ang, a, dt * 10); H.w -= dt; if (H.w < 1.7 - H.n * 0.28) { H.n++; ring(s.x + Math.cos(a) * s.U, s.y + Math.sin(a) * s.U, 30, 0.6, '255,255,255'); if (o.home && o.home.c) o.home.shake = 0.6; } if (calm(o)) { o.ang = turn(o.ang, a + PI, dt * 5); if (d > 30 + o.U) { o.x -= Math.cos(a) * 14 * dt; o.y -= Math.sin(a) * 14 * dt; } } if (H.w <= 0) { H.ph = 2; H.w = 0.5; } }
+                else { H.w -= dt; go(s, o.x, o.y, 360, dt, 30); if (d < s.U * 0.6 + o.U * 0.6 + 6) { if (Math.random() < 0.7 && o !== hov) { letGo(o); o.sig = null; act(o, 'ko', 3.4, s.x, s.y); puff(o.x, o.y, 10, '#ff5a6a', 90); shout(s, 'SPIDER DOWN'); s.h = null; s.hun = rnd(16, 30); act(s, 'threat', 1.2, o.x, o.y); s.win = 1; } else { defend(o, s.x, s.y); miss(s); } } else if (H.w <= 0) { if (calm(o)) defend(o, s.x, s.y); miss(s); } }
+            };
+
+            // ---------- state machine
+            const update = (s, dt, T) => {
+                const ox = s.x, oy = s.y, sp = s.sp, wnd = PH.wind(T); s.hun -= dt; s.cd -= dt; s.low = 0; s.bol = 0; s.netP = Math.max(0, (s.netP || 0) - dt); if (s.flee > 0) s.flee -= dt; s.squash = Math.max(0, s.squash - dt * 4); if (s.rally > 0) s.rally -= dt;
+                if (s.home) { const w = s.home; if (w.al < 0.5) s.home = null; }
+                const held = s === hov && calm(s);
+                if (!held) switch (s.mode) {
+                    case 'wander': { const d = go(s, s.tx, s.ty, s.spd * (s.flee > 0 ? 3 : gaitF(s, dt, T)), dt); if (s.sp.g === 'stop' && !s.gOn) s.ang += (s.look || 0) * dt * 3;
+                        if (d < 7) { if (s.site) { const q = s.site; s.site = null; if (sp.h === 'burrow') { s.home = makeBurrow(s, q.x, q.y); s.mode = 'dig'; s.t = 2.2; } else if (sp.h === 'net' || sp.h === 'bolas') { s.mode = 'idle'; s.t = 16; s.ia = PI / 2; } else { s.home = makeWeb(s, q.x, q.y); s.mode = 'build'; s.bt = 0; } } else if (s.tp && s.tp.live) onEdge(s, s.tp, s.ts); else next(s); }
+                        else if (s.hun < 0 && s.flee <= 0 && !s.site) startHunt(s); break; }
+                    case 'edge': { const p = s.plat; if (!p || !p.live) { wander(s); break; } s.s += s.dir * s.spd * gaitF(s, dt, T) * dt; const q = perim(p, s.s), tx = q[0] + q[2] * s.U * 0.3, ty = q[1] + q[3] * s.U * 0.3; s.x += (tx - s.x) * Math.min(1, dt * 10); s.y += (ty - s.y) * Math.min(1, dt * 10); s.ang = turn(s.ang, Math.atan2(q[5] * s.dir, q[4] * s.dir) + (s.wob || 0) * 0.4 - (s.has('X') ? PI / 2 : 0), dt * 9); s.t -= dt; if (s.hun < 0 && startHunt(s)) break; if (s.t <= 0) next(s); break; }
+                    case 'idle': s.t -= dt; s.ang = turn(s.ang, s.ia + Math.sin(T * 1.3 + s.id) * 0.25, dt * 3); if (s.hun < 0 && startHunt(s)) break; if (s.t <= 0) next(s); break;
+                    case 'build': { const w = s.home; if (!w) { next(s); break; } w.n = Math.min(w.c.length, w.n + dt * w.c.length / 11); const q = w.c[Math.min(w.c.length - 1, Math.floor(w.n))], f = w.n % 1, tx = w.x + q[0] + (q[2] - q[0]) * f, ty = w.y + q[1] + (q[3] - q[1]) * f; if (hyp(tx - s.x, ty - s.y) > 3) s.ang = turn(s.ang, Math.atan2(ty - s.y, tx - s.x), dt * 9); s.x += (tx - s.x) * Math.min(1, dt * 7); s.y += (ty - s.y) * Math.min(1, dt * 7); if (w.n >= w.c.length) { sit(s); shout(s, 'WEB READY'); } break; }
+                    case 'web': { const w = s.home; if (!w) { next(s); break; } const sl = sp.h === 'sling'; s.x += (w.x - (sl ? 8 : 0) - s.x) * Math.min(1, dt * 5); s.y += (w.y - s.y) * Math.min(1, dt * 5); s.ang = turn(s.ang, sl ? 0 : PI / 2 + Math.sin(T * 0.6 + s.id) * 0.1, dt * 4); w.life -= dt; if (w.life <= 0) { w.gone = true; next(s); break; } s.t -= dt;
+                        if (s.hun < -6 && !prey.some((p) => p.web === w)) { const p = nearPrey(w.x, w.y, 420); if (p && p.st === 'fly' && Math.random() < dt) { p.a = Math.atan2(w.y - p.y, w.x - p.x); p.t = 4; } }
+                        const c = prey.find((p) => p.web === w && p.st === 'stuck'); if (c) { s.mode = 'rush'; s.h = { p: c, t: 0, ph: 0, n: 0 }; shout(s, sl ? 'WEB LAUNCH' : 'PREY CAUGHT'); } break; }
+                    case 'rush': { const H = s.h, p = H && H.p; if (!p || p.st !== 'stuck') { s.h = null; s.mode = 'return'; break; } const d = hyp(p.x - s.x, p.y - s.y); if (H.ph === 0) { go(s, p.x, p.y, 110 + s.spd, dt, 14); if (d < s.U * 0.6 + 6) { H.ph = 1; H.t = 0; } } else { H.t += dt; p.wr = Math.min(1, H.t / 1.1); p.t = 5; const a = T * 14; if (Math.random() < 0.5) strand(s.x - Math.cos(s.ang) * s.U * 0.5, s.y - Math.sin(s.ang) * s.U * 0.5, p.x + Math.cos(a) * 5, p.y + Math.sin(a) * 4, 0.25); if (H.t > 1.1) caught(s, p); } break; }
+                    case 'return': { const w = s.home; if (!w) { next(s); break; } if (go(s, w.x, w.y, s.spd * 1.6, dt, 9) < 5) sit(s); break; }
+                    case 'dig': { const w = s.home; if (!w) { next(s); break; } s.t -= dt; w.n = clamp(1 - s.t / 2.2, 0, 1); s.ang += dt * 1.6; if (Math.random() < dt * 22) puff(s.x, s.y, 1, '#8a6a4a', 70, { g: 0.3 }); if (s.t <= 0) { w.n = 1; sit(s); } break; }
+                    case 'burrow': { const w = s.home; if (!w) { next(s); break; } s.x += (w.x - s.x) * Math.min(1, dt * 6); s.y += (w.y - s.y) * Math.min(1, dt * 6); w.life -= dt; w.hide = Math.max(0, (w.hide || 0) - dt); if (w.life <= 0) { w.gone = true; next(s); break; } const p = s.hun < 0 && !w.hide ? nearPrey(w.x, w.y, 105 + s.U) : null; if (p) { s.ang = turn(s.ang, Math.atan2(p.y - w.y, p.x - w.x), dt * 12); if (hyp(p.x - w.x, p.y - w.y) < 80 + s.U) { s.mode = 'burst'; s.h = { p, t: 0 }; w.lid = 0; shout(s, sp.ab.toUpperCase()); puff(w.x, w.y, 8, '#8a7a6a', 110); } } else s.ang = turn(s.ang, w.rot, dt * 2); break; }
+                    case 'burst': { const H = s.h, p = H.p; H.t += dt; if (!freeP(p) || H.t > 0.5) { s.hun = rnd(5, 10); s.h = null; s.mode = 'return'; break; } go(s, p.x, p.y, 420, dt, 40); if (hyp(p.x - s.x, p.y - s.y) < s.U * 0.7 + 8) caught(s, p); break; }
+                    case 'feed': s.t -= dt; if (s.home && s.home.al > 0.5) { const w = s.home; s.x += (w.x - s.x) * Math.min(1, dt * 2); s.y += (w.y - s.y) * Math.min(1, dt * 2); } if (s.t <= 0) fed(s); break;
+                    case 'hunt': hunt(s, dt, T); break; case 'raid': raid(s, dt); break; case 'duel': duel(s, dt, T); break;
+                    case 'steal': { const H = s.h, w = H.w; H.t += dt; if (w.al < 0.5 || H.t > 14) { miss(s); break; } s.low = 1; const d = go(s, w.x + w.R * 0.45, w.y - w.R * 0.3, s.spd * (Math.sin(T * 4) > -0.3 ? 1.4 : 0), dt); if (d < 8) { const o = w.own; if (o.prey && o.mode === 'feed') { const p = o.prey; o.prey = null; o.mode = 'return'; caught(s, p); p.wr = 1; s.home = null; shout(s, 'SNATCHED'); } else if (H.t > 9) { shout(s, 'FOUND SCRAPS'); miss(s); } } break; }
+                    case 'jump': { const j = s.j; j.t += dt; const t = Math.min(j.t / j.T, 1); s.x = j.x0 + (j.tx - j.x0) * t; s.y = j.y0 + (j.ty - j.y0) * t; s.ang = turn(s.ang, Math.atan2(j.ty - j.y0, j.tx - j.x0), dt * 16); if (t >= 1) { s.squash = 1; puff(s.x, s.y, 4, '#999', 45); const a = j.after; if (a === 'flee') { s.flee = 0.5; wander(s); } else if (a && a.p) { if (freeP(a.p) && hyp(a.p.x - s.x, a.p.y - s.y) < 26 + s.U * 0.5) caught(s, a.p); else miss(s); } else if (a && a[0] && a[0].live) onEdge(s, a[0], a[1]); else wander(s); } break; }
+                    case 'drop': { const d = s.dr; if (d.ph === 'down') { d.L += (d.M - d.L > 12 ? 120 : 30) * dt; if (d.L >= d.M) { d.ph = 'wait'; d.w = rnd(0.8, 2.2); } } else if (d.ph === 'wait') { d.w -= dt; if (d.w <= 0) d.ph = 'up'; } else { d.L -= 62 * dt; if (d.L <= 8) { s.x = d.ax; s.y = d.ay; if (s.home) s.mode = 'return'; else wander(s); break; } } const L = Math.max(d.L, 30); d.om += (-(G / L) * 0.45 * Math.sin(d.th) + wnd * 0.9 / L * Math.cos(d.th)) * dt; d.om *= Math.exp(-0.5 * dt); d.th += d.om * dt; s.x = d.ax + Math.sin(d.th) * d.L; s.y = d.ay + Math.cos(d.th) * d.L; const up = Math.atan2(d.ay - s.y, d.ax - s.x); s.ang = turn(s.ang, d.ph === 'up' ? up : up + PI, dt * 8); break; }
+                    case 'fall': { s.t += dt; const py = s.y; s.vy += G * dt; s.vx += wnd * 0.5 * dt; s.x = cx_(s.x + s.vx * dt); s.y += s.vy * dt; s.ang += s.spin * dt; let L = false; if (s.vy > 0) for (const p of plats) if (py <= p.y && s.y >= p.y && s.x > p.x && s.x < p.x + p.w) { onEdge(s, p, s.x - p.x); s.y = p.y; s.squash = 1; L = true; break; } if (!L && (s.t > 0.8 || s.y > DH - 10)) { s.y = cy_(s.y); const l = Math.max(30, hyp(s.x - s.ax, s.y - s.ay)); s.mode = 'drop'; s.dr = { ax: s.ax, ay: s.ay, L: l, M: l, th: Math.atan2(s.x - s.ax, s.y - s.ay), om: 0, ph: 'wait', w: 1 }; } break; }
+                    case 'stuck': s.t -= dt; s.x = s.ax + Math.sin(T * 28) * 1.3; s.y = s.ay + Math.cos(T * 24) * 1.3; if (s.t <= 0) { s.flee = 0.6; wander(s); } break;
+                    case 'roll': s.t -= dt; s.x = cx_(s.x + Math.cos(s.dir2) * 300 * dt); s.y = cy_(s.y + Math.sin(s.dir2) * 300 * dt); if (Math.random() < 0.5) puff(s.x, s.y, 1, '#d8b878', 40); if (s.t <= 0) next(s); break;
+                    case 'flip': s.t -= dt; s.ang = turn(s.ang, s.dir2, dt * 12); s.x = cx_(s.x + Math.cos(s.dir2) * 210 * dt); s.y = cy_(s.y + Math.sin(s.dir2) * 210 * dt); if (s.t <= 0) next(s); break;
+                    case 'puff': { s.t -= dt; const a = Math.atan2(s.y - s.fy, s.x - s.fx); s.ang = turn(s.ang, a, dt * 9); if (s.t < 0.8 && Math.random() < 0.7) puff(s.x - Math.cos(s.ang) * s.U * 0.5, s.y - Math.sin(s.ang) * s.U * 0.5, 2, sp.ac, 130, { a: s.ang + PI, spread: 0.7, k: 'hair', g: 0.06, T: 1.3 }); if (s.t <= 0) runFrom(s, s.fx, s.fy, 120); break; }
+                    case 'threat': s.t -= dt; s.ang = turn(s.ang, Math.atan2(s.fy - s.y, s.fx - s.x), dt * 9); if (s.t <= 0) { if (s.win) { s.win = 0; next(s); } else runFrom(s, s.fx, s.fy, 140); } break;
+                    case 'shake': s.t -= dt; if (s.home) { s.home.shake = 1; s.x = s.home.x + Math.sin(T * 30) * 4; } if (s.t <= 0) s.mode = s.home ? 'web' : 'idle'; break;
+                    case 'whirl': case 'hide': case 'curl': case 'ko': s.t -= dt; if (s.t <= 0) { if (s.mode === 'ko') { s.cd = 12; runFrom(s, s.fx, s.fy, 220); } else if (s.home) s.mode = 'return'; else next(s); } break;
+                }
+                // startled by a very fast cursor
+                if (!held && calm(s) && mouse.v > 1500 && T - mouse.t / 1000 < 0.06 && s.cd < 0 && hyp(s.x - mouse.cx - scrollX, s.y - mouse.cy - scrollY) < 70) defend(s, mouse.cx + scrollX, mouse.cy + scrollY);
+                if (!isFinite(s.x + s.y + s.ang)) { s.x = DW / 2; s.y = DH / 2; s.ang = 0; wander(s); }
+                s.y = Math.min(s.y, DH - 6); s.v = hyp(s.x - ox, s.y - oy) / Math.max(dt, 1e-3);
+            };
+            // ---------- drawing helpers
+            const cc = {}; const col = (h, a) => { const c = cc[h] || (cc[h] = (() => { const n = parseInt(h.slice(1), 16); return (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255); })()); return 'rgba(' + c + ',' + a + ')'; };
+            const lc = {}; const lighten = (h, f) => lc[h + f] || (lc[h + f] = (() => { const n = parseInt(h.slice(1), 16), c = (v) => clamp(Math.round(v + (255 - v) * f), 0, 255); return 'rgb(' + c(n >> 16) + ',' + c(n >> 8 & 255) + ',' + c(n & 255) + ')'; })());
+            const lum = (h) => { const n = parseInt(h.slice(1), 16); return (n >> 16) * 0.3 + (n >> 8 & 255) * 0.59 + (n & 255) * 0.11; };
+            spiders.forEach((s) => { s.dark = lum(s.sp.lg) < 62; s.darkB = lum(s.sp.a) < 62; });
+            const el = (x, y, rx, ry, r) => { ctx.beginPath(); ctx.ellipse(x, y, Math.max(0, rx), Math.max(0, ry), r || 0, 0, PI2); };
+            const ln = (...p) => { ctx.beginPath(); ctx.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) ctx.lineTo(p[i], p[i + 1]); ctx.stroke(); };
+
+            // ---------- pose: what the body is doing right now (from its mode, or its signature move while hovered)
+            const pose = (s, dt, T) => {
+                const o = { x: 0, y: 0, rot: 0, z: 0, rear: 0, curl: 0, al: 1, fan: 0, wave: 0, kick: 0, vib: 0, jaw: 0, sx: 1, sc: 1, spk: 0, iri: 0, glow: 0, free: false, p: -1 }, U = s.U, m = s.mode;
+                if (m === 'jump') { const t = s.j.t / s.j.T; o.z = Math.sin(PI * clamp(t, 0, 1)) * U * 1.3; o.free = true; o.air = 1; } else if (m === 'drop' || m === 'fall') o.free = true;
+                else if (m === 'roll') { o.curl = 0.75; o.rot = T * 24; o.free = true; } else if (m === 'flip') { const q = (1.35 - s.t) / 0.45 * PI2; o.sx = Math.cos(q); o.z = Math.abs(Math.sin(q / 2)) * U * 1.1; o.free = true; o.curl = 0.2; }
+                else if (m === 'threat') { o.rear = ss((s.t0 - s.t) * 5) * ss(s.t * 5); } else if (m === 'duel' && s.du) { const k = s.du.k; if (k === 'fight') o.rear = 0.9; else if (k === 'dance') { o.fan = s.has('D') ? 1 : 0; o.wave = 1; } else if (k === 'display') o.wave = 1; else o.wave = 0.5; }
+                else if (m === 'whirl') { o.vib = ss(s.t * 2); } else if (m === 'hide') o.al = 1 - 0.84 * ss((s.t0 - s.t) * 3) * ss(s.t * 3); else if (m === 'curl') o.curl = ss((s.t0 - s.t) * 6) * ss(s.t * 4); else if (m === 'ko') { o.curl = ss((s.t0 - s.t) * 6) * ss(s.t * 2); o.al = 0.75; } else if (m === 'puff') o.kick = 1; else if (m === 'feed') o.jaw = 0.5 + 0.5 * Math.sin(T * 9); else if (m === 'stuck') o.free = true;
+                if (m === 'idle' && s.has('D')) o.fan = 0.6;
+                if (s === hov && calm(s)) { s.sigW += dt; if (s.sigW > 0.2) { if (!s.sig) s.sig = { t: 0, F: {} }; const g = s.sig; g.t += dt / 2.6; if (g.t > 1.18) { g.t = 0; g.F = {}; } signature(s, o, Math.min(g.t, 1), g, T); } } else { s.sig = null; s.sigW = 0; }
+                return o;
+            };
+            const signature = (s, o, p, g, T) => {
+                const U = s.U, a = s.ang, c = Math.cos(a), n = Math.sin(a), ac = s.sp.ac, fx = s.x, fy = s.y; o.p = p;
+                const once = (k, at, f) => { if (p >= at && !g.F[k]) { g.F[k] = 1; f(); } }; const fwd = (d) => { o.x += c * d; o.y += n * d; };
+                const every = (q) => Math.random() < q;
+                switch (s.sp.sg) {
+                    case 'hairs': o.kick = bump(p, 0.1, 0.8) > 0.2 ? 1 : 0; if (o.kick && every(0.75)) puff(fx - c * U * 0.5, fy - n * U * 0.5, 2, ac, 120, { a: a + PI, spread: 0.8, k: 'hair', g: 0.05, T: 1.4 }); break;
+                    case 'threat': o.rear = ss(p * 5) * ss((1 - p) * 5); o.x += -n * Math.sin(T * 7) * U * 0.12 * o.rear; o.y += c * Math.sin(T * 7) * U * 0.12 * o.rear; once('h', 0.3, () => ring(fx, fy, U * 2, 0.7, '255,120,90')); once('h2', 0.55, () => ring(fx, fy, U * 2, 0.7, '255,120,90')); break;
+                    case 'strike': fwd(-U * 0.35 * bump(p, 0, 0.5) + U * 1.1 * bump(p, 0.42, 0.72)); o.rear = bump(p, 0.05, 0.6); o.jaw = 1; once('v', 0.55, () => puff(fx + c * U * 1.7, fy + n * U * 1.7, 9, '#c8ff6a', 110, { a, spread: 0.7, g: 0.35 })); break;
+                    case 'fangs': o.rear = ss(p * 4) * ss((1 - p) * 4) * 0.8; o.jaw = 1; o.glow = 0.5; if (s.sp.d === 'hairs' && p > 0.3 && p < 0.7 && every(0.5)) puff(fx + c * U * 0.5, fy + n * U * 0.5, 1, ac, 110, { a, spread: 0.6, k: 'hair', g: 0.05 }); break;
+                    case 'fan': o.fan = ss(p * 5) * ss((1 - p) * 6); o.wave = o.fan; o.x += -n * Math.sin(p * PI2 * 3) * U * 0.45 * o.fan; o.y += c * Math.sin(p * PI2 * 3) * U * 0.45 * o.fan; break;
+                    case 'glow': o.glow = bump(p, 0, 1); once('r', 0.35, () => ring(fx, fy, U * 2, 0.9, '255,50,60')); break;
+                    case 'leap': { const q = clamp((p - 0.2) / 0.3, 0, 1), b = clamp((p - 0.68) / 0.27, 0, 1), L = U * 3.2; o.sc = 1 - 0.1 * bump(p, 0.02, 0.22); fwd(L * ss(q) * (1 - ss(b))); o.z = (bump(p, 0.2, 0.5) + bump(p, 0.68, 0.95)) * U * 1.5; o.free = true; o.air = o.z > 1 ? 1 : 0; once('d', 0.2, () => puff(fx, fy, 6, '#bbb', 60)); break; }
+                    case 'cold': o.z = (bump(p, 0.15, 0.45) + bump(p, 0.5, 0.8)) * U * 1.6; o.free = o.z > 1; if (every(0.6)) puff(fx + rnd(-3, 3) * U, fy - U * 2, 1, '#e8f6ff', 25, { a: PI / 2, spread: 0.8, g: 0.02, T: 1.8 }); break;
+                    case 'wheel': { const q = clamp(p / 0.95, 0, 1), A = q * PI2; o.curl = 0.75 * ss(p * 9) * ss((1 - p) * 9); o.rot = ss(q) * PI2 * 4; o.x += Math.sin(A) * U * 2.4; o.y += (1 - Math.cos(A)) * -U * 0.9; o.free = true; if (every(0.5)) puff(fx + o.x, fy + o.y, 1, '#e0c080', 50); break; }
+                    case 'flip': { const q = clamp(p / 0.9, 0, 1), A = q * PI2 * 3; o.sx = Math.cos(A); o.z = Math.abs(Math.sin(A / 2)) * U * 1.5; fwd(Math.sin(q * PI2) * U * 2); o.free = true; break; }
+                    case 'whirl': o.vib = bump(p, 0, 1); break;
+                    case 'hide': o.al = 1 - 0.9 * ss(p * 3.5) * ss((1 - p) * 3.5); if (p < 0.25 && every(0.3)) puff(fx, fy, 1, ac, 40); break;
+                    case 'curl': o.curl = ss(p * 7) * ss((1 - p) * 5); break;
+                    case 'run': { const q = Math.sin(p * PI2), k = q * U * 4; fwd(k); o.free = true; o.run = 1; if (Math.abs(Math.cos(p * PI2)) > 0.3) strand(fx + o.x, fy + o.y, fx + o.x - c * U * 1.2 * Math.sign(Math.cos(p * PI2)), fy + o.y - n * U * 1.2 * Math.sign(Math.cos(p * PI2)), 0.25, 0, '255,230,170'); break; }
+                    case 'turn': o.rot = PI2 * (ss((p - 0.15) * 9) + ss((p - 0.6) * 9)); o.free = (p > 0.15 && p < 0.27) || (p > 0.6 && p < 0.72); once('a', 0.2, () => ring(fx, fy, U * 1.9, 0.5, '255,240,200')); once('b', 0.65, () => ring(fx, fy, U * 1.9, 0.5, '255,240,200')); break;
+                    case 'shimmer': case 'star': case 'uv': o.iri = bump(p, 0, 1); o.glow = o.iri * 0.6; if (every(0.2)) puff(fx + rnd(-1.5, 1.5) * U, fy + rnd(-1.5, 1.5) * U, 1, pick([ac, '#ffffff']), 12, { g: 0, k: 'star', r: 1.6 }); break;
+                    case 'spike': o.spk = bump(p, 0, 1); o.glow = o.spk * 0.4; once('r', 0.4, () => ring(fx, fy, U * 1.8, 0.6, '255,90,90')); break;
+                    case 'pulse': o.iri = 0.5 + 0.5 * Math.sin(p * PI2 * 3); o.spk = o.iri; break;
+                    case 'pluck': o.wave = 1; [0.1, 0.3, 0.45, 0.6, 0.75].forEach((q, i) => once('p' + i, q, () => ring(fx + c * U * 1.4, fy + n * U * 1.4, U * 2.2, 0.8, '255,255,255'))); break;
+                    case 'wave': case 'hook': o.wave = 1; o.x += -n * Math.sin(p * PI2 * 2) * U * 0.25; o.y += c * Math.sin(p * PI2 * 2) * U * 0.25; break;
+                    case 'ripple': [0, 0.25, 0.5, 0.75].forEach((q, i) => once('w' + i, q + 0.02, () => ring(fx, fy, U * 2.8, 1.2, '130,210,255'))); break;
+                    case 'spit': o.rear = bump(p, 0.1, 0.5) * 0.4; once('s', 0.35, () => { for (let k = -1; k <= 1; k += 2) strand(fx + c * U * 0.6, fy + n * U * 0.6, fx + Math.cos(a + k * 0.22) * U * 5.5, fy + Math.sin(a + k * 0.22) * U * 5.5, 1.3, 8, s.sp.d === 'spit' && s.has('V') ? '190,255,150' : '255,255,235'); puff(fx + c * U * 5, fy + n * U * 5, 8, '#eaffc8', 60); }); break;
+                    case 'sling': { const k = ss(p * 2.4) * (p < 0.5 ? 1 : 0), r = p >= 0.5 ? Math.exp(-(p - 0.5) * 9) * Math.cos((p - 0.5) * 50) : 0; o.pull = k - r; fwd(-U * 1.8 * k + U * 1.6 * r); once('l', 0.5, () => ring(fx + c * U * 3, fy + n * U * 3, U * 3, 0.6, '255,255,255')); break; }
+                    case 'snapjaw': o.jaw = p < 0.55 ? ss(p * 3) * 2.2 : 0; once('k', 0.55, () => { ring(fx + c * U, fy + n * U, U * 1.6, 0.35, '255,230,160'); puff(fx + c * U, fy + n * U, 8, '#ffe0a0', 130, { a, spread: 0.9 }); }); break;
+                    case 'lance': o.jaw = ss((p - 0.15) * 4) * ss((1 - p) * 5) * 1.6; fwd(U * 0.4 * o.jaw / 1.6); break;
+                    case 'burst': case 'plug': case 'sock': { const up = s.sp.sg === 'burst' ? ss((p - 0.35) * 8) * ss((0.95 - p) * 6) : 0; o.sc = s.sp.sg === 'burst' && s.mode !== 'burrow' ? 0.7 + 0.35 * up : 1; fwd(up * U * 0.8); if (s.sp.sg === 'plug') o.rot = PI * ss(p * 4) * ss((1 - p) * 5); once('d', 0.36, () => { if (s.sp.sg === 'burst') puff(fx, fy, 12, '#8a6a4a', 120); }); if (s.sp.sg === 'sock') { o.jaw = 2 * bump(p, 0.45, 0.8); } break; }
+                    case 'tiny': o.sc = 1 + 3.4 * ss(p * 4) * ss((1 - p) * 5); break;
+                    case 'color': o.tint = 0.5 - 0.5 * Math.cos(p * PI2); o.glow = 0.3; break;
+                    case 'blood': o.jaw = bump(p, 0.3, 0.9); o.glow = bump(p, 0.35, 1); fwd(U * 0.6 * bump(p, 0.25, 0.5)); once('b', 0.42, () => puff(fx + c * U * 1.4, fy + n * U * 1.4, 8, '#ff3040', 80)); break;
+                    case 'reel': case 'bolas': case 'web': case 'wrap': case 'script': case 'net': case 'decoy': case 'bubble': case 'tide': case 'sac': case 'swarm': case 'milk': case 'chew': o.wave = 0.35; if (s.sp.sg === 'chew') o.jaw = 0.5 + 0.5 * Math.sin(T * 14); break;
+                }
+            };
+
+            // ---------- props that belong to a signature (drawn around the spider, in its own frame)
+            const props = (s, o, T, front) => {
+                const U = s.U, p = o.p, k = s.sp.sg, e = ss(p * 4) * ss((1 - p) * 5); ctx.lineCap = 'round'; ctx.lineWidth = 1; const W = (a) => 'rgba(255,255,255,' + clamp(a, 0, 1).toFixed(2) + ')';
+                if (!front) {
+                    if (k === 'web' || k === 'script') { const g = s.has('g') ? '255,210,90' : '255,255,255', N = 13, R = U * 2.6, q = ss(p * 1.5), al = ss((1 - p) * 5); ctx.strokeStyle = 'rgba(' + g + ',' + 0.8 * al + ')'; ctx.beginPath(); for (let i = 0; i < N; i++) { const a = i / N * PI2; ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * R * q, Math.sin(a) * R * q); } const M = Math.floor(N * 5 * q); for (let i = 0; i <= M; i++) { const a = i / N * PI2, f = (0.15 + 0.8 * i / (N * 5)) * R; i ? ctx.lineTo(Math.cos(a) * f, Math.sin(a) * f) : ctx.moveTo(f, 0); } ctx.stroke(); if (k === 'script') { ctx.lineWidth = 2.6; ctx.strokeStyle = W(al); ctx.beginPath(); const m = Math.floor(22 * ss(p * 1.3)); for (let i = 0; i <= m; i++) { const x = (i - 11) * U * 0.24, y = (i % 2 ? 1 : -1) * U * 0.17; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); } }
+                    if (k === 'sling') { const ax = U * 3.6, t = clamp(o.pull || 0, -1, 1), bx = U * (2.4 - 1.6 * t) ; ctx.strokeStyle = W(0.8 * ss((1 - p) * 5)); ctx.beginPath(); for (let i = -3; i <= 3; i++) { const y = i * U * 0.75; ctx.moveTo(ax, y); ctx.lineTo(bx, y * 0.12); } for (let j = 1; j < 5; j++) { const f = j / 5; for (let i = -3; i < 3; i++) { ctx.moveTo(bx + (ax - bx) * f, i * U * 0.75 * (0.12 + 0.88 * f)); ctx.lineTo(bx + (ax - bx) * f, (i + 1) * U * 0.75 * (0.12 + 0.88 * f)); } } ctx.moveTo(bx, 0); ctx.lineTo(U * 0.4, 0); ctx.stroke(); }
+                    if (k === 'decoy') for (let i = 0; i < 4; i++) { const x = (i < 2 ? i - 2 : i - 1) * U * 1.5, q = ss(p * 6 - i * 0.8) * ss((1 - p) * 5); ctx.fillStyle = col(s.sp.a, 0.85 * q); el(x, 0, U * 0.34, U * 0.27); ctx.fill(); ctx.fillStyle = col(s.sp.b, 0.85 * q); el(x + U * 0.35, 0, U * 0.2, U * 0.16); ctx.fill(); ctx.strokeStyle = W(0.5 * q); for (let j = 0; j < 6; j++) { const a = j / 6 * PI2 + 0.3; ln(x, 0, x + Math.cos(a) * U * 0.6, Math.sin(a) * U * 0.6); } }
+                    if (k === 'burst' || k === 'plug') { if (s.mode !== 'burrow') { ctx.fillStyle = 'rgba(0,0,0,' + 0.85 * e + ')'; el(0, 0, U * 1.05, U * 0.95); ctx.fill(); ctx.strokeStyle = W(0.5 * e); ctx.lineWidth = 1.5; ctx.stroke(); } ctx.strokeStyle = W(0.4 * e); ctx.lineWidth = 1; for (let i = 0; i < 9; i++) { const a = i / 9 * PI2; ln(Math.cos(a) * U, Math.sin(a) * U, Math.cos(a) * U * 2.1, Math.sin(a) * U * 2.1); } }
+                    if (k === 'swarm' || k === 'milk') for (let i = 0; i < 14; i++) { const a = i * 2.4 + T * (k === 'milk' ? 0.4 : 1.6) * (i % 2 ? 1 : -1), r = U * (k === 'milk' ? 1.1 + 1.6 * (1 - e) : 0.9 + 1.9 * e) * (0.75 + 0.25 * Math.sin(i * 7)); mini(Math.cos(a) * r, Math.sin(a) * r, a + (k === 'milk' ? PI : PI / 2), U * 0.24, s.sp, e, T + i); }
+                    if (k === 'uv') { const g = ctx.createRadialGradient(0, 0, 1, 0, 0, U * 2.4); g.addColorStop(0, 'rgba(190,120,255,' + 0.8 * o.iri + ')'); g.addColorStop(1, 'rgba(120,40,255,0)'); ctx.fillStyle = g; el(0, 0, U * 2.4, U * 2.4); ctx.fill(); ctx.fillStyle = 'rgba(240,215,255,' + 0.5 * o.iri + ')'; for (let i = 0; i < 6; i++) { el(Math.cos(i * PI / 3) * U * 1.5, Math.sin(i * PI / 3) * U * 1.5, U * 0.7, U * 0.34, i * PI / 3); ctx.fill(); } }
+                    return;
+                }
+                if (k === 'reel' || k === 'bolas' || k === 'blood' || k === 'chew') { const r = k === 'reel' ? U * (3.6 - 2.5 * ss(p * 1.5)) : U * 1.35, sw = k === 'bolas' ? Math.sin(p * PI2 * 3) * 0.9 : 0, R = k === 'bolas' ? U * 3 : r, x = Math.cos(sw) * R, y = Math.sin(sw) * R, al = k === 'blood' ? 1 - ss((p - 0.75) * 5) : ss(p * 6) * ss((1 - p) * 6); ctx.globalAlpha *= al; if (k === 'reel' || k === 'bolas') { ctx.strokeStyle = W(0.9); ln(U * 0.45, 0, x, y); } if (k === 'bolas') { const g = ctx.createRadialGradient(x - 1, y - 1, 0, x, y, U * 0.28); g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(200,225,240,0.7)'); ctx.fillStyle = g; el(x, y, U * 0.28, U * 0.28); ctx.fill(); } else if (k === 'chew') { ctx.fillStyle = '#7dff9a'; el(x * 0.75, 0, U * 0.24, U * 0.15); ctx.fill(); ctx.fillStyle = '#ffd060'; el(x * 0.9, 0, U * 0.07, U * 0.07); ctx.fill(); } else { ctx.fillStyle = k === 'blood' ? '#d83040' : '#a8b8c8'; el(x, y, U * 0.24, U * 0.13, T * 0.4); ctx.fill(); ctx.fillStyle = W(0.5); el(x, y - U * 0.16, U * 0.2, U * 0.08, Math.sin(T * 40) * 0.5); ctx.fill(); } }
+                if (k === 'net') { const q = p < 0.5 ? 0.35 + 0.25 * Math.sin(p * 20) : ss((p - 0.5) * 8), x = U * (1.1 + 1.6 * (p < 0.5 ? 0 : q)), h = U * (0.5 + 1.1 * q); ctx.strokeStyle = W(0.95 * ss(p * 6) * ss((1 - p) * 5)); ctx.beginPath(); for (let i = -4; i <= 4; i++) { ctx.moveTo(x - h * 0.5, i / 4 * h); ctx.lineTo(x + h * 0.5, i / 4 * h); ctx.moveTo(x + i / 8 * h, -h); ctx.lineTo(x + i / 8 * h, h); } ctx.stroke(); }
+                if (k === 'wrap') { const A = p * PI2 * 4; ctx.globalAlpha *= ss((1 - p) * 6); ctx.fillStyle = W(0.25 + 0.65 * p); el(U * 1.6, 0, U * 0.36, U * 0.24); ctx.fill(); ctx.strokeStyle = W(0.9); ctx.beginPath(); for (let i = 0; i < 60; i++) { const a = A - i * 0.11, r = U * 0.75; if (a < 0) break; const x = U * 1.6 + Math.cos(a) * r, y = Math.sin(a) * r; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); for (let i = 0; i < 7 * p; i++) ln(U * 1.6 + (i - 3) * U * 0.1, -U * 0.22, U * 1.6 + (i - 3.5) * U * 0.1, U * 0.22); }
+                if (k === 'bubble' || k === 'tide' || k === 'sac') { const R = U * 1.5 * ss(p * 2.5), al = ss((1 - p) * 6), g = ctx.createRadialGradient(-R * 0.35, -R * 0.4, 1, 0, 0, R + 1); if (k === 'bubble') { g.addColorStop(0, 'rgba(255,255,255,0.55)'); g.addColorStop(0.5, 'rgba(150,215,255,0.12)'); g.addColorStop(1, 'rgba(150,220,255,0.6)'); } else { g.addColorStop(0, 'rgba(255,255,255,0.3)'); g.addColorStop(1, 'rgba(240,240,255,0.6)'); } ctx.globalAlpha *= al; ctx.fillStyle = g; el(0, 0, R, R * 0.92); ctx.fill(); ctx.strokeStyle = W(0.8); ctx.stroke(); if (k !== 'bubble') { ctx.strokeStyle = W(0.35); for (let i = 0; i < 9; i++) { const a = i * 0.7; ln(Math.cos(a) * R, Math.sin(a) * R * 0.9, Math.cos(a + 2.3) * R, Math.sin(a + 2.3) * R * 0.9); } } if (k === 'tide') { ctx.strokeStyle = 'rgba(120,205,255,0.9)'; ctx.lineWidth = 1.6; for (let j = 0; j < 3; j++) { ctx.beginPath(); for (let i = 0; i <= 16; i++) { const x = (i / 8 - 1) * U * 2.6, y = U * (1.3 - j * 0.8) + Math.sin(i * 0.8 + T * 5 + j) * U * 0.13; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); } } }
+                if (k === 'sock') { ctx.globalAlpha *= e; ctx.fillStyle = 'rgba(225,215,195,0.5)'; ctx.beginPath(); ctx.roundRect(-U * 2.2, -U * 0.48, U * 3.1, U * 0.96, U * 0.48); ctx.fill(); ctx.strokeStyle = W(0.55); ctx.stroke(); for (let i = 0; i < 12; i++) ln((i * 0.24 - 2.1) * U, -U * 0.42, (i * 0.24 - 1.9) * U, U * 0.42); ctx.strokeStyle = '#ffd0a0'; ctx.lineWidth = U * 0.1; const j = o.jaw * U * 0.55; ln(U * 0.75, -U * 0.12, U * 0.85 + j, -U * 0.1); ln(U * 0.75, U * 0.12, U * 0.85 + j, U * 0.1); }
+                if (k === 'plug') { ctx.globalAlpha *= e; ctx.strokeStyle = s.sp.ac; ctx.lineWidth = 1.4; for (let i = 1; i < 4; i++) { el(-U * 0.42, 0, U * 0.13 * i, U * 0.13 * i); ctx.stroke(); } for (let i = 0; i < 16; i++) { const a = i / 16 * PI2; ln(-U * 0.42 + Math.cos(a) * U * 0.14, Math.sin(a) * U * 0.14, -U * 0.42 + Math.cos(a) * U * 0.4, Math.sin(a) * U * 0.4); } }
+                if (k === 'tiny') { ctx.strokeStyle = W(0.5 * e); ctx.setLineDash([2, 3]); el(0, 0, U * 1.9, U * 1.9); ctx.stroke(); ctx.setLineDash([]); }
+            };
+            const mini = (x, y, a, r, sp, al, T) => { const c = Math.cos(a), n = Math.sin(a); ctx.globalAlpha *= 1; ctx.strokeStyle = col(sp.lg, 0.95 * al); ctx.lineWidth = Math.max(0.6, r * 0.14); ctx.beginPath(); for (let i = 0; i < 8; i++) { const q = (i < 4 ? 1 : -1) * (0.5 + (i % 4) * 0.68) + Math.sin(T * 14 + i * 2) * 0.16; ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a + q) * r * 1.7, y + Math.sin(a + q) * r * 1.7); } ctx.stroke(); ctx.fillStyle = col(sp.a, al); el(x - c * r * 0.5, y - n * r * 0.5, r * 0.65, r * 0.5, a); ctx.fill(); ctx.fillStyle = col(sp.b, al); el(x + c * r * 0.3, y + n * r * 0.3, r * 0.42, r * 0.36, a); ctx.fill(); };
+
+            // ---------- legs: planted feet, tetrapod gait, three jointed segments
+            const stepLegs = (s, o, dt, T) => {
+                const sp = s.sp, P = POST[s.has('x') && (s.mode === 'web') ? 'X' : sp.po] || POST.N, U = s.U, a = s.ang, ca = Math.cos(a), sa = Math.sin(a), Ll = U * sp.ll * 0.84, m = s.mode;
+                const walking = !o.free && o.curl < 0.1 && s.v > 3, stride = Ll * 0.5, tau = clamp(stride / Math.max(s.v, 1), 0.045, 0.3); if (walking) s.gt += dt / tau; else if (o.run) s.gt += dt * 14;
+                const idx = Math.floor(s.gt), fr = s.gt - idx, lead = Math.min(stride, s.v * tau) * 0.9; const grp = (f) => (f.j + (f.side > 0 ? 0 : 1)) % 2; const crouch = s.low === 2 ? 0.86 : s.low ? 0.94 : 1; s.Ll = Ll;
+                const mv = s.has('X') ? a + PI / 2 : a;
+                const rest = (f, ld) => { const b = 0.26 - f.j * 0.13, ax = s.x + ca * U * b - sa * f.side * U * 0.14, ay = s.y + sa * U * b + ca * f.side * U * 0.14, d = a + f.side * P[0][f.j], L = Ll * P[1][f.j] * crouch * (1 - 0.68 * o.curl); return [ax + Math.cos(d) * L + Math.cos(mv) * ld, ay + Math.sin(d) * L + Math.sin(mv) * ld, ax, ay]; };
+                const nw = idx !== s.gi; s.gi = idx;
+                for (const f of s.feet) {
+                    const r = rest(f, 0); f.ax = r[2]; f.ay = r[3]; f.lift = 0;
+                    if (!f.init || hyp(f.x - r[0], f.y - r[1]) > Ll * 1.5) { f.x = f.fx = f.tx = r[0]; f.y = f.fy = f.ty = r[1]; f.init = true; }
+                    if (nw && grp(f) === ((idx % 2) + 2) % 2) { f.fx = f.x; f.fy = f.y; const q = rest(f, lead); f.tx = q[0]; f.ty = q[1]; }
+                    if (o.free || o.curl > 0.1) { const wob = m === 'drop' || m === 'fall' || m === 'stuck' ? Ll * (m === 'stuck' ? 0.28 : 0.1) : 0; let tx = r[0] + Math.sin(T * (m === 'stuck' ? 30 : 6) + f.j * 1.7 + f.side) * wob, ty = r[1] + Math.cos(T * (m === 'stuck' ? 27 : 5) + f.j * 1.3) * wob; if (o.air) { const q = (f.j < 2 ? 0.45 : -0.45) * Ll; tx += ca * q; ty += sa * q; } if (o.run) { const q = Math.sin(s.gt * PI + grp(f) * PI) * Ll * 0.35; tx += ca * q; ty += sa * q; } const k = Math.min(1, dt * 22); f.x += (tx - f.x) * k; f.y += (ty - f.y) * k; f.lift = 0.5; }
+                    else if (walking && grp(f) === ((idx % 2) + 2) % 2) { const e = fr * fr * (3 - 2 * fr); f.x = f.fx + (f.tx - f.fx) * e; f.y = f.fy + (f.ty - f.fy) * e; f.lift = Math.sin(PI * fr); }
+                    else if (!walking) { const k = Math.min(1, dt * 5); f.x += (r[0] - f.x) * k; f.y += (r[1] - f.y) * k; }
+                    // gestures on top of the planted pose
+                    f.px = f.x; f.py = f.y;
+                    const aim = (d, L, k) => { f.px += (f.ax + Math.cos(d) * L - f.px) * k; f.py += (f.ay + Math.sin(d) * L - f.py) * k; f.lift = Math.max(f.lift, k); };
+                    if (o.rear > 0.02 && f.j < 2) aim(a + f.side * ((f.j ? 0.85 : 0.34) + Math.sin(T * 5 + f.j) * 0.09), Ll * (f.j ? 0.92 : 1.05), o.rear);
+                    if (o.wave > 0.02 && f.j === 0) aim(a + f.side * (0.32 + 0.3 * Math.sin(T * 8 + (f.side > 0 ? 0 : sp.pt === 'fan' ? 0 : 1.4))), Ll * 1.05, o.wave);
+                    if (o.fan > 0.1 && f.j === 2) aim(a + f.side * (1.45 + 0.25 * Math.sin(T * 10)), Ll * 1.25, o.fan);
+                    if (o.kick && f.j === 3) aim(a + f.side * (2.75 + 0.3 * Math.sin(T * 34 + f.side)), Ll * (0.62 + 0.22 * Math.sin(T * 34)), 1);
+                    if (sp.po === 'M' && f.j === 0) aim(a + f.side * (0.35 + 0.25 * Math.sin(T * 11 + f.side)), Ll * 0.8, 0.9);
+                    if ((m === 'build' || m === 'rush' || (m === 'feed' && s.prey && s.prey.wr)) && f.j === 3) aim(a + f.side * (2.85 + 0.2 * Math.sin(T * 16 + f.side * 2)), Ll * 0.7, 0.8);
+                    if (m === 'dig' && f.j < 2) aim(a + f.side * (0.4 + 0.3 * Math.sin(T * 18 + f.j)), Ll * 0.75, 0.9);
+                    if ((s.sp.h === 'net' && s.mode === 'hunt') && f.j < 2) aim(a + f.side * (f.j ? 0.5 : 0.25), Ll, 1);
+                }
+            };
+            const drawLegs = (s, o) => {
+                const sp = s.sp, U = s.U, wx = scrollX, wy = scrollY, Ll = s.Ll, a = s.ang, lx = -Math.sin(a), ly = Math.cos(a), w = Math.max(0.9, U * (sp.po === 'T' ? 0.13 : sp.po === 'S' ? 0.055 : sp.po === 'J' ? 0.105 : 0.08)), bx = o.free ? 0 : o.x, by = o.free ? 0 : o.y;
+                const A = [], lat = sp.po === 'C'; for (const f of s.feet) { const ax = f.ax - wx + bx, ay = f.ay - wy + by, fx = f.px - wx, fy = f.py - wy, dx = fx - ax, dy = fy - ay, d = hyp(dx, dy) || 1; let nx = -dy / d, ny = dx / d; const ref = lat ? nx * Math.cos(a) + ny * Math.sin(a) : (nx * lx + ny * ly) * f.side; if (ref < 0) { nx = -nx; ny = -ny; } const bow = clamp(Ll * 1.28 - d, Ll * 0.08, Ll * 0.55) * (0.55 + 0.25 * f.lift) * (sp.po === 'S' ? 1.3 : 1); A.push([ax, ay, ax + dx * 0.36 + nx * bow, ay + dy * 0.36 + ny * bow, ax + dx * 0.72 + nx * bow * 0.62, ay + dy * 0.72 + ny * bow * 0.62, fx, fy, f]); }
+                const seg = (i, j, wd, c) => { ctx.strokeStyle = c; ctx.lineWidth = wd; ctx.beginPath(); for (const l of A) { ctx.moveTo(l[i], l[i + 1]); for (let k = i + 2; k <= j; k += 2) ctx.lineTo(l[k], l[k + 1]); } ctx.stroke(); };
+                ctx.lineCap = ctx.lineJoin = 'round'; { const hc = s.dark ? 'rgba(200,190,210,0.3)' : 'rgba(0,0,0,0.45)'; seg(0, 2, w * 1.35 + 1, hc); seg(2, 4, w + 1, hc); seg(4, 6, w * 0.62 + 0.9, hc); }
+                seg(0, 2, w * 1.35, sp.lg); seg(2, 4, w, sp.lg); seg(4, 6, w * 0.62, sp.pt === 'bands' || sp.pt === 'sideStripe' ? sp.ac : sp.lg);
+                seg(0, 2, w * 0.4, 'rgba(255,255,255,0.14)');
+                if (sp.pt === 'bands' || sp.pt === 'mottle' || sp.pt === 'dots') { ctx.strokeStyle = col(sp.ac, 0.75); ctx.lineWidth = w * 0.95; ctx.beginPath(); for (const l of A) for (const q of [0.25, 0.65]) { ctx.moveTo(l[2] + (l[4] - l[2]) * q, l[3] + (l[5] - l[3]) * q); ctx.lineTo(l[2] + (l[4] - l[2]) * (q + 0.16), l[3] + (l[5] - l[3]) * (q + 0.16)); } ctx.stroke(); }
+                ctx.fillStyle = sp.ac; for (const l of A) { if (sp.pt === 'knees') { el(l[2], l[3], w * 0.95, w * 0.95); ctx.fill(); } if (sp.pt === 'feet') { el(l[6], l[7], w * 0.85, w * 0.85); ctx.fill(); } if (s.has('Q')) { ctx.strokeStyle = sp.ac; ctx.lineWidth = w * 0.7; const q = Math.atan2(l[7] - l[5], l[6] - l[4]); ctx.beginPath(); ctx.arc(l[6] + Math.cos(q) * U * 0.1, l[7] + Math.sin(q) * U * 0.1, U * 0.13, q - 1.9, q + 1.2); ctx.stroke(); } if (s.has('V') && l[8].j === 0) { ctx.strokeStyle = col(sp.ac, 0.7); ctx.lineWidth = 0.7; for (let q = 0; q < 6; q++) { const X = l[2] + (l[4] - l[2]) * q / 5, Y = l[3] + (l[5] - l[3]) * q / 5; ln(X - w, Y - w, X + w, Y + w); ln(X + w, Y - w, X - w, Y + w); } } }
+                if (s.hairy) { ctx.strokeStyle = col(sp.ac, 0.42); ctx.lineWidth = 0.6; ctx.beginPath(); for (const l of A) for (let k = 0; k < 4; k += 2) { const dx = l[k + 2] - l[k], dy = l[k + 3] - l[k + 1], d = hyp(dx, dy) || 1, nx = -dy / d * w * 1.35, ny = dx / d * w * 1.35; for (let q = 0.2; q < 1; q += 0.3) { const X = l[k] + dx * q, Y = l[k + 1] + dy * q; ctx.moveTo(X - nx, Y - ny); ctx.lineTo(X + nx, Y + ny); } } ctx.stroke(); }
+            };
+
+            // ---------- body
+            const drawBody = (s, o, T) => {
+                const sp = s.sp, U = s.U, pt = sp.pt, now = T * 1000, ant = sp.po === 'M', lg = s.has('l') || ant, abK = sp.ak; let abd = sp.a, car = sp.b; if (o.tint !== undefined) { abd = car = o.tint > 0.5 ? '#ffffff' : sp.a; }
+                const br = 1 + Math.sin(T * 1.7 + s.id) * 0.02, arx = U * 0.37 * abK * (lg ? 1.3 : 1) * br * (1 + (pt === 'mirror' ? 0.05 * o.spk : 0)), ary = U * 0.3 * abK * (lg ? 0.84 : 1) * br, ax0 = -U * 0.14 - arx * 0.82 - (ant ? U * 0.12 : 0), sway = Math.sin(s.gt * PI) * (s.v > 3 ? 0.05 : 0);
+                const shade = (x, rx, ry, c) => { const g = ctx.createRadialGradient(x - rx * 0.25, -ry * 0.4, 0.5, x, 0, Math.max(rx, ry) * 1.05); g.addColorStop(0, lighten(c, 0.42)); g.addColorStop(0.5, c); g.addColorStop(1, 'rgba(0,0,0,0.55)'); return g; }; const ball = (x, rx, ry, c, dk) => { ctx.fillStyle = c; el(x, 0, rx, ry); ctx.fill(); ctx.fillStyle = shade(x, rx, ry, c); ctx.fill(); ctx.strokeStyle = dk ? 'rgba(225,215,235,0.35)' : 'rgba(0,0,0,0.4)'; ctx.lineWidth = 0.8; ctx.stroke(); };
+                ctx.save(); ctx.rotate(sway);
+                if (s.has('B')) { ctx.strokeStyle = sp.ac; ctx.lineWidth = U * 0.06; [-1, 1].forEach((d) => ln(ax0 - arx * 0.85, d * ary * 0.25, ax0 - arx * 1.5, d * ary * (0.5 + 0.2 * Math.sin(T * 6)), ax0 - arx * 2, d * ary * 0.45)); }
+                if (pt === 'fan' && o.fan > 0.02) { const fr = U * 1.05 * o.fan; ctx.save(); ctx.translate(ax0 * 0.55, 0); const g = ctx.createRadialGradient(0, 0, 1, 0, 0, fr); const B = sp.n[0] === 'C' ? ['#1f5bff', '#2aa0ff', '#1f3bd8', '#ff8a1a'] : ['#ff4a1a', '#ffd21a', '#1f6bff', '#ff2a6a']; B.forEach((c, i) => g.addColorStop([0, 0.5, 0.76, 1][i], c)); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, fr, PI * 0.55, PI * 1.45); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 0.6; for (let k = 0; k < 7; k++) { const q = PI * (0.6 + k * 0.133); ln(0, 0, Math.cos(q) * fr, Math.sin(q) * fr); } ctx.restore(); }
+                const spk = 1 + 0.9 * o.spk;
+                if (pt === 'spine') { ctx.fillStyle = sp.ac; for (let k = 0; k < 6; k++) { const th = k / 6 * PI2 + 0.5, c = Math.cos(th), n = Math.sin(th), px = ax0 + c * arx * 0.9, py = n * ary * 0.9; ctx.beginPath(); ctx.moveTo(px - n * U * 0.06, py + c * U * 0.06); ctx.lineTo(px + c * U * 0.24 * spk, py + n * U * 0.24 * spk); ctx.lineTo(px + n * U * 0.06, py - c * U * 0.06); ctx.fill(); } }
+                if (pt === 'horns') { const K = s.has('K'); ctx.strokeStyle = s.has('K') ? '#d8a060' : sp.ac; ctx.lineWidth = U * 0.08; [-1, 1].forEach((d) => { ctx.beginPath(); ctx.moveTo(ax0 - arx * 0.2, d * ary * 0.7); ctx.quadraticCurveTo(ax0 - U * (K ? 0.1 : 0.5) * spk, d * U * (K ? 1.1 : 0.45) * spk, ax0 - U * (K ? 0.95 : 0.75) * spk, d * U * (K ? 1 : 0.62) * spk); ctx.stroke(); }); }
+                ball(ax0, arx, ary, abd, s.darkB);
+                ctx.save(); el(ax0, 0, arx, ary); ctx.clip();
                 if (pt === 'hourglass') { ctx.fillStyle = sp.ac; ctx.beginPath(); ctx.moveTo(ax0 - arx * 0.32, -ary * 0.4); ctx.lineTo(ax0 + arx * 0.32, -ary * 0.4); ctx.lineTo(ax0, 0); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(ax0 - arx * 0.32, ary * 0.4); ctx.lineTo(ax0 + arx * 0.32, ary * 0.4); ctx.lineTo(ax0, 0); ctx.closePath(); ctx.fill(); }
                 else if (pt === 'stripe') { ctx.fillStyle = sp.ac; ctx.fillRect(ax0 - arx, -ary * 0.16, arx * 2, ary * 0.32); }
                 else if (pt === 'stripes') { ctx.fillStyle = col(sp.ac, 0.85); for (let k = -2; k <= 2; k++) ctx.fillRect(ax0 + k * arx * 0.36 - arx * 0.07, -ary, arx * 0.14, ary * 2); }
@@ -1975,54 +2092,104 @@
                 else if (pt === 'bubble') { const g = ctx.createRadialGradient(ax0 - arx * 0.3, -ary * 0.3, 1, ax0, 0, arx * 1.1); g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(1, 'rgba(160,220,255,0.35)'); ctx.fillStyle = g; ctx.fillRect(ax0 - arx, -ary, arx * 2, ary * 2); }
                 else if (pt === 'gloss') { ctx.fillStyle = col(sp.ac, 0.35); ctx.beginPath(); ctx.ellipse(ax0 - arx * 0.15, -ary * 0.38, arx * 0.5, ary * 0.18, -0.2, 0, PI2); ctx.fill(); }
                 else if (pt === 'bumps') { ctx.fillStyle = col(sp.ac, 0.5); for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.arc(ax0 + (k - 2.5) * arx * 0.28, (k % 2 ? 1 : -1) * ary * 0.5, U * 0.05, 0, PI2); ctx.fill(); } }
-                if (s.irid) { const hue = 160 + 120 * Math.sin(now / 900 + s.id); ctx.fillStyle = 'hsla(' + hue + ',90%,60%,0.38)'; ctx.beginPath(); ctx.ellipse(ax0 - arx * 0.1, -ary * 0.3, arx * 0.7, ary * 0.45, 0, 0, PI2); ctx.fill(); }
+
+                if (pt === 'thirteen') { ctx.fillStyle = sp.ac; for (let k = 0; k < 13; k++) { const q = k * 2.4, r = Math.sqrt(k / 13) * 0.82; el(ax0 + Math.cos(q) * arx * r, Math.sin(q) * ary * r, U * 0.045, U * 0.045); ctx.fill(); } }
+                if (pt === 'ladybird') { ctx.fillStyle = '#0a0a0a'; [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach((d) => { el(ax0 + d[0] * arx * 0.32, d[1] * ary * 0.42, U * 0.075, U * 0.075); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 0.7; ctx.stroke(); }); }
+                if (s.has('A')) { ctx.fillStyle = col(sp.ac, 0.55); for (let k = -3; k <= 3; k++) { ctx.beginPath(); ctx.roundRect(ax0 + k * arx * 0.27 - arx * 0.09, -ary * 0.62, arx * 0.17, ary * 1.24, 2); ctx.fill(); } }
+                if (s.irid || o.iri) { const hue = 170 + 120 * Math.sin(now / 900 + s.id); ctx.fillStyle = 'hsla(' + hue + ',95%,62%,' + (0.28 + 0.4 * o.iri) + ')'; el(ax0, -ary * 0.25, arx * 0.8, ary * 0.5); ctx.fill(); }
+                if (o.glow && pt === 'hourglass') { ctx.fillStyle = 'rgba(255,40,60,' + 0.45 * o.glow + ')'; ctx.fillRect(ax0 - arx, -ary, arx * 2, ary * 2); } ctx.restore();
+                ctx.fillStyle = 'rgba(255,255,255,0.22)'; el(ax0 - arx * 0.05, -ary * 0.5, arx * 0.42, ary * 0.15, -0.1); ctx.fill();
+                if (s.hairy) { ctx.strokeStyle = col(sp.ac, 0.55); ctx.lineWidth = 0.6; ctx.beginPath(); s.hair.forEach((q) => { const c = Math.cos(q[0]), n = Math.sin(q[0]), L = U * 0.1 * q[1]; ctx.moveTo(ax0 + c * arx, n * ary); ctx.lineTo(ax0 + c * (arx + L) - L * 0.4, n * (ary + L)); }); ctx.stroke(); }
                 ctx.restore();
-                if (pt === 'spine') { ctx.fillStyle = sp.ac; for (let k = 0; k < 6; k++) { const th = k / 6 * PI2, px = ax0 + Math.cos(th) * arx, py = Math.sin(th) * ary, nx = Math.cos(th), ny = Math.sin(th); ctx.beginPath(); ctx.moveTo(px - ny * U * 0.05, py + nx * U * 0.05); ctx.lineTo(px + nx * U * 0.2, py + ny * U * 0.2); ctx.lineTo(px + ny * U * 0.05, py - nx * U * 0.05); ctx.fill(); } }
-                if (s.hairy) { ctx.strokeStyle = col(sp.ac, 0.55); ctx.lineWidth = 0.6; s.hair.forEach((hr) => { const px = ax0 + Math.cos(hr[0]) * arx, py = Math.sin(hr[0]) * ary; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(hr[0]) * U * 0.09 * hr[1], py + Math.sin(hr[0]) * U * 0.09 * hr[1]); ctx.stroke(); }); }
-                // carapace
-                const cx0 = U * 0.18, crx = U * 0.27 * (sp.pt === 'eyesBig' ? 0.9 : 1), cry = U * 0.22 * (abK < 0.8 ? 0.8 : 1);
-                ctx.fillStyle = grad(cx0, 0, crx, cry, lighten(sp.b, 0.3), sp.b); ctx.beginPath(); ctx.ellipse(cx0, 0, crx, cry, 0, 0, PI2); ctx.fill();
-                if (pt === 'violin') { ctx.fillStyle = col(sp.ac, 0.85); ctx.beginPath(); ctx.ellipse(cx0 + crx * 0.3, 0, crx * 0.22, cry * 0.4, 0, 0, PI2); ctx.ellipse(cx0 - crx * 0.1, 0, crx * 0.3, cry * 0.55, 0, 0, PI2); ctx.fill(); }
-                if (pt === 'headRed') { ctx.fillStyle = sp.ac; ctx.beginPath(); ctx.ellipse(cx0 + crx * 0.1, 0, crx * 0.9, cry * 0.9, 0, 0, PI2); ctx.fill(); }
-                if (pt === 'bands' || pt === 'stripeLong') { ctx.fillStyle = col(sp.ac, 0.7); ctx.fillRect(cx0 - crx * 0.4, -cry * 0.12, crx * 1.1, cry * 0.24); }
-                if (s.irid) { const hue = 160 + 120 * Math.sin(now / 900 + s.id + 1); ctx.fillStyle = 'hsla(' + hue + ',90%,62%,0.4)'; ctx.beginPath(); ctx.ellipse(cx0, -cry * 0.25, crx * 0.7, cry * 0.4, 0, 0, PI2); ctx.fill(); }
-                if (s.hairy) { ctx.strokeStyle = col(sp.ac, 0.5); ctx.lineWidth = 0.6; s.hair.slice(0, 22).forEach((hr) => { const px = cx0 + Math.cos(hr[0]) * crx, py = Math.sin(hr[0]) * cry; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(hr[0]) * U * 0.08, py + Math.sin(hr[0]) * U * 0.08); ctx.stroke(); }); }
-                ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 0.7; ctx.beginPath(); ctx.ellipse(cx0, 0, crx, cry, 0, 0, PI2); ctx.stroke();
-                // eyes, fangs, palps
-                const ex = cx0 + crx * 0.72;
-                if (pt === 'eyesBig') { ctx.fillStyle = '#05050a'; [-1, 1].forEach((sd) => { ctx.beginPath(); ctx.arc(ex - crx * 0.1, sd * cry * 0.45, U * 0.11, 0, PI2); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.beginPath(); ctx.arc(ex - crx * 0.1 - 1, sd * cry * 0.45 - 1, U * 0.035, 0, PI2); ctx.fill(); ctx.fillStyle = '#05050a'; }); }
-                else {
-                    const big = s.jumper ? 1.7 : 1, ec = s.jumper ? '#0a0a0a' : '#0a0a0a';
-                    [[0.0, 0.14, 0.05 * big], [0.0, -0.14, 0.05 * big], [-0.12, 0.32, 0.03], [-0.12, -0.32, 0.03]].forEach((e) => { ctx.fillStyle = ec; ctx.beginPath(); ctx.arc(ex + e[0] * crx, e[1] * cry * 1.4, U * e[2], 0, PI2); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.beginPath(); ctx.arc(ex + e[0] * crx - 0.5, e[1] * cry * 1.4 - 0.5, U * e[2] * 0.35, 0, PI2); ctx.fill(); });
-                    if (s.jumper) { ctx.fillStyle = sp.ac; [-1, 1].forEach((sd) => ctx.fillRect(cx0 + crx * 0.95, sd * cry * 0.3 - 1, U * 0.08, 2)); }
-                }
-                ctx.strokeStyle = sp.pw >= 8 ? '#ff4a4a' : '#1a1a1a'; ctx.lineWidth = Math.max(0.8, U * 0.05); [-1, 1].forEach((sd) => { ctx.beginPath(); ctx.moveTo(cx0 + crx * 0.95, sd * cry * 0.18); ctx.lineTo(cx0 + crx * 1.2, sd * cry * 0.14); ctx.stroke(); });
-                ctx.strokeStyle = sp.lg; ctx.lineWidth = Math.max(0.8, U * 0.05); const pw = Math.sin(now / 240 + s.id) * 0.25; [-1, 1].forEach((sd) => { ctx.beginPath(); ctx.moveTo(cx0 + crx * 0.8, sd * cry * 0.5); ctx.lineTo(cx0 + crx * 1.15, sd * (cry * 0.62 + pw * U * 0.2)); ctx.stroke(); });
-                ctx.restore();
-                if (mode === 'stuck') {
-                    ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 0.8; const r2 = mulb(s.stuckWeb || 1);
-                    for (let k = 0; k < 9; k++) { const th = k / 9 * PI2 + r2() * 0.3, L = U * (1.1 + r2() * 0.5); ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + Math.cos(th) * L, sy + Math.sin(th) * L); ctx.stroke(); }
-                    [0.55, 1.0].forEach((f) => { ctx.beginPath(); for (let k = 0; k <= 9; k++) { const th = k / 9 * PI2, L = U * 1.3 * f; k ? ctx.lineTo(sx + Math.cos(th) * L, sy + Math.sin(th) * L) : ctx.moveTo(sx + Math.cos(th) * L, sy + Math.sin(th) * L); } ctx.stroke(); });
-                }
+                // head and jaws
+                const crx = U * 0.28, cry = U * (sp.po === 'J' ? 0.25 : 0.225), cx0 = U * 0.14, jw = o.jaw, fx = cx0 + crx;
+                if (ant) { ball(-U * 0.1, U * 0.13, U * 0.1, car, s.darkB); }
+                const fang = s.has('G') ? '#2affa0' : s.has('U') ? '#4a8aff' : sp.pw >= 8 ? '#e0463a' : '#5a3a2a';
+                if (s.has('N') || (s.has('P'))) { const N = sp.n === 'Pelican Spider', L = U * (N ? 0.55 + 0.45 * jw : 0.4), sp_ = N ? 0.1 + 0.28 * jw : sp.sg === 'snapjaw' ? 0.1 + 0.3 * jw : 0.1; ctx.strokeStyle = sp.ac; ctx.lineWidth = U * 0.09; [-1, 1].forEach((d) => ln(fx - U * 0.02, d * U * 0.06, fx + L * 0.55, d * U * (0.08 + sp_), fx + L, d * U * (0.04 + sp_ * 0.6))); }
+                else { ctx.strokeStyle = fang; ctx.lineWidth = Math.max(0.9, U * (s.has('G') || s.has('U') ? 0.11 : 0.075)); const L = U * (0.14 + 0.16 * Math.max(jw, o.rear)); [-1, 1].forEach((d) => ln(fx - U * 0.03, d * U * 0.075, fx + L * 0.6, d * U * (0.09 + 0.07 * jw), fx + L, d * U * 0.045)); }
+                ctx.strokeStyle = sp.lg; ctx.lineWidth = Math.max(0.8, U * 0.06); const pw = Math.sin(T * 4 + s.id) * 0.06; [-1, 1].forEach((d) => ln(cx0 + crx * 0.7, d * cry * 0.6, fx + U * 0.1, d * (cry * 0.95 + pw * U), fx + U * 0.25, d * (cry * 0.5 + pw * U)));
+                ball(cx0, crx, cry, pt === 'headRed' ? sp.ac : car, s.darkB);
+                if (pt === 'violin') { ctx.fillStyle = col(sp.ac, 0.8); el(cx0 + crx * 0.25, 0, crx * 0.3, cry * 0.34); ctx.fill(); ctx.fillRect(cx0 - crx * 0.75, -cry * 0.08, crx * 0.9, cry * 0.16); }
+                if (pt === 'bands' || pt === 'stripeLong') { ctx.fillStyle = col(sp.ac, 0.5); ctx.fillRect(cx0 - crx * 0.75, -cry * 0.11, crx * 1.35, cry * 0.22); }
+                if (s.has('C')) { ctx.fillStyle = '#1a1410'; ctx.strokeStyle = sp.ac; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(cx0 - crx * 0.2, -cry * 0.24); ctx.lineTo(cx0 - crx * 1.15, 0); ctx.lineTo(cx0 - crx * 0.2, cry * 0.24); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+                if (s.irid || o.iri) { ctx.fillStyle = 'hsla(' + (200 + 110 * Math.sin(now / 900 + s.id + 1)) + ',95%,64%,' + (0.25 + 0.35 * o.iri) + ')'; el(cx0, -cry * 0.2, crx * 0.7, cry * 0.45); ctx.fill(); }
+                const eye = (x, y, r) => { ctx.fillStyle = '#050508'; el(x, y, r, r); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.9)'; el(x + r * 0.25, y - r * 0.3, r * 0.36, r * 0.36); ctx.fill(); }; const ex = cx0 + crx * 0.72;
+                if (pt === 'eyesBig') { eye(ex, -cry * 0.45, U * 0.13); eye(ex, cry * 0.45, U * 0.13); } else if (sp.po === 'J' || ant) { eye(ex + U * 0.03, -cry * 0.3, U * 0.085); eye(ex + U * 0.03, cry * 0.3, U * 0.085); eye(ex - U * 0.08, -cry * 0.72, U * 0.045); eye(ex - U * 0.08, cry * 0.72, U * 0.045); } else { [[0.03, 0.14, 0.036], [0.03, -0.14, 0.036], [-0.05, 0.4, 0.03], [-0.05, -0.4, 0.03]].forEach((e) => eye(ex + e[0] * U, e[1] * cry * 1.3, U * e[2])); }
+                if (sp.n === 'Blue-faced Peacock') { ctx.fillStyle = 'rgba(70,150,255,0.85)'; el(fx - U * 0.03, 0, U * 0.05, cry * 0.7); ctx.fill(); }
+                if (s.has('O')) { const g = ctx.createRadialGradient(ax0 - arx * 0.4, -ary * 0.4, 1, ax0, 0, arx * 1.25); g.addColorStop(0, 'rgba(255,255,255,0.5)'); g.addColorStop(1, 'rgba(150,215,255,0.28)'); ctx.fillStyle = g; el(ax0, 0, arx * 1.18, ary * 1.2); ctx.fill(); }
+            };
+            const drawPrey = (p, x, y, T) => {
+                ctx.save(); ctx.translate(x, y); ctx.globalAlpha = p.al; const a = p.st === 'fly' ? Math.atan2(p.vy, p.vx) : p.a; ctx.rotate(a); const sz = p.k === 'moth' ? 3.4 : p.k === 'bee' ? 3.1 : p.k === 'mosquito' ? 2 : 2.5, wr = p.wr || 0;
+                if (p.k !== 'ant' && wr < 0.9) { const f = p.st === 'fly' || p.st === 'stuck' ? Math.abs(Math.sin(T * (p.k === 'moth' ? 22 : 70) + p.id)) : 0.35; ctx.fillStyle = p.k === 'moth' ? 'rgba(220,205,170,0.75)' : 'rgba(215,230,245,0.45)'; [-1, 1].forEach((d) => { el(-sz * 0.3, d * sz * 1.1 * (0.4 + f * 0.6), sz * (p.k === 'moth' ? 1.2 : 1), sz * 0.55 * (0.4 + f), d * 0.9); ctx.fill(); }); }
+                ctx.fillStyle = p.c; el(-sz * 0.4, 0, sz * 0.9, sz * 0.5); ctx.fill(); el(sz * 0.6, 0, sz * 0.45, sz * 0.42); ctx.fill(); if (p.k === 'bee') { ctx.fillStyle = '#1a1a1a'; ctx.fillRect(-sz * 0.6, -sz * 0.45, sz * 0.25, sz * 0.9); }
+                if (wr > 0) { ctx.globalAlpha = 0.92 * wr; ctx.fillStyle = '#eceaf0'; el(0, 0, sz * 1.5, sz * 0.9); ctx.fill(); ctx.strokeStyle = 'rgba(140,135,155,0.7)'; ctx.lineWidth = 0.5; for (let i = -2; i <= 2; i++) ln(i * sz * 0.5 - 1, -sz * 0.7, i * sz * 0.5 + 1, sz * 0.7); } ctx.restore();
+            };
+            const drawWeb = (w, T) => {
+                const x = w.x - scrollX, y = w.y - scrollY; if (x < -160 || x > VW + 160 || y < -160 || y > VH + 160) return; ctx.save(); ctx.translate(x + Math.sin(T * 38) * w.shake * 2.4, y + Math.cos(T * 33) * w.shake * 2); ctx.rotate(Math.sin(T * 0.8 + w.x) * 0.008 + PH.wind(T) * 0.0001); const hv = w.own === hov, al = w.al * (hv ? 0.85 : 0.4 + w.shake * 0.3); ctx.strokeStyle = 'rgba(' + (w.gold ? '255,208,95' : '235,232,245') + ',' + al.toFixed(2) + ')'; ctx.lineWidth = hv ? 0.9 : 0.7;
+                if (w.n >= w.c.length) { ctx.stroke(w.full); if (w.zig) { ctx.lineWidth = 2; ctx.beginPath(); for (let i = -9; i <= 9; i++) { if (Math.abs(i) < 2) { ctx.moveTo((i % 2 ? 4 : -4), i * 3.4); continue; } ctx.lineTo((i % 2 ? 4 : -4), i * 3.4); } ctx.stroke(); } if (w.dec) { ctx.fillStyle = 'rgba(190,178,160,' + 0.8 * w.al + ')'; [-3, -2, 2, 3].forEach((i) => { el(0, i * 8, 3, 4); ctx.fill(); }); } }
+                else { const n = Math.floor(w.n); ctx.beginPath(); for (let i = 0; i < n; i++) { const q = w.c[i]; ctx.moveTo(q[0], q[1]); ctx.lineTo(q[2], q[3]); } const q = w.c[n], f = w.n - n; if (q) { ctx.moveTo(q[0], q[1]); ctx.lineTo(q[0] + (q[2] - q[0]) * f, q[1] + (q[3] - q[1]) * f); } ctx.stroke(); } ctx.restore();
+            };
+            const drawBurrow = (w, T, lidPass) => {
+                const x = w.x - scrollX, y = w.y - scrollY, r = w.r * w.n; if (x < -90 || x > VW + 90 || y < -90 || y > VH + 90 || r < 1) return; ctx.save(); ctx.translate(x, y); ctx.rotate(w.rot); ctx.globalAlpha = w.al;
+                if (!lidPass) { const q = mulb(w.sd); ctx.strokeStyle = 'rgba(235,230,245,0.32)'; ctx.lineWidth = 0.7; ctx.beginPath(); for (let i = 0; i < 15; i++) { const a = i / 15 * PI2 + q() * 0.3, L = r * (1.5 + q() * 1.1); ctx.moveTo(Math.cos(a) * r * 0.9, Math.sin(a) * r * 0.9); ctx.lineTo(Math.cos(a) * L, Math.sin(a) * L); } ctx.stroke(); if (w.kind === 'funnel') { ctx.fillStyle = 'rgba(225,225,240,0.12)'; el(r * 0.5, 0, r * 2, r * 1.35); ctx.fill(); ctx.strokeStyle = 'rgba(235,230,245,0.25)'; for (let i = 1; i < 4; i++) { el(r * 0.14 * i, 0, r * (1 + i * 0.3), r * (0.9 + i * 0.14)); ctx.stroke(); } } if (w.kind === 'tube') { ctx.fillStyle = 'rgba(210,205,195,0.22)'; ctx.beginPath(); ctx.roundRect(-r * 3, -r * 0.7, r * 3, r * 1.4, r * 0.7); ctx.fill(); } const g = ctx.createRadialGradient(0, 0, 1, 0, 0, r); g.addColorStop(0, '#000'); g.addColorStop(0.8, 'rgba(6,4,4,0.95)'); g.addColorStop(1, 'rgba(60,45,38,0.9)'); ctx.fillStyle = g; el(0, 0, r, r * 0.9); ctx.fill(); ctx.strokeStyle = 'rgba(230,220,235,0.45)'; ctx.lineWidth = 1.3; ctx.stroke(); }
+                else if (w.kind === 'lid') { const op = clamp(w.open || 0, 0, 1); ctx.translate(-r * 0.95, 0); ctx.scale(1 - op * 1.5, 1); ctx.fillStyle = 'rgba(74,58,48,0.97)'; el(r * 0.95, 0, r * 0.98, r * 0.9); ctx.fill(); ctx.strokeStyle = 'rgba(200,180,160,0.7)'; ctx.lineWidth = 1; ctx.stroke(); } ctx.restore();
             };
 
-            let prev = performance.now();
-            const loop = (now) => {
-                const dt = Math.min((now - prev) / 1000, 0.05); prev = now;
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, VW, VH);
-                const wx = scrollX, wy = scrollY;
-                const order = [];
-                spiders.forEach((s) => {
-                    updateSpider(s, dt, now);
-                    s.sx = s.x - wx; s.sy = s.y - wy;
-                    s.vis = s.sx > -120 && s.sx < VW + 120 && s.sy > -120 && s.sy < VH + 120;
-                    if (s.vis) order.push(s); else if (s.feet) s.feet.forEach((f) => { f.init = false; });
-                });
-                order.sort((a, b) => a.U - b.U).forEach((s) => drawSpider(s, s.sx, s.sy, now));
-                requestAnimationFrame(loop);
+            const drawSpider = (s, dt, T) => {
+                const o = s.o = pose(s, dt, T), sp = s.sp, U = s.U, a = s.ang; stepLegs(s, o, dt, T); const sx = s.sx, sy = s.sy, ox = o.x, oy = o.y, hole = s.mode === 'burrow' && s.home;
+                if (sp.r === 'L' || o.glow > 0.05) { const R = U * 1.7, q = (sp.r === 'L' ? 0.16 + 0.07 * Math.sin(T * 2.4 + s.id) : 0) + o.glow * 0.5, g = ctx.createRadialGradient(sx + ox, sy + oy, U * 0.2, sx + ox, sy + oy, R); g.addColorStop(0, col(sp.ac === '#1a1a1a' ? sp.a : sp.ac, q * o.al)); g.addColorStop(1, col(sp.ac, 0)); ctx.fillStyle = g; el(sx + ox, sy + oy, R, R); ctx.fill(); }
+                if (s.mode === 'drop') { ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 0.8; ln(s.dr.ax - scrollX, s.dr.ay - scrollY, sx, sy); } if (s.mode === 'jump') { ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 0.7; ln(s.j.x0 - scrollX, s.j.y0 - scrollY, sx, sy - o.z); }
+                if (sp.h === 'sling' && s.mode === 'web') { ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 0.8; ln(sx - 24, sy, sx + 8, sy); }
+                if (o.p >= 0) { ctx.save(); ctx.translate(sx + (sp.sg === 'sling' ? 0 : 0), sy); ctx.rotate(a); props(s, o, T, false); ctx.restore(); }
+                if (s.minis && s.mode !== 'drop') for (let i = 0; i < s.minis; i++) { const q = i * 0.9 + T * (s.rally > 0 || s.mode === 'hunt' ? 1.4 : 0.35), r = U * (s.rally > 0 ? 1.1 : 1.6 + 0.5 * Math.sin(i * 5 + T)); mini(sx + Math.cos(q) * r, sy + Math.sin(q) * r, q + PI / 2, U * 0.2, sp, 0.9, T + i); }
+                ctx.fillStyle = 'rgba(0,0,0,' + 0.34 * o.al + ')'; if (!hole) { el(sx + (o.free ? ox : 0) + 2 + o.z * 0.35, sy + (o.free ? oy : 0) + 3 + o.z * 0.75, U * 0.66, U * 0.4, a); ctx.fill(); }
+                const copies = o.vib > 0.05 ? [[0, 0.3], [1, 0.3], [2, 0.3], [3, 0.35]] : [[0, 1]];
+                for (const [ci, ca] of copies) {
+                    ctx.save(); ctx.globalAlpha = o.al * ca;
+                    if (hole) { ctx.beginPath(); ctx.arc(sx, sy, s.home.r * (s === hov ? 3 : 1.25), 0, PI2); ctx.clip(); }
+                    const va = T * 46 + ci * PI / 2, vx = o.vib > 0.05 ? Math.cos(va) * U * 0.55 * o.vib : 0, vy = o.vib > 0.05 ? Math.sin(va) * U * 0.55 * o.vib : 0, K = o.sc * (1 + o.z / (U * 9)), whole = o.free;
+                    const frame = (b) => { ctx.translate(sx + (b || whole ? ox : 0) + (b ? vx : vx * 0.25), sy + (b || whole ? oy : 0) - o.z + (b ? vy : vy * 0.25)); if (o.rot) ctx.rotate(o.rot); if (o.sx !== 1) { ctx.rotate(a); ctx.scale(Math.abs(o.sx) < 0.12 ? 0.12 : o.sx, 1); ctx.rotate(-a); } ctx.scale(K, K); };
+                    ctx.save(); frame(false); ctx.translate(-sx, -sy); drawLegs(s, o); ctx.restore();
+                    frame(true); ctx.rotate(a); const sq = s.squash * 0.14; ctx.scale((1 + sq) * (1 - 0.1 * o.rear), 1 + sq); if (o.rear) ctx.translate(-U * 0.1 * o.rear, 0); drawBody(s, o, T); ctx.restore();
+                }
+                if (o.p >= 0) { ctx.save(); ctx.translate(sx, sy); ctx.rotate(a); props(s, o, T, true); ctx.restore(); }
+                if (s.bol) { const q = a + Math.sin(T * 9) * 0.8; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 0.9; const X = sx + Math.cos(q) * U * 2.4, Y = sy + Math.sin(q) * U * 2.4; ln(sx, sy, X, Y); ctx.fillStyle = '#fff'; el(X, Y, 2.4, 2.4); ctx.fill(); }
+                if (s.netP > 0.05 && s.mode === 'hunt') { ctx.save(); ctx.translate(sx, sy); ctx.rotate(a); ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 0.7; ctx.beginPath(); for (let i = -3; i <= 3; i++) { ctx.moveTo(U * 1.2, i * 3); ctx.lineTo(U * 1.9, i * 3); ctx.moveTo(U * 1.55 + i * 1.6, -9); ctx.lineTo(U * 1.55 + i * 1.6, 9); } ctx.stroke(); ctx.restore(); }
+                if (s.mode === 'stuck') { ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 0.8; const q = mulb(s.id + 5); for (let k = 0; k < 9; k++) { const th = k / 9 * PI2 + q() * 0.3, L = U * (1.1 + q() * 0.5); ln(sx, sy, sx + Math.cos(th) * L, sy + Math.sin(th) * L); } }
+                if (s === hov) { const c = RAR[sp.r][1], R = U * 1.5 + 8, q = T * 1.2; ctx.strokeStyle = c; ctx.lineWidth = 1.6; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(sx, sy, R, q + i * PI / 2, q + i * PI / 2 + 0.7); ctx.stroke(); } }
             };
-            requestAnimationFrame(loop);
-            window.__spiders = spiders;
+
+            // ---------- game-style info card
+            const card = document.createElement('div'); card.id = 'spCard'; card.setAttribute('aria-hidden', 'true'); document.body.appendChild(card); let cardFor = null, stEl = null, stTx = '';
+            const MODE = { wander: 'Roaming', edge: 'Patrolling', idle: 'Watching', web: 'Guarding web', burrow: 'Waiting in burrow', build: 'Spinning web', dig: 'Digging burrow', hunt: 'Hunting', rush: 'Wrapping prey', burst: 'Striking', feed: 'Feeding', raid: 'Stalking a spider', duel: 'Facing a rival', steal: 'Raiding a web', jump: 'Leaping', drop: 'Abseiling', fall: 'Knocked off', stuck: 'Stuck in web', roll: 'Cartwheeling', flip: 'Somersaulting', puff: 'Kicking hairs', threat: 'Threat pose', shake: 'Shaking web', whirl: 'Whirling', hide: 'Camouflaged', curl: 'Playing dead', ko: 'Knocked out', return: 'Going home' };
+            const DEF = { hairs: 'Barbed hairs', threat: 'Threat pose', drop: 'Silk drop', wheel: 'Cartwheel', flip: 'Flic-flac', whirl: 'Blur whirl', dash: 'Sprint', jump: 'Leap away', hide: 'Camouflage', curl: 'Plays dead', spit: 'Venom spray', snap: 'Snap turn', shake: 'Web shake', burrow: 'Retreat' };
+            const showCard = (s) => {
+                if (s !== cardFor) { cardFor = s; if (!s) { card.classList.remove('on'); return; } const sp = s.sp, r = RAR[sp.r], bar = (n, v) => '<div class="sb"><span>' + n + '</span><i><u style="width:' + v * 10 + '%"></u></i><b>' + v + '</b></div>'; card.style.setProperty('--rc', r[1]); card.innerHTML = '<div class="sh"><em>' + '\u2605'.repeat(r[2]) + ' ' + r[0] + '</em><span>' + CLASS[sp.h] + '</span></div><h6>' + sp.n + '</h6><small>' + sp.l + '</small>' + bar('POWER', sp.st[0]) + bar('SPEED', sp.st[1]) + bar('SILK', sp.st[2]) + bar('STEALTH', sp.st[3]) + '<div class="sa"><strong>' + sp.ab + '</strong><p>' + sp.tx + '</p></div><div class="sf"><div><span>ESCAPE</span>' + DEF[sp.d] + '</div><div><span>HOME</span>' + sp.reg + '</div><div><span>NOW</span><b class="st"></b></div></div>'; stEl = card.querySelector('.st'); stTx = ''; card.classList.add('on'); }
+                if (!s) return; const t = s.sig ? 'Using ' + s.sp.ab : MODE[s.mode] || 'Roaming'; if (t !== stTx) { stEl.textContent = t; stTx = t; } const w = card.offsetWidth, h = card.offsetHeight, off = s.U * (s.zm || 1) * 1.5 + 22; let x = s.sx + off, y = s.sy - h / 2; if (x + w > VW - 8) x = s.sx - off - w; if (x < 8) { x = clamp(s.sx - w / 2, 8, Math.max(8, VW - w - 8)); y = s.sy + off; if (y + h > VH - 8) y = s.sy - off - h; } card.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(clamp(y, 8, Math.max(8, VH - h - 8))) + 'px)';
+            };
+            const findHover = (dt) => { if (hov) { if (hov.vis && hyp(hov.sx - mouse.cx, hov.sy - mouse.cy) < hov.U * (hov.zm || 1) * 1.2 + 14) { hovT = 0; } else { hovT += dt; if (hovT > 0.18) hov = null; } } let b = null, bd = 1e9; if (!hov || hovT > 0) for (const s of spiders) { if (!s.vis) continue; const d = hyp(s.sx - mouse.cx, s.sy - mouse.cy); if (d < Math.max(14, s.U * 1.05) && d < bd) { bd = d; b = s; } } if (b && b !== hov) { hov = b; hovT = 0; } };
+
+            addEventListener('webimpact', (e) => { const x = e.detail.x + scrollX, y = e.detail.y + scrollY, R = e.detail.r; spiders.forEach((s) => { const d = hyp(s.x - x, s.y - y); if (d > 210 || s.mode === 'ko' || (mouse.touch && (s === hov || d < s.U * 1.2))) return; const pw = s.sp.pw; if (d < R + s.U * 0.5) { letGo(s); if (Math.random() * 10 > pw * 0.85) { s.mode = 'stuck'; s.t = rnd(2, 4) * (1.2 - pw / 12); s.ax = s.x; s.ay = s.y; } else defend(s, x, y); } else if (s.mode !== 'burrow' && s.mode !== 'stuck') { const v = (210 - d) * 5 * (1 - pw / 13) * clamp(16 / s.U, 0.5, 1.4); if (v > 190) { const a = Math.atan2(s.y - y, s.x - x); letGo(s); s.ax = s.x; s.ay = s.y; s.mode = 'fall'; s.t = 0; s.vx = Math.cos(a) * v; s.vy = Math.sin(a) * v - 130; s.spin = rnd(-8, 8); } else if (calm(s)) defend(s, x, y); } }); prey.forEach((p) => { if (freeP(p) && hyp(p.x - x, p.y - y) < R) { p.st = 'stuck'; p.t = 5; } }); });
+
+            let prev = performance.now(); const age = (L, dt) => { for (let i = L.length - 1; i >= 0; i--) { L[i].t += dt; if (L[i].t >= (L[i].T || 1.1)) L.splice(i, 1); } };
+            const frame = (now) => {
+                const dt = clamp((now - prev) / 1000, 0.001, 0.05), T = now / 1000, wx = scrollX, wy = scrollY; prev = now; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, VW, VH);
+                prey.forEach((p) => updPrey(p, dt, T));
+                for (let i = webs.length - 1; i >= 0; i--) { const w = webs[i]; w.shake = Math.max(0, w.shake - dt * 1.2); if (w.gone || w.own.home !== w) { w.gone = true; w.al -= dt * 0.7; if (w.al <= 0) { prey.forEach((p) => { if (p.web === w) { p.web = null; p.t = 0.5; } }); webs.splice(i, 1); continue; } } if (w.n >= w.c.length && w.own.mode === 'web' && w.own !== hov) for (const p of prey) if (p.st === 'fly' && !(p.safe > 0) && hyp(p.x - w.x, p.y - w.y) < w.R * 0.8) { if (w.own.hun < 0 || Math.random() < 0.3) { p.st = 'stuck'; p.web = w; p.t = 9; w.shake = 1; if (w.kind === 'sling') ring(w.x, w.y, w.R * 1.2, 0.5, '255,255,255'); } else p.safe = 2; break; } }
+                for (let i = burrows.length - 1; i >= 0; i--) { const w = burrows[i]; if (w.gone || w.own.home !== w) { w.al -= dt * 0.8; if (w.al <= 0) { burrows.splice(i, 1); continue; } } const want = w.own.mode !== 'burrow' || w.own === hov ? 1 : w.hide > 0 ? 0 : 0.35 + 0.15 * Math.sin(T + w.sd); w.open = (w.open || 0) + (want - (w.open || 0)) * Math.min(1, dt * 9); }
+                encounters(dt); const vis = []; for (const s of spiders) { update(s, dt, T); s.sx = s.x - wx; s.sy = s.y - wy; s.vis = s.sx > -90 && s.sx < VW + 90 && s.sy > -90 && s.sy < VH + 90; if (s.vis) vis.push(s); else { s.sig = null; for (const f of s.feet) f.init = false; } }
+                findHover(dt); webs.forEach((w) => drawWeb(w, T)); burrows.forEach((w) => drawBurrow(w, T, false));
+                for (const p of prey) { if (p.st === 'dead' || p.st === 'held') continue; const x = p.x - wx, y = p.y - wy; if (x > -20 && x < VW + 20 && y > -20 && y < VH + 20) drawPrey(p, x, y, T); }
+                vis.sort((a, b) => (a === hov) - (b === hov) || a.U - b.U); for (const s of vis) { ctx.globalAlpha = 1; const zw = s === hov ? clamp(23 / s.U, 1, 2.4) : 1; s.zm = (s.zm || 1) + (zw - (s.zm || 1)) * Math.min(1, dt * 9); ctx.save(); if (s.zm > 1.01) { ctx.translate(s.sx, s.sy); ctx.scale(s.zm, s.zm); ctx.translate(-s.sx, -s.sy); } drawSpider(s, dt, T); ctx.restore(); if (s.prey) { const q = s.U * 0.62; s.prey.a = s.ang + PI / 2; drawPrey(s.prey, s.sx + Math.cos(s.ang) * q, s.sy + Math.sin(s.ang) * q, T); } if (s.mode === 'burrow' && s.home && s !== hov) drawBurrow(s.home, T, true); } burrows.forEach((w) => { if (w.own.mode !== 'burrow') drawBurrow(w, T, true); });
+                age(lines, dt); for (const l of lines) { const q = 1 - l.t / l.T, dx = l.x1 - l.x0, dy = l.y1 - l.y0, d = hyp(dx, dy) || 1, gr = l.zig ? Math.min(1, l.t * 7) : 1; ctx.strokeStyle = 'rgba(' + l.c + ',' + (0.85 * q).toFixed(2) + ')'; ctx.lineWidth = 1; ctx.beginPath(); const N = l.zig ? 16 : 1; ctx.moveTo(l.x0 - wx, l.y0 - wy); for (let i = 1; i <= N; i++) { const f = i / N * gr, z = l.zig && i < N ? (i % 2 ? 1 : -1) * l.zig : 0; ctx.lineTo(l.x0 + dx * f - dy / d * z - wx, l.y0 + dy * f + dx / d * z - wy); } ctx.stroke(); }
+                age(rings, dt); for (const r of rings) { const q = r.t / r.T; if (q < 0) continue; ctx.strokeStyle = 'rgba(' + r.c + ',' + (0.6 * (1 - q)).toFixed(2) + ')'; ctx.lineWidth = 1.2; el(r.x - wx, r.y - wy, r.R * q, r.R * q); ctx.stroke(); }
+                age(parts, dt); for (const p of parts) { p.vy += G * p.g * dt; p.vx += PH.wind(T) * 0.4 * dt; const dr = Math.exp(-1.8 * dt); p.vx *= dr; p.vy *= dr; p.x += p.vx * dt; p.y += p.vy * dt; const q = 1 - p.t / p.T, x = p.x - wx, y = p.y - wy; ctx.globalAlpha = q; if (p.k === 'hair') { ctx.strokeStyle = p.c; ctx.lineWidth = 0.8; const a = p.t * 5 + p.T * 30; ln(x - Math.cos(a) * 2.6, y - Math.sin(a) * 2.6, x + Math.cos(a) * 2.6, y + Math.sin(a) * 2.6); } else if (p.k === 'star') { ctx.strokeStyle = p.c; ctx.lineWidth = 0.9; const r = p.r * 2.2 * Math.sin(PI * q); ln(x - r, y, x + r, y); ln(x, y - r, x, y + r); } else { ctx.fillStyle = p.c; el(x, y, p.r, p.r); ctx.fill(); } } ctx.globalAlpha = 1;
+                age(texts, dt); ctx.font = '700 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; for (const t of texts) { const q = t.t / 1.1; ctx.globalAlpha = 1 - q * q; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,0.85)'; const y = t.s.sy - t.s.U * 1.2 - 8 - q * 16; ctx.strokeText(t.tx, t.s.sx, y); ctx.fillStyle = t.c; ctx.fillText(t.tx, t.s.sx, y); } ctx.globalAlpha = 1;
+                showCard(hov); requestAnimationFrame(frame);
+            };
+            initAll(); requestAnimationFrame(frame);
+            window.__roam = { spiders, prey, webs, burrows, meet, defend, mouse, hov: () => hov };
+
         })();
     </script>
 </body>
