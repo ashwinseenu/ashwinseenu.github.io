@@ -388,26 +388,23 @@
         .skills-all:hover, .skills-all:focus-visible { background: var(--accent); color: #000; box-shadow: 0 0 20px var(--accent-glow); }
         @media (prefers-reduced-motion: reduce) { .acc-panel { transition: none; } .chip { opacity: 1; transform: none; transition: none; } }
 
-        /* --- SPARKLES --- */
-        #sparkles { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
-        .spark { position: absolute; left: 0; top: 0; color: #ff3355; line-height: 1; text-shadow: 0 0 6px #ff0033, 0 0 14px rgba(255,0,51,0.7); will-change: transform, opacity; animation: sparkFly var(--t, 800ms) ease-out forwards; }
-        .spark.w { color: #fff; text-shadow: 0 0 6px #fff, 0 0 14px rgba(255,80,110,0.8); }
-        @keyframes sparkFly { 0% { transform: translate(var(--x), var(--y)) scale(0.2) rotate(0deg); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy))) scale(1) rotate(var(--r)); opacity: 0; } }
+        /* --- PHYSICS SPARKS --- */
+        #sparks2 { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
         .chip:hover { animation: chipShine 0.9s ease; }
         @keyframes chipShine { 0% { box-shadow: 0 0 0 0 rgba(255,0,51,0.7); } 100% { box-shadow: 0 0 0 12px rgba(255,0,51,0); } }
-        @media (prefers-reduced-motion: reduce), (pointer: coarse) { #sparkles { display: none; } .chip:hover { animation: none; } }
+        @media (prefers-reduced-motion: reduce), (pointer: coarse) { #sparks2 { display: none; } .chip:hover { animation: none; } }
 
         /* --- PORTAL OPEN --- */
         .portal { position: fixed; width: 0; height: 0; pointer-events: none; z-index: 9998; }
         .portal i { position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%) scale(0); }
-        .portal .r1 { width: 150px; height: 150px; border: 4px dotted #ffa53a; box-shadow: 0 0 18px #ff7a00, inset 0 0 18px #ff7a00; animation: portalOpen 1s cubic-bezier(.2,.9,.3,1) forwards; }
-        .portal .r2 { width: 112px; height: 112px; border: 2px dashed #ffd27a; box-shadow: 0 0 12px #ffb000; animation: portalOpen2 1s cubic-bezier(.2,.9,.3,1) forwards; }
-        .portal .core { width: 100px; height: 100px; background: radial-gradient(circle, rgba(255,122,0,0.35) 0%, rgba(255,0,51,0.18) 55%, transparent 72%); animation: portalCore 1s ease-out forwards; }
+        .portal .r1 { width: 75px; height: 75px; border: 3px dotted #ffa53a; box-shadow: 0 0 10px #ff7a00, inset 0 0 10px #ff7a00; animation: portalOpen 1s cubic-bezier(.2,.9,.3,1) forwards; }
+        .portal .r2 { width: 56px; height: 56px; border: 2px dashed #ffd27a; box-shadow: 0 0 7px #ffb000; animation: portalOpen2 1s cubic-bezier(.2,.9,.3,1) forwards; }
+        .portal .core { width: 50px; height: 50px; background: radial-gradient(circle, rgba(255,122,0,0.35) 0%, rgba(255,0,51,0.18) 55%, transparent 72%); animation: portalCore 1s ease-out forwards; }
         .portal.closing .r1, .portal.closing .r2, .portal.closing .core { animation-direction: reverse; animation-duration: 0.6s; }
         @keyframes portalOpen { 0% { transform: translate(-50%,-50%) scale(0) rotate(0deg); opacity: 0; } 25% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(-50%,-50%) scale(1.4) rotate(300deg); opacity: 0; } }
         @keyframes portalOpen2 { 0% { transform: translate(-50%,-50%) scale(0) rotate(0deg); opacity: 0; } 25% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(-50%,-50%) scale(1.5) rotate(-360deg); opacity: 0; } }
         @keyframes portalCore { 0% { transform: translate(-50%,-50%) scale(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(-50%,-50%) scale(1.8); opacity: 0; } }
-        .pspark { position: absolute; left: 0; top: 0; width: 4px; height: 4px; border-radius: 50%; background: #ffb13d; box-shadow: 0 0 6px 2px #ff7a00; animation: pspark var(--t, 900ms) ease-out forwards; }
+        .pspark { position: absolute; left: 0; top: 0; width: 3px; height: 3px; border-radius: 50%; background: #ffb13d; box-shadow: 0 0 4px 1px #ff7a00; animation: pspark var(--t, 900ms) ease-out forwards; }
         @keyframes pspark { 0% { transform: translate(var(--x), var(--y)) scale(1); opacity: 1; } 100% { transform: translate(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy))) scale(0.2); opacity: 0; } }
         @media (prefers-reduced-motion: reduce) { .portal { display: none; } }
 
@@ -855,44 +852,81 @@
         });
         syncAll();
 
-        // Sparkle effects on mouse hover
+        // Shared physics + realistic hot-metal sparks on mouse hover
+        window.PHYS = {
+            g: 1500,
+            wind: (t) => 70 * Math.sin(t * 0.7) + 35 * Math.sin(t * 1.9 + 2) + 20 * Math.sin(t * 4.3 + 1)
+        };
         (() => {
             if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            const layer = document.createElement('div');
-            layer.id = 'sparkles';
-            document.body.appendChild(layer);
-            const glyphs = ['\u2726', '\u2727', '\u2736', '\u2605'];
-            const spawn = (x, y, spread, n) => {
-                for (let i = 0; i < n; i++) {
-                    if (layer.childElementCount > 70) return;
-                    const s = document.createElement('span');
-                    s.className = 'spark' + (Math.random() < 0.3 ? ' w' : '');
-                    s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
-                    const a = Math.random() * Math.PI * 2, d = spread * (0.4 + Math.random());
-                    s.style.setProperty('--x', (x - 6) + 'px');
-                    s.style.setProperty('--y', (y - 6) + 'px');
-                    s.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px');
-                    s.style.setProperty('--dy', (Math.sin(a) * d + 10).toFixed(1) + 'px');
-                    s.style.setProperty('--r', ((Math.random() - 0.5) * 180).toFixed(0) + 'deg');
-                    s.style.setProperty('--t', (600 + Math.random() * 500).toFixed(0) + 'ms');
-                    s.style.fontSize = (8 + Math.random() * 10).toFixed(0) + 'px';
-                    s.addEventListener('animationend', () => s.remove());
-                    layer.appendChild(s);
-                }
+            const cv = document.createElement('canvas'); cv.id = 'sparks2'; document.body.appendChild(cv);
+            const ctx = cv.getContext('2d');
+            let W = 0, H = 0, dpr = 1;
+            const fit = () => { W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = W * dpr; cv.height = H * dpr; };
+            fit(); addEventListener('resize', fit);
+            const P = []; let running = false, prev = 0;
+            const emit = (x, y, vx, vy, life, size, pop) => {
+                if (P.length > 260) return;
+                P.push({ x, y, px: x, py: y, vx, vy, life, t: 0, size, pop });
+                if (!running) { running = true; prev = performance.now(); requestAnimationFrame(tick); }
             };
-            let last = 0;
-            document.addEventListener('pointermove', (e) => {
-                const now = performance.now();
-                if (now - last < 45) return;
-                last = now;
-                spawn(e.clientX, e.clientY, 26, 1);
-            });
+            const heat = (f) => {
+                // hot metal colour curve: white-yellow -> orange -> red -> dark ember
+                if (f < 0.12) return [255, 250, 215, 1];
+                if (f < 0.4) { const k = (f - 0.12) / 0.28; return [255, 240 - 90 * k, 200 - 150 * k, 1]; }
+                const k = Math.min(1, (f - 0.4) / 0.6);
+                return [255 - 110 * k, 150 - 125 * k, 50 - 40 * k, 1 - k * 0.9];
+            };
+            const tick = (now) => {
+                const dt = Math.min((now - prev) / 1000, 0.03); prev = now;
+                const wnd = window.PHYS.wind(now / 1000), g = window.PHYS.g;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+                ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+                for (let i = P.length - 1; i >= 0; i--) {
+                    const p = P[i]; p.t += dt;
+                    if (p.t >= p.life) { P.splice(i, 1); continue; }
+                    p.vy += g * dt; p.vx += wnd * 0.5 * dt;
+                    const drag = Math.exp(-1.3 * dt); p.vx *= drag; p.vy *= drag;
+                    p.px = p.x; p.py = p.y; p.x += p.vx * dt; p.y += p.vy * dt;
+                    if (p.y > H - 2 && p.vy > 0) { p.y = H - 2; p.vy *= -0.38; p.vx *= 0.7; }
+                    const f = p.t / p.life;
+                    if (p.pop && f > 0.45) { p.pop = false; for (let k = 0; k < 3; k++) emit(p.x, p.y, p.vx + (Math.random() - 0.5) * 220, p.vy + (Math.random() - 0.5) * 220, 0.25 + Math.random() * 0.25, p.size * 0.6, false); }
+                    const c = heat(f), a = c[3];
+                    const sp = Math.hypot(p.vx, p.vy), tail = Math.min(1, 0.012 + sp * 0.00007);
+                    const tx = p.x - p.vx * dt * (1 + tail * 6), ty = p.y - p.vy * dt * (1 + tail * 6);
+                    ctx.strokeStyle = 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + (a * 0.85).toFixed(2) + ')';
+                    ctx.lineWidth = Math.max(0.5, p.size * (1 - f * 0.6));
+                    ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(p.x, p.y); ctx.stroke();
+                    if (f < 0.5) {
+                        ctx.fillStyle = 'rgba(255,' + (200 - f * 200 | 0) + ',120,' + (a * 0.55).toFixed(2) + ')';
+                        ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 1.1, 0, 6.2832); ctx.fill();
+                    }
+                }
+                ctx.globalCompositeOperation = 'source-over';
+                if (P.length) requestAnimationFrame(tick); else { running = false; ctx.clearRect(0, 0, W, H); }
+            };
+            let lx = 0, ly = 0, lt = 0;
+            addEventListener('pointermove', (e) => {
+                const now = performance.now(), dt = Math.max(1, now - lt) / 1000;
+                const dx = e.clientX - lx, dy = e.clientY - ly, sp = Math.hypot(dx, dy) / dt;
+                const first = lt === 0; lx = e.clientX; ly = e.clientY; lt = now;
+                if (first || sp < 120 || e.buttons) return;
+                const n = Math.min(6, Math.floor(sp / 450) + (Math.random() < 0.5 ? 1 : 0));
+                const ang = Math.atan2(-dy, -dx);
+                for (let i = 0; i < n; i++) {
+                    const a = ang + (Math.random() - 0.5) * 1.4, v = Math.min(520, sp * 0.3) * (0.4 + Math.random() * 0.9) + 60;
+                    emit(e.clientX, e.clientY, Math.cos(a) * v, Math.sin(a) * v - 60 - Math.random() * 120, 0.35 + Math.random() * 0.6, 0.9 + Math.random() * 1.1, Math.random() < 0.12);
+                }
+            }, { passive: true });
             const hot = '.chip, .glass-card, .acc-toggle, .skill-toggle, .skills-all, a, button';
-            document.addEventListener('pointerover', (e) => {
+            addEventListener('pointerover', (e) => {
                 const t = e.target.closest && e.target.closest(hot);
                 if (!t || (e.relatedTarget && t.contains(e.relatedTarget))) return;
-                const small = t.matches('.chip');
-                spawn(e.clientX, e.clientY, small ? 40 : 70, small ? 6 : 10);
+                const small = t.matches('.chip'), n = small ? 12 : 22;
+                for (let i = 0; i < n; i++) {
+                    const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.2, v = (small ? 170 : 300) * (0.35 + Math.random() * 0.9);
+                    emit(e.clientX, e.clientY, Math.cos(a) * v, Math.sin(a) * v, 0.5 + Math.random() * 0.8, 0.9 + Math.random() * 1.2, Math.random() < 0.15);
+                }
             });
         })();
 
@@ -904,16 +938,16 @@
                 p.className = 'portal' + (opening ? '' : ' closing');
                 p.style.left = x + 'px'; p.style.top = y + 'px';
                 p.innerHTML = '<i class="core"></i><i class="r2"></i><i class="r1"></i>';
-                const n = opening ? 34 : 14;
+                const n = opening ? 24 : 10;
                 for (let i = 0; i < n; i++) {
-                    const a = (i / n) * Math.PI * 2 + Math.random() * 0.3, R = 72;
+                    const a = (i / n) * Math.PI * 2 + Math.random() * 0.3, R = 36;
                     const s = document.createElement('span');
                     s.className = 'pspark';
                     s.style.setProperty('--x', (Math.cos(a) * R).toFixed(1) + 'px');
                     s.style.setProperty('--y', (Math.sin(a) * R).toFixed(1) + 'px');
-                    const v = 30 + Math.random() * 50;
-                    s.style.setProperty('--dx', (Math.cos(a + 1.2) * v + Math.cos(a) * 30).toFixed(1) + 'px');
-                    s.style.setProperty('--dy', (Math.sin(a + 1.2) * v + Math.sin(a) * 30 + 20).toFixed(1) + 'px');
+                    const v = 15 + Math.random() * 25;
+                    s.style.setProperty('--dx', (Math.cos(a + 1.2) * v + Math.cos(a) * 15).toFixed(1) + 'px');
+                    s.style.setProperty('--dy', (Math.sin(a + 1.2) * v + Math.sin(a) * 15 + 10).toFixed(1) + 'px');
                     s.style.setProperty('--t', (700 + Math.random() * 600).toFixed(0) + 'ms');
                     s.style.animationDelay = (Math.random() * 250).toFixed(0) + 'ms';
                     p.appendChild(s);
@@ -1338,31 +1372,68 @@
             requestAnimationFrame(loop);
         })();
 
-        // Web-slinging: shot on click, tether + item dragging on hold, elastic snap-back on release
+        // Web-slinging with physics: rope simulation (gravity + wind), impact shake, rubber-band drag, elastic snap-back
         (() => {
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const PH = window.PHYS || { g: 1500, wind: () => 0 };
             const cv = document.createElement('canvas'); cv.id = 'webfx'; document.body.appendChild(cv);
             const ctx = cv.getContext('2d');
             let W = 0, H = 0, dpr = 1;
             const fit = () => { W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = W * dpr; cv.height = H * dpr; };
             fit(); addEventListener('resize', fit);
-            const shots = [], splats = [], parts = [], springs = [];
+            const shots = [], splats = [], parts = [], springs = [], rings = [];
             let tether = null, running = false, prev = 0, side = 1, blockClick = false;
             const rng = (seed) => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
             const clamp = (v, m) => Math.max(-m, Math.min(m, v));
             const ease = (t) => 1 - Math.pow(1 - t, 3);
+            const LR = 210;
 
-            const silk = (x0, y0, x1, y1, sag, wob, width, alpha) => {
-                const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy) || 1;
-                const off = sag + wob, cx = mx - dy / l * off, cy = my + dx / l * off;
-                ctx.lineCap = 'round';
+            // ---- rope (verlet): limp silk that can fold, gravity + wind, inextensible
+            const ropeMk = (x0, y0, x1, y1, N, len) => {
+                const p = [];
+                for (let i = 0; i < N; i++) { const t = i / (N - 1), x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t; p.push({ x, y, px: x, py: y }); }
+                return { p, N, seg: len / (N - 1) };
+            };
+            const ropeStep = (r, dt, now, a, b) => {
+                const n = 2, h = dt / n;
+                for (let s = 0; s < n; s++) {
+                    const wx = PH.wind(now / 1000) * 1.3, gy = PH.g * 0.5;
+                    r.p.forEach((q) => {
+                        const vx = (q.x - q.px) * 0.985, vy = (q.y - q.py) * 0.985;
+                        q.px = q.x; q.py = q.y; q.x += vx + wx * h * h; q.y += vy + gy * h * h;
+                    });
+                    for (let it = 0; it < 14; it++) {
+                        if (a) { r.p[0].x = a.x; r.p[0].y = a.y; }
+                        if (b) { r.p[r.N - 1].x = b.x; r.p[r.N - 1].y = b.y; }
+                        for (let i = 0; i < r.N - 1; i++) {
+                            const p0 = r.p[i], p1 = r.p[i + 1];
+                            const dx = p1.x - p0.x, dy = p1.y - p0.y, d = Math.hypot(dx, dy) || 1e-6;
+                            if (d <= r.seg) continue;
+                            const k = (d - r.seg) / d, f0 = (i === 0 && a) ? 0 : ((i + 1 === r.N - 1 && b) ? 1 : 0.5), f1 = (i + 1 === r.N - 1 && b) ? 0 : ((i === 0 && a) ? 1 : 0.5);
+                            const w0 = (i === 0 && a) ? 0 : 1, w1 = (i + 1 === r.N - 1 && b) ? 0 : 1, ws = w0 + w1 || 1;
+                            p0.x += dx * k * (w0 / ws); p0.y += dy * k * (w0 / ws);
+                            p1.x -= dx * k * (w1 / ws); p1.y -= dy * k * (w1 / ws);
+                        }
+                    }
+                }
+            };
+            const silkPath = (pts, width, alpha, wob) => {
+                const n = pts.length;
+                const at = (i) => { const q = pts[i]; if (!wob) return [q.x, q.y]; const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)], dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1, o = wob * Math.sin(Math.PI * i / (n - 1)); return [q.x - dy / l * o, q.y + dx / l * o]; };
+                const path = () => {
+                    ctx.beginPath(); let p = at(0); ctx.moveTo(p[0], p[1]);
+                    for (let i = 1; i < n - 1; i++) { const c = at(i), d = at(i + 1); ctx.quadraticCurveTo(c[0], c[1], (c[0] + d[0]) / 2, (c[1] + d[1]) / 2); }
+                    const e = at(n - 1); ctx.lineTo(e[0], e[1]);
+                };
+                ctx.lineCap = 'round'; ctx.lineJoin = 'round';
                 ctx.shadowColor = 'rgba(255,70,100,0.9)'; ctx.shadowBlur = 8;
-                ctx.strokeStyle = 'rgba(255,255,255,' + (0.22 * alpha) + ')'; ctx.lineWidth = width * 3.4;
-                ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1); ctx.stroke();
-                ctx.shadowBlur = 3;
-                ctx.strokeStyle = 'rgba(255,255,255,' + (0.95 * alpha) + ')'; ctx.lineWidth = width;
-                ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1); ctx.stroke();
+                ctx.strokeStyle = 'rgba(255,255,255,' + (0.22 * alpha) + ')'; ctx.lineWidth = width * 3.4; path(); ctx.stroke();
+                ctx.shadowBlur = 3; ctx.strokeStyle = 'rgba(255,255,255,' + (0.95 * alpha) + ')'; ctx.lineWidth = width; path(); ctx.stroke();
                 ctx.shadowBlur = 0;
+            };
+            const silk = (x0, y0, x1, y1, sag, wob, width, alpha) => {
+                const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy) || 1, off = sag + wob;
+                silkPath([{ x: x0, y: y0 }, { x: mx - dy / l * off, y: my + dx / l * off }, { x: x1, y: y1 }], width, alpha, 0);
             };
             const web = (x, y, grow, alpha, seed, scale) => {
                 const r = rng(seed), N = 9, R = 34 * scale * grow, pts = [];
@@ -1389,32 +1460,46 @@
             };
 
             const wake = () => { if (!running) { running = true; prev = performance.now(); requestAnimationFrame(tick); } };
-            const shoot = (x, y, hold) => {
+            const DRAG = '.chip, .btn-glass, .glass-card';
+            const getSpring = (el) => {
+                let sp = springs.find((s) => s.el === el);
+                if (!sp) { sp = { el, x: 0, y: 0, vx: 0, vy: 0, r: 0, vr: 0, z: el.style.zIndex, tr: el.style.transition, release: true }; springs.push(sp); }
+                el.style.transition = 'none';
+                return sp;
+            };
+            const shake = (el, ix, iy, ir) => { if (!el) return; const sp = getSpring(el); sp.vx += ix; sp.vy += iy; sp.vr += ir; };
+            const debris = (x, y, n, sp, dirx, diry) => {
+                for (let i = 0; i < n; i++) {
+                    const a = Math.atan2(diry, dirx) + (Math.random() - 0.5) * 2.6, v = sp * (0.3 + Math.random());
+                    parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, life: 0.5 + Math.random() * 0.6, t: 0, g: true });
+                }
+            };
+            const impact = (s) => {
+                rings.push({ x: s.x1, y: s.y1, t0: performance.now() });
+                const dx = s.x1 - s.x0, dy = s.y1 - s.y0, l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l;
+                debris(s.x1, s.y1, 16, 260, -ux, -uy);
+                const sgn = Math.random() < 0.5 ? -1 : 1;
+                if (s.item && !(tether && tether.item === s.item && tether.moved)) shake(s.item, ux * 380 + (Math.random() - 0.5) * 120, uy * 380 + (Math.random() - 0.5) * 120, sgn * 90);
+                if (s.section) shake(s.section, ux * 120 + (Math.random() - 0.5) * 40, uy * 90 + (Math.random() - 0.5) * 40, 0);
+                wake();
+            };
+            const shoot = (x, y, hold, target) => {
                 side = -side;
-                const sp = { x0: innerWidth / 2 + side * Math.min(220, innerWidth * 0.3), y0: innerHeight + 12, x1: x, y1: y, t0: performance.now() };
-                shots.push(sp);
+                const item = target.closest(DRAG) || target.closest('.section-title');
+                const section = target.closest('section');
+                shots.push({ x0: innerWidth / 2 + side * Math.min(220, innerWidth * 0.3), y0: innerHeight + 12, x1: x, y1: y, t0: performance.now(), rope: null, hit: false, item, section });
                 const splat = { x, y, t0: performance.now() + 120, life: 1000, seed: Math.floor(Math.random() * 1e6), hold, scale: 1 };
                 splats.push(splat); wake();
                 return splat;
             };
-            const burst = (x, y, n, sp) => {
-                for (let i = 0; i < n; i++) { const a = Math.random() * 6.2832, v = sp * (0.4 + Math.random()); parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.4 + Math.random() * 0.4, t: 0 }); }
-                wake();
-            };
-            const DRAG = '.chip, .btn-glass, .glass-card';
-            const drag = (item, e) => {
-                let sp = springs.find((s) => s.el === item);
-                if (!sp) { sp = { el: item, x: 0, y: 0, vx: 0, vy: 0, r: 0, vr: 0, z: item.style.zIndex, tr: item.style.transition }; springs.push(sp); }
-                item.style.transition = 'none'; item.style.zIndex = '60'; item.classList.add('webbed');
-                return sp;
-            };
+            const drag = (item) => { const sp = getSpring(item); sp.release = false; item.style.zIndex = '60'; item.classList.add('webbed'); return sp; };
 
             addEventListener('pointerdown', (e) => {
                 if (e.button !== 0 || e.target.closest('input, textarea, select, [contenteditable]')) return;
                 const now = performance.now();
                 const item = e.pointerType === 'touch' ? null : e.target.closest(DRAG);
-                const splat = shoot(e.clientX, e.clientY, true);
-                tether = { id: e.pointerId, ax: e.clientX, ay: e.clientY, px: e.clientX, py: e.clientY, gx: e.clientX, gy: e.clientY, t0: now, moved: false, phase: 'held', item, spring: null, splat, vx: 0, vy: 0, lx: e.clientX, ly: e.clientY, type: e.pointerType };
+                const splat = shoot(e.clientX, e.clientY, true, e.target);
+                tether = { id: e.pointerId, ax: e.clientX, ay: e.clientY, px: e.clientX, py: e.clientY, gx: e.clientX, gy: e.clientY, t0: now, moved: false, phase: 'held', item, spring: null, splat, rope: null, type: e.pointerType };
             }, true);
             addEventListener('pointermove', (e) => {
                 if (!tether || e.pointerId !== tether.id || tether.phase !== 'held') return;
@@ -1423,7 +1508,8 @@
                     tether.moved = true;
                     document.body.classList.add('webbing');
                     const sel = getSelection && getSelection(); if (sel && sel.removeAllRanges) sel.removeAllRanges();
-                    if (tether.item) tether.spring = drag(tether.item, e);
+                    if (tether.item) tether.spring = drag(tether.item);
+                    tether.rope = ropeMk(tether.ax, tether.ay, tether.px, tether.py, 22, LR);
                     wake();
                 }
             }, { passive: true });
@@ -1432,11 +1518,12 @@
                 const t = tether;
                 document.body.classList.remove('webbing');
                 if (t.moved) { blockClick = true; setTimeout(() => { blockClick = false; }, 60); }
-                if (t.moved || performance.now() - t.t0 > 220) {
+                if (t.moved) {
                     t.phase = 'snap'; t.snapT0 = performance.now(); t.sx = t.gx; t.sy = t.gy;
                     t.splat.hold = false; t.splat.t0 = performance.now() - 200;
                     if (t.spring) t.spring.release = true;
-                    burst(t.gx, t.gy, 10, 160);
+                    const d = Math.hypot(t.gx - t.ax, t.gy - t.ay);
+                    debris(t.gx, t.gy, 8 + Math.min(14, d / 25), 220, t.ax - t.gx, t.ay - t.gy);
                 } else { t.splat.hold = false; tether = null; }
                 wake();
             };
@@ -1446,29 +1533,55 @@
 
             const tick = (now) => {
                 const dt = Math.min((now - prev) / 1000, 0.033); prev = now;
+                const wnd = PH.wind(now / 1000);
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-                // springs (dragged / returning items)
+                // springs: dragged items (rubber band) and shaken / returning items
                 for (let i = springs.length - 1; i >= 0; i--) {
                     const s = springs[i], held = tether && tether.spring === s && tether.phase === 'held';
-                    const tx = held ? clamp(tether.px - tether.ax, 300) : 0, ty = held ? clamp(tether.py - tether.ay, 300) : 0, tr = held ? clamp((tether.px - tether.ax) * 0.03, 8) : 0;
-                    const k = held ? 260 : 170, c = held ? 24 : 8;
-                    const n = Math.ceil(dt / 0.008) || 1, h = dt / n;
+                    let tx = 0, ty = 0, tr = 0;
+                    if (held) {
+                        const dx = tether.px - tether.ax, dy = tether.py - tether.ay, d = Math.hypot(dx, dy) || 1, R = 240, m = R * Math.tanh(d / R);
+                        tx = dx / d * m; ty = dy / d * m; tr = clamp(tx * 0.03, 8);
+                    }
+                    const k = held ? 260 : 190, c = held ? 24 : 7;
+                    const n = Math.ceil(dt / 0.008) || 1, hh = dt / n;
                     for (let j = 0; j < n; j++) {
-                        s.vx += ((tx - s.x) * k - s.vx * c) * h; s.vy += ((ty - s.y) * k - s.vy * c) * h; s.vr += ((tr - s.r) * k - s.vr * c) * h;
-                        s.x += s.vx * h; s.y += s.vy * h; s.r += s.vr * h;
+                        s.vx += ((tx - s.x) * k - s.vx * c) * hh; s.vy += ((ty - s.y) * k - s.vy * c) * hh; s.vr += ((tr - s.r) * k - s.vr * c) * hh;
+                        s.x += s.vx * hh; s.y += s.vy * hh; s.r += s.vr * hh;
                     }
                     s.el.style.translate = s.x.toFixed(1) + 'px ' + s.y.toFixed(1) + 'px'; s.el.style.rotate = s.r.toFixed(2) + 'deg';
-                    if (!held && s.release && Math.abs(s.x) + Math.abs(s.y) + Math.abs(s.vx) * 0.05 + Math.abs(s.vy) * 0.05 < 0.6) {
+                    if (!held && s.release && Math.abs(s.x) + Math.abs(s.y) + Math.abs(s.r) + Math.abs(s.vx) * 0.05 + Math.abs(s.vy) * 0.05 + Math.abs(s.vr) * 0.05 < 0.5) {
                         s.el.style.translate = ''; s.el.style.rotate = ''; s.el.style.zIndex = s.z; s.el.style.transition = s.tr; s.el.classList.remove('webbed');
                         springs.splice(i, 1);
                     }
                 }
-                // shots
+                // shots: straight flight, then a whipping rope that falls away under gravity
                 for (let i = shots.length - 1; i >= 0; i--) {
-                    const s = shots[i], a = now - s.t0;
-                    if (a > 620) { shots.splice(i, 1); continue; }
-                    const f = ease(Math.min(1, a / 140)), al = a < 260 ? 1 : 1 - (a - 260) / 360;
-                    silk(s.x0, s.y0, s.x0 + (s.x1 - s.x0) * f, s.y0 + (s.y1 - s.y0) * f, 10 * (1 - f), 0, 1.5, al);
+                    const s = shots[i], a = Math.max(0, now - s.t0);
+                    if (a > 1000) { shots.splice(i, 1); continue; }
+                    if (a < 140) {
+                        const f = ease(a / 140);
+                        silk(s.x0, s.y0, s.x0 + (s.x1 - s.x0) * f, s.y0 + (s.y1 - s.y0) * f, 10 * (1 - f), 0, 1.5, 1);
+                        continue;
+                    }
+                    if (!s.rope) {
+                        const dx = s.x1 - s.x0, dy = s.y1 - s.y0, l = Math.hypot(dx, dy), px = -dy / l, py = dx / l;
+                        s.rope = ropeMk(s.x0, s.y0, s.x1, s.y1, 18, l * 1.04);
+                        s.rope.p.forEach((q, k) => { const w = Math.sin(Math.PI * k / 17) * 16; q.px = q.x - px * w; q.py = q.y - py * w; });
+                        s.hit = true; impact(s);
+                    }
+                    ropeStep(s.rope, dt, now, { x: s.x1, y: s.y1 }, a < 230 ? { x: s.x0, y: s.y0 } : null);
+                    silkPath(s.rope.p, 1.5, a < 350 ? 1 : Math.max(0, 1 - (a - 350) / 650), 0);
+                }
+                // shock rings
+                for (let i = rings.length - 1; i >= 0; i--) {
+                    const r = rings[i], a = Math.max(0, (now - r.t0) / 380);
+                    if (a >= 1) { rings.splice(i, 1); continue; }
+                    const R = ease(a) * 90;
+                    ctx.strokeStyle = 'rgba(255,255,255,' + (0.6 * (1 - a)).toFixed(2) + ')'; ctx.lineWidth = 2 * (1 - a) + 0.5;
+                    ctx.beginPath(); ctx.arc(r.x, r.y, R, 0, 6.2832); ctx.stroke();
+                    ctx.strokeStyle = 'rgba(255,40,80,' + (0.45 * (1 - a)).toFixed(2) + ')'; ctx.lineWidth = 1;
+                    ctx.beginPath(); ctx.arc(r.x, r.y, R * 0.7, 0, 6.2832); ctx.stroke();
                 }
                 // splats
                 for (let i = splats.length - 1; i >= 0; i--) {
@@ -1479,44 +1592,48 @@
                     const al = s.hold ? 1 : Math.max(0, 1 - Math.max(0, a - s.life * 0.55) / (s.life * 0.45));
                     web(s.x, s.y, grow, al, s.seed, s.scale);
                 }
-                // tether
+                // tether: rope between the anchor and the grabbed point
                 if (tether) {
                     const t = tether;
                     let gx = t.px, gy = t.py;
                     if (t.spring) { gx = t.ax + t.spring.x; gy = t.ay + t.spring.y; }
                     if (t.phase === 'held') {
                         t.gx = gx; t.gy = gy;
-                        const st = Math.hypot(gx - t.ax, gy - t.ay);
-                        if (t.moved) {
-                            const wob = Math.sin(now / 35) * Math.min(3, st / 60);
-                            silk(t.ax, t.ay, gx, gy, 14 * Math.exp(-st / 140), wob, Math.max(0.8, 1.9 - st / 260), 1);
+                        if (t.moved && t.rope) {
+                            const st = Math.hypot(gx - t.ax, gy - t.ay);
+                            ropeStep(t.rope, dt, now, { x: t.ax, y: t.ay }, { x: gx, y: gy });
+                            const taut = Math.max(0, (st - LR * 0.85) / (LR * 0.4));
+                            silkPath(t.rope.p, Math.max(0.8, 2.0 - Math.max(0, st - LR) / 170), 1, Math.min(1, taut) * Math.sin(now / 22) * 2.2);
                             if (t.item) {
                                 const r = t.item.getBoundingClientRect();
-                                const cs = [[r.left, r.top], [r.right, r.top], [r.left, r.bottom], [r.right, r.bottom]].sort((a, b) => Math.hypot(a[0] - t.ax, a[1] - t.ay) - Math.hypot(b[0] - t.ax, b[1] - t.ay)).slice(0, 2);
-                                cs.forEach((c2) => silk(t.ax, t.ay, c2[0], c2[1], 8, Math.sin(now / 40 + c2[0]) * 1.5, 0.9, 0.7));
+                                [[r.left, r.top], [r.right, r.top], [r.left, r.bottom], [r.right, r.bottom]].sort((a, b) => Math.hypot(a[0] - t.ax, a[1] - t.ay) - Math.hypot(b[0] - t.ax, b[1] - t.ay)).slice(0, 2)
+                                    .forEach((c2) => silk(t.ax, t.ay, c2[0], c2[1], 8, Math.sin(now / 40 + c2[0]) * 1.2 * Math.min(1, taut + 0.2), 0.9, 0.7));
                             }
-                            if (Math.random() < 0.5) parts.push({ x: gx, y: gy, vx: (Math.random() - 0.5) * 120, vy: (Math.random() - 0.5) * 120, life: 0.35, t: 0 });
+                            if (Math.random() < 0.45) parts.push({ x: gx, y: gy, vx: (Math.random() - 0.5) * 140, vy: (Math.random() - 0.5) * 100, life: 0.5, t: 0, g: true });
                             web(gx, gy, 0.45, 0.9, t.splat.seed + 7, 0.6);
                         }
                     } else {
-                        const a = (now - t.snapT0) / 420;
-                        if (a >= 1) { tether = null; }
+                        const a = Math.max(0, (now - t.snapT0) / 420);
+                        if (a >= 1) tether = null;
                         else {
                             const f = a * a, ex = t.sx + (t.ax - t.sx) * f, ey = t.sy + (t.ay - t.sy) * f;
-                            silk(t.ax, t.ay, ex, ey, 0, Math.sin(a * 42) * 26 * (1 - a), Math.max(0.8, 1.6 * (1 - a * 0.5)), 1 - a * 0.4);
+                            if (t.rope) { ropeStep(t.rope, dt, now, { x: t.ax, y: t.ay }, { x: ex, y: ey }); silkPath(t.rope.p, Math.max(0.8, 1.6 * (1 - a * 0.4)), a < 0.7 ? 1 : 1 - (a - 0.7) / 0.3, 0); }
                         }
                     }
                 }
-                // particles
+                // particles: gravity, wind, drag
                 for (let i = parts.length - 1; i >= 0; i--) {
                     const p = parts[i]; p.t += dt;
                     if (p.t > p.life) { parts.splice(i, 1); continue; }
-                    p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.94; p.vy *= 0.94;
+                    if (p.g) p.vy += PH.g * 0.8 * dt;
+                    p.vx += wnd * 0.4 * dt;
+                    const dr = Math.exp(-1.5 * dt); p.vx *= dr; p.vy *= dr;
+                    const ox = p.x, oy = p.y; p.x += p.vx * dt; p.y += p.vy * dt;
                     const al = 1 - p.t / p.life;
-                    ctx.strokeStyle = 'rgba(255,255,255,' + al.toFixed(2) + ')'; ctx.lineWidth = 1;
-                    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 0.06, p.y - p.vy * 0.06); ctx.stroke();
+                    ctx.strokeStyle = 'rgba(255,255,255,' + al.toFixed(2) + ')'; ctx.lineWidth = 1.1;
+                    ctx.beginPath(); ctx.moveTo(ox - p.vx * 0.012, oy - p.vy * 0.012); ctx.lineTo(p.x, p.y); ctx.stroke();
                 }
-                if (shots.length || splats.length || parts.length || springs.length || tether) requestAnimationFrame(tick);
+                if (shots.length || splats.length || parts.length || springs.length || tether || rings.length) requestAnimationFrame(tick);
                 else { running = false; ctx.clearRect(0, 0, W, H); }
             };
         })();
