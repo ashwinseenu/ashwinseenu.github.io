@@ -408,16 +408,6 @@
         @keyframes pspark { 0% { transform: translate(var(--x), var(--y)) scale(1); opacity: 1; } 100% { transform: translate(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy))) scale(0.2); opacity: 0; } }
         @media (prefers-reduced-motion: reduce) { .portal { display: none; } }
 
-        /* --- MINI SPIDERS --- */
-        .has-spiders { position: relative; }
-        .spider { position: absolute; left: 0; top: 0; width: var(--sz, 18px); height: var(--sz, 18px); pointer-events: none; z-index: 3; will-change: transform; filter: drop-shadow(0 0 3px rgba(255,0,51,0.7)); }
-        .spider svg { width: 100%; height: 100%; overflow: visible; }
-        .spider .lg { transform-origin: 12px 12px; }
-        .spider.walking .la { animation: legWalk 0.16s ease-in-out infinite alternate; }
-        .spider.walking .lb { animation: legWalk 0.16s ease-in-out infinite alternate-reverse; }
-        @keyframes legWalk { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
-        @media (prefers-reduced-motion: reduce) { .spider { display: none; } }
-
         /* --- 3D EXTRUDED NAME --- */
         .name-stage { position: relative; width: 100%; max-width: 1000px; height: calc(var(--ch, 90px) + 190px); margin: 0 auto 0.5rem; perspective: 1100px; }
         .name-card { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
@@ -438,6 +428,13 @@
         body.webbing, body.webbing * { user-select: none !important; -webkit-user-select: none !important; cursor: grabbing !important; }
         #webfx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10000; }
         @media (prefers-reduced-motion: reduce) { #webfx { display: none; } }
+
+        /* --- ROAMING RARE SPIDERS --- */
+        #roam { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9000; }
+        #spTag { position: fixed; z-index: 10001; pointer-events: none; padding: 6px 10px; border-radius: 10px; background: rgba(10,10,12,0.92); border: 1px solid var(--tag, #fff); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; line-height: 1.45; box-shadow: 0 0 16px var(--tag, #fff); opacity: 0; transition: opacity 0.15s; white-space: nowrap; }
+        #spTag b { display: block; font-size: 0.78rem; }
+        #spTag i { font-style: italic; color: #aaa; }
+        @media (prefers-reduced-motion: reduce) { #roam, #spTag { display: none; } }
     </style>
 </head>
 <body>
@@ -1011,71 +1008,6 @@
             }, { passive: true });
         })();
 
-        // Mini spiders crawling over the name and section titles
-        (() => {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            const svg = '<svg viewBox="0 0 24 24" aria-hidden="true">'
-                + '<g class="lg la" stroke="#ff3355" stroke-width="1.1" fill="none" stroke-linecap="round"><path d="M12 11 L5 6 L2 8"/><path d="M12 13 L4 14 L2 18"/><path d="M12 11 L19 6 L22 8"/><path d="M12 13 L20 14 L22 18"/></g>'
-                + '<g class="lg lb" stroke="#ff3355" stroke-width="1.1" fill="none" stroke-linecap="round"><path d="M12 12 L5 10 L2 12"/><path d="M12 14 L6 20 L4 23"/><path d="M12 12 L19 10 L22 12"/><path d="M12 14 L18 20 L20 23"/></g>'
-                + '<ellipse cx="12" cy="15" rx="4" ry="5" fill="#120405" stroke="#ff3355" stroke-width="0.8"/>'
-                + '<circle cx="12" cy="9" r="2.6" fill="#120405" stroke="#ff3355" stroke-width="0.8"/>'
-                + '<circle cx="11" cy="8.4" r="0.6" fill="#fff"/><circle cx="13" cy="8.4" r="0.6" fill="#fff"/></svg>';
-            const spiders = [];
-            const add = (host, count, size) => {
-                host.classList.add('has-spiders');
-                for (let i = 0; i < count; i++) {
-                    const el = document.createElement('span');
-                    el.className = 'spider';
-                    el.style.setProperty('--sz', size + 'px');
-                    el.innerHTML = svg;
-                    host.appendChild(el);
-                    spiders.push({ el, host, size, x: Math.random() * host.offsetWidth, y: Math.random() * host.offsetHeight, tx: 0, ty: 0, sp: 35 + Math.random() * 25, wait: Math.random() * 1.5, ang: 0, flee: 0 });
-                }
-            };
-            document.querySelectorAll('.section-title').forEach((t) => add(t, 2, 17));
-            const mouse = { x: -999, y: -999 };
-            window.addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-            const pick = (s) => {
-                const w = s.host.offsetWidth, hh = s.host.offsetHeight;
-                s.tx = Math.random() * w; s.ty = Math.random() * hh * 0.9;
-            };
-            spiders.forEach(pick);
-            let prev = performance.now();
-            const loop = (now) => {
-                const dt = Math.min((now - prev) / 1000, 0.05); prev = now;
-                spiders.forEach((s) => {
-                    const r = s.host.getBoundingClientRect();
-                    if (r.bottom < -50 || r.top > innerHeight + 50) return;
-                    const cx = r.left + s.x, cy = r.top + s.y;
-                    const md = Math.hypot(cx - mouse.x, cy - mouse.y);
-                    if (md < 60 && s.flee <= 0) {
-                        s.flee = 0.8;
-                        const a = Math.atan2(cy - mouse.y, cx - mouse.x);
-                        s.tx = Math.max(0, Math.min(r.width, s.x + Math.cos(a) * 140));
-                        s.ty = Math.max(0, Math.min(r.height, s.y + Math.sin(a) * 60));
-                        s.wait = 0;
-                    }
-                    if (s.flee > 0) s.flee -= dt;
-                    let moving = false;
-                    if (s.wait > 0) { s.wait -= dt; }
-                    else {
-                        const dx = s.tx - s.x, dy = s.ty - s.y, d = Math.hypot(dx, dy);
-                        if (d < 3) { s.wait = 0.4 + Math.random() * 1.8; pick(s); }
-                        else {
-                            const v = (s.flee > 0 ? 220 : s.sp) * dt;
-                            s.x += dx / d * Math.min(v, d); s.y += dy / d * Math.min(v, d);
-                            s.ang = Math.atan2(dy, dx) + Math.PI / 2;
-                            moving = true;
-                        }
-                    }
-                    s.el.classList.toggle('walking', moving);
-                    s.el.style.transform = 'translate(' + (s.x - s.size / 2).toFixed(1) + 'px,' + (s.y - s.size / 2).toFixed(1) + 'px) rotate(' + s.ang.toFixed(2) + 'rad)';
-                });
-                requestAnimationFrame(loop);
-            };
-            requestAnimationFrame(loop);
-        })();
-
         // 3D extruded name; mini spiders crawl over the letter faces and down their side walls
         (() => {
             const stage = document.getElementById('nameStage'), card = document.getElementById('nameCard'), cv = document.getElementById('nameSpiders');
@@ -1435,28 +1367,75 @@
                 const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy) || 1, off = sag + wob;
                 silkPath([{ x: x0, y: y0 }, { x: mx - dy / l * off, y: my + dx / l * off }, { x: x1, y: y1 }], width, alpha, 0);
             };
-            const web = (x, y, grow, alpha, seed, scale) => {
-                const r = rng(seed), N = 9, R = 34 * scale * grow, pts = [];
-                ctx.strokeStyle = 'rgba(255,255,255,' + (0.9 * alpha) + ')'; ctx.lineWidth = 1.1;
-                ctx.shadowColor = 'rgba(255,70,100,0.8)'; ctx.shadowBlur = 5;
-                for (let i = 0; i < N; i++) {
-                    const a = i / N * 6.2832 + (r() - 0.5) * 0.35, L = R * (0.82 + r() * 0.3);
-                    pts.push([a, L]);
-                    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); ctx.stroke();
-                }
-                ctx.lineWidth = 0.8; ctx.strokeStyle = 'rgba(255,255,255,' + (0.75 * alpha) + ')';
-                [0.32, 0.58, 0.85].forEach((f) => {
-                    ctx.beginPath();
-                    for (let i = 0; i <= N; i++) {
-                        const p = pts[i % N], q = pts[(i + 1) % N];
-                        const x1 = x + Math.cos(p[0]) * p[1] * f, y1 = y + Math.sin(p[0]) * p[1] * f;
-                        const x2 = x + Math.cos(q[0]) * q[1] * f, y2 = y + Math.sin(q[0]) * q[1] * f;
-                        if (i === 0) ctx.moveTo(x1, y1);
-                        ctx.quadraticCurveTo((x1 + x2) / 2 * 0.9 + x * 0.1, (y1 + y2) / 2 * 0.9 + y * 0.1, x2, y2);
+            // ---- every web is generated fresh: random family, spoke count, rings, sag, gaps, dew beads, rotation, stretch
+            const rr = (a, b) => a + Math.random() * (b - a);
+            const buildWeb = () => {
+                const R = rr(24, 58), types = ['orb', 'orb', 'spiral', 'cobweb', 'funnel', 'starburst', 'snowflake', 'tatter'];
+                const type = types[Math.floor(Math.random() * types.length)];
+                const cmds = [], beads = [];
+                const w = { type, R, rot: Math.random() * 6.2832, asp: rr(0.78, 1.25), lw: rr(0.8, 1.5), cmds, beads };
+                const P = (a, r) => [Math.cos(a) * r, Math.sin(a) * r];
+                const stroke = (c, wd, al) => cmds.push({ c, w: wd, a: al });
+                const spokes = (N, jit, lo, hi, hub) => {
+                    const sp = [];
+                    for (let i = 0; i < N; i++) { const ang = (i + (Math.random() - 0.5) * jit) / N * 6.2832, L = R * rr(lo, hi); sp.push([ang, L]); const p0 = P(ang, hub), p1 = P(ang, L); stroke([['M', p0[0], p0[1]], ['L', p1[0], p1[1]]], w.lw, 0.95); }
+                    return sp;
+                };
+                const ring = (sp, f, sag, drop) => {
+                    const N = sp.length;
+                    for (let i = 0; i < N; i++) {
+                        if (Math.random() < drop) continue;
+                        const p = sp[i], q = sp[(i + 1) % N], A = P(p[0], p[1] * f), B = P(q[0], q[1] * f);
+                        stroke([['M', A[0], A[1]], ['Q', (A[0] + B[0]) / 2 * (1 - sag), (A[1] + B[1]) / 2 * (1 - sag), B[0], B[1]]], w.lw * 0.75, 0.8);
                     }
+                };
+                const dew = (sp, n) => { for (let i = 0; i < n; i++) { const p = sp[Math.floor(Math.random() * sp.length)], f = rr(0.25, 0.95), q = P(p[0], p[1] * f); beads.push([q[0], q[1], rr(0.9, 1.8)]); } };
+                if (type === 'orb' || type === 'funnel' || type === 'tatter') {
+                    const N = 6 + Math.floor(Math.random() * 9), sp = spokes(N, 0.6, type === 'tatter' ? 0.35 : 0.75, 1.15, 1.5);
+                    const K = 2 + Math.floor(Math.random() * 5), fr = [];
+                    for (let i = 0; i < K; i++) fr.push(rr(0.18, 0.92));
+                    fr.sort().forEach((f) => ring(sp, f, rr(0.04, 0.24), type === 'tatter' ? 0.45 : rr(0, 0.22)));
+                    if (type === 'funnel') { w.asp = rr(0.45, 0.7); const a0 = rr(0, 6.28), p1 = P(a0, R * 0.55); stroke([['M', 0, 0], ['L', p1[0], p1[1]]], w.lw * 2.3, 0.85); }
+                    if (type === 'tatter') for (let i = 0; i < 3; i++) { const a0 = rr(0, 6.28), p0 = P(a0, R * rr(0.6, 1)); stroke([['M', p0[0], p0[1]], ['Q', p0[0] + rr(-6, 6), p0[1] + R * 0.3, p0[0] + rr(-12, 12), p0[1] + R * rr(0.4, 0.8)]], w.lw * 0.7, 0.7); }
+                    if (Math.random() < 0.6) dew(sp, 3 + Math.floor(Math.random() * 7));
+                } else if (type === 'spiral') {
+                    const N = 7 + Math.floor(Math.random() * 6), sp = spokes(N, 0.5, 0.8, 1.1, 1.2), T = rr(3, 6.5), pts = [];
+                    for (let t = 0; t <= 1; t += 0.012) {
+                        const ang = t * T * 6.2832, k = ((ang / 6.2832) % N) ; const f = 0.1 + t * 0.85, idx = Math.floor(((ang % 6.2832) / 6.2832) * N), L = sp[idx % N][1] / R;
+                        const q = P(ang, R * f * L); pts.push(t === 0 ? ['M', q[0], q[1]] : ['L', q[0], q[1]]);
+                    }
+                    stroke(pts, w.lw * 0.7, 0.85); if (Math.random() < 0.5) dew(sp, 5);
+                } else if (type === 'cobweb') {
+                    spokes(3 + Math.floor(Math.random() * 3), 1, 0.7, 1.15, 0);
+                    const M = 16 + Math.floor(Math.random() * 16);
+                    for (let i = 0; i < M; i++) { const A = P(rr(0, 6.28), R * rr(0.2, 1)), B = P(rr(0, 6.28), R * rr(0.2, 1)); stroke([['M', A[0], A[1]], ['Q', (A[0] + B[0]) / 2 + rr(-8, 8), (A[1] + B[1]) / 2 + rr(-8, 8), B[0], B[1]]], w.lw * rr(0.4, 0.9), rr(0.5, 0.9)); }
+                } else if (type === 'starburst') {
+                    const N = 4 + Math.floor(Math.random() * 4), sp = spokes(N, 0.4, 1, 1.5, 1);
+                    [0.25, 0.45, 0.65, 0.85].forEach((f) => { if (Math.random() < 0.8) for (let i = 0; i < N; i++) { const A = P(sp[i][0], sp[i][1] * f), B = P(sp[(i + 1) % N][0], sp[(i + 1) % N][1] * f); stroke([['M', A[0], A[1]], ['L', B[0], B[1]]], w.lw * 0.6, 0.75); } });
+                    dew(sp, 4);
+                } else { // snowflake
+                    const sp = spokes(6, 0, 0.9, 1, 2);
+                    [0.3, 0.5, 0.7, 0.88].forEach((f) => {
+                        const tw = R * rr(0.1, 0.22) * (1.1 - f * 0.4);
+                        sp.forEach((p) => { const c = P(p[0], p[1] * f); [-0.6, 0.6].forEach((da) => { const e = P(p[0] + da, p[1] * f + tw); stroke([['M', c[0], c[1]], ['L', e[0] + (c[0] - P(p[0], p[1] * f)[0]), e[1] + (c[1] - P(p[0], p[1] * f)[1])]], w.lw * 0.6, 0.8); }); });
+                    });
+                    ring(sp, rr(0.2, 0.4), 0, 0);
+                }
+                return w;
+            };
+            const web = (x, y, wb, grow, alpha) => {
+                ctx.save(); ctx.translate(x, y); ctx.rotate(wb.rot); ctx.scale(grow, grow * wb.asp);
+                const ls = 1 / Math.max(0.3, grow);
+                ctx.lineCap = 'round'; ctx.shadowColor = 'rgba(255,70,100,0.8)'; ctx.shadowBlur = 5;
+                wb.cmds.forEach((c) => {
+                    ctx.strokeStyle = 'rgba(255,255,255,' + (c.a * alpha).toFixed(2) + ')'; ctx.lineWidth = c.w * ls;
+                    ctx.beginPath();
+                    c.c.forEach((k) => { if (k[0] === 'M') ctx.moveTo(k[1], k[2]); else if (k[0] === 'L') ctx.lineTo(k[1], k[2]); else ctx.quadraticCurveTo(k[1], k[2], k[3], k[4]); });
                     ctx.stroke();
                 });
-                ctx.shadowBlur = 0;
+                ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(255,255,255,' + (0.85 * alpha).toFixed(2) + ')';
+                wb.beads.forEach((b) => { ctx.beginPath(); ctx.arc(b[0], b[1], b[2] * ls, 0, 6.2832); ctx.fill(); });
+                ctx.restore();
             };
 
             const wake = () => { if (!running) { running = true; prev = performance.now(); requestAnimationFrame(tick); } };
@@ -1476,6 +1455,7 @@
             };
             const impact = (s) => {
                 rings.push({ x: s.x1, y: s.y1, t0: performance.now() });
+                window.dispatchEvent(new CustomEvent('webimpact', { detail: { x: s.x1, y: s.y1, r: s.web.R } }));
                 const dx = s.x1 - s.x0, dy = s.y1 - s.y0, l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l;
                 debris(s.x1, s.y1, 16, 260, -ux, -uy);
                 const sgn = Math.random() < 0.5 ? -1 : 1;
@@ -1484,11 +1464,12 @@
                 wake();
             };
             const shoot = (x, y, hold, target) => {
-                side = -side;
                 const item = target.closest(DRAG) || target.closest('.section-title');
                 const section = target.closest('section');
-                shots.push({ x0: innerWidth / 2 + side * Math.min(220, innerWidth * 0.3), y0: innerHeight + 12, x1: x, y1: y, t0: performance.now(), rope: null, hit: false, item, section });
-                const splat = { x, y, t0: performance.now() + 120, life: 1000, seed: Math.floor(Math.random() * 1e6), hold, scale: 1 };
+                const o = [[innerWidth / 2 + rr(-240, 240), innerHeight + 12], [innerWidth * rr(0.05, 0.25), innerHeight + 12], [innerWidth * rr(0.75, 0.95), innerHeight + 12], [-12, innerHeight * rr(0.6, 0.95)], [innerWidth + 12, innerHeight * rr(0.6, 0.95)]][Math.floor(Math.random() * 5)];
+                const wb = buildWeb();
+                shots.push({ x0: o[0], y0: o[1], x1: x, y1: y, t0: performance.now(), fly: rr(110, 190), arc: rr(-26, 26), lw: rr(1.1, 2), dbl: Math.random() < 0.35, rope: null, hit: false, item, section, web: wb });
+                const splat = { x, y, t0: performance.now() + 120, life: rr(800, 1300), web: wb, hold };
                 splats.push(splat); wake();
                 return splat;
             };
@@ -1509,7 +1490,7 @@
                     document.body.classList.add('webbing');
                     const sel = getSelection && getSelection(); if (sel && sel.removeAllRanges) sel.removeAllRanges();
                     if (tether.item) tether.spring = drag(tether.item);
-                    tether.rope = ropeMk(tether.ax, tether.ay, tether.px, tether.py, 22, LR);
+                    tether.rope = ropeMk(tether.ax, tether.ay, tether.px, tether.py, 22, LR); tether.mini = buildWeb();
                     wake();
                 }
             }, { passive: true });
@@ -1559,9 +1540,10 @@
                 for (let i = shots.length - 1; i >= 0; i--) {
                     const s = shots[i], a = Math.max(0, now - s.t0);
                     if (a > 1000) { shots.splice(i, 1); continue; }
-                    if (a < 140) {
-                        const f = ease(a / 140);
-                        silk(s.x0, s.y0, s.x0 + (s.x1 - s.x0) * f, s.y0 + (s.y1 - s.y0) * f, 10 * (1 - f), 0, 1.5, 1);
+                    if (a < s.fly) {
+                        const f = ease(a / s.fly), ex = s.x0 + (s.x1 - s.x0) * f, ey = s.y0 + (s.y1 - s.y0) * f;
+                        silk(s.x0, s.y0, ex, ey, s.arc * (1 - f), 0, s.lw, 1);
+                        if (s.dbl) silk(s.x0 + 3, s.y0, ex + 2, ey, s.arc * (1 - f) * 0.7, 0, s.lw * 0.6, 0.8);
                         continue;
                     }
                     if (!s.rope) {
@@ -1570,8 +1552,8 @@
                         s.rope.p.forEach((q, k) => { const w = Math.sin(Math.PI * k / 17) * 16; q.px = q.x - px * w; q.py = q.y - py * w; });
                         s.hit = true; impact(s);
                     }
-                    ropeStep(s.rope, dt, now, { x: s.x1, y: s.y1 }, a < 230 ? { x: s.x0, y: s.y0 } : null);
-                    silkPath(s.rope.p, 1.5, a < 350 ? 1 : Math.max(0, 1 - (a - 350) / 650), 0);
+                    ropeStep(s.rope, dt, now, { x: s.x1, y: s.y1 }, a < s.fly + 90 ? { x: s.x0, y: s.y0 } : null);
+                    silkPath(s.rope.p, s.lw, a < 350 ? 1 : Math.max(0, 1 - (a - 350) / 650), 0);
                 }
                 // shock rings
                 for (let i = rings.length - 1; i >= 0; i--) {
@@ -1588,9 +1570,9 @@
                     const s = splats[i], a = now - s.t0;
                     if (a < 0) continue;
                     if (!s.hold && a > s.life) { splats.splice(i, 1); continue; }
-                    const g = Math.min(1, a / 130), grow = ease(g) * (1 + 0.15 * Math.sin(g * 3.14159));
+                    const g = Math.min(1, a / 130), grow = (ease(g) * (1 + 0.15 * Math.sin(g * 3.14159)));
                     const al = s.hold ? 1 : Math.max(0, 1 - Math.max(0, a - s.life * 0.55) / (s.life * 0.45));
-                    web(s.x, s.y, grow, al, s.seed, s.scale);
+                    web(s.x, s.y, s.web, grow, al);
                 }
                 // tether: rope between the anchor and the grabbed point
                 if (tether) {
@@ -1610,7 +1592,7 @@
                                     .forEach((c2) => silk(t.ax, t.ay, c2[0], c2[1], 8, Math.sin(now / 40 + c2[0]) * 1.2 * Math.min(1, taut + 0.2), 0.9, 0.7));
                             }
                             if (Math.random() < 0.45) parts.push({ x: gx, y: gy, vx: (Math.random() - 0.5) * 140, vy: (Math.random() - 0.5) * 100, life: 0.5, t: 0, g: true });
-                            web(gx, gy, 0.45, 0.9, t.splat.seed + 7, 0.6);
+                            web(gx, gy, t.mini, 0.4, 0.9);
                         }
                     } else {
                         const a = Math.max(0, (now - t.snapT0) / 420);
@@ -1636,6 +1618,411 @@
                 if (shots.length || splats.length || parts.length || springs.length || tether || rings.length) requestAnimationFrame(tick);
                 else { running = false; ctx.clearRect(0, 0, W, H); }
             };
+        })();
+
+        // 50 rare / powerful / special spider species roaming the whole page with physics
+        (() => {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const PH = window.PHYS || { g: 1500, wind: () => 0 };
+            const G = PH.g * 0.9, PI2 = Math.PI * 2, SCALE = 0.75;
+            const cv = document.createElement('canvas'); cv.id = 'roam'; document.body.appendChild(cv);
+            const ctx = cv.getContext('2d');
+            const tag = document.createElement('div'); tag.id = 'spTag'; document.body.appendChild(tag);
+            let VW = 0, VH = 0, dpr = 1;
+            const fit = () => { VW = innerWidth; VH = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = VW * dpr; cv.height = VH * dpr; };
+            fit(); addEventListener('resize', () => { fit(); refresh(); });
+            const RAR = { L: ['Legendary', '#ffd24a'], E: ['Epic', '#c77dff'], R: ['Rare', '#5ac8ff'] };
+            // name, latin, rarity, size, body, abdomen, legs, accent, pattern, flags(J jump W weave H hairy S spines I iridescent X sideways F fast D dance), speed, power, legLen, abdomen scale
+            const S = (n, l, r, sz, b, a, lg, ac, pt, fl, sp, pw, ll = 2, ak = 1) => ({ n, l, r, sz, b, a, lg, ac, pt, fl, sp, pw, ll, ak });
+            const SP = [
+                S('Goliath Birdeater', 'Theraphosa blondi', 'L', 34, '#4a3021', '#5a3a26', '#3f2819', '#c98b5a', 'plain', 'H', 0.55, 10, 1.6, 1.15),
+                S('Sydney Funnel-web', 'Atrax robustus', 'L', 22, '#10151f', '#0b0f18', '#121824', '#5aa0ff', 'gloss', 'F', 1.2, 9, 1.8),
+                S('Brazilian Wandering Spider', 'Phoneutria fera', 'L', 24, '#5b4630', '#6b5238', '#4a3826', '#d9b46a', 'bands', 'F', 1.5, 10, 2.4),
+                S('Black Widow', 'Latrodectus mactans', 'E', 16, '#0a0a0d', '#07070a', '#0d0d12', '#ff1a2e', 'hourglass', 'W', 0.9, 7, 2.1, 1.25),
+                S('Brown Recluse', 'Loxosceles reclusa', 'E', 14, '#a98b62', '#b49a70', '#9a7f58', '#4a3520', 'violin', '', 1.0, 6, 2.3),
+                S('Peacock Spider', 'Maratus volans', 'L', 11, '#2a2a35', '#1f4fd8', '#3a3a48', '#ff5a1f', 'fan', 'JD', 1.0, 4, 1.5, 0.95),
+                S('Redback', 'Latrodectus hasselti', 'E', 15, '#0a0a0a', '#0a0a0a', '#111111', '#ff2a1a', 'stripe', 'W', 0.9, 7, 2.1, 1.25),
+                S('Hercules Baboon', 'Hysterocrates hercules', 'E', 28, '#3b2a1f', '#4a3526', '#33241a', '#a07a52', 'plain', 'H', 0.7, 8, 1.7, 1.1),
+                S('Cobalt Blue Tarantula', 'Cyriopagopus lividus', 'L', 26, '#243a7a', '#23438f', '#2f6bd6', '#7fb6ff', 'plain', 'HI', 0.8, 8, 1.8, 1.05),
+                S('Gooty Sapphire Ornamental', 'Poecilotheria metallica', 'L', 26, '#3a5ea8', '#6c8fd0', '#4d78c9', '#e8f0ff', 'chevron', 'HI', 1.0, 8, 2.5),
+                S('Mexican Redknee', 'Brachypelma hamorii', 'E', 28, '#0d0d0f', '#1a1a1c', '#121214', '#ff5a1a', 'knees', 'H', 0.6, 7, 1.8, 1.1),
+                S('Greenbottle Blue', 'Chromatopelma cyaneoventris', 'E', 24, '#3fa86a', '#d23b2a', '#2d6fe0', '#9bff5f', 'plain', 'HI', 0.8, 6, 1.8, 1.1),
+                S('Giant Huntsman', 'Heteropoda maxima', 'L', 26, '#a88d66', '#b59a70', '#98805a', '#e8d5aa', 'bands', 'F', 1.6, 8, 3.0, 0.85),
+                S('Golden Silk Orb-weaver', 'Nephila clavipes', 'E', 20, '#7a5a20', '#e3b022', '#4a3a18', '#ffe27a', 'spots', 'W', 0.6, 6, 2.4, 1.4),
+                S("Darwin's Bark Spider", 'Caerostris darwini', 'L', 18, '#5a5048', '#6f6459', '#4d453e', '#c4b8a8', 'bumps', 'W', 0.7, 9, 2.0, 1.35),
+                S('Regal Jumper', 'Phidippus regius', 'R', 12, '#0c0c10', '#0e0e14', '#18181f', '#39ff88', 'dotsWhite', 'J', 1.3, 4, 1.4, 0.9),
+                S('Zebra Jumper', 'Salticus scenicus', 'R', 9, '#1a1a1a', '#2a2a2a', '#222222', '#f0f0f0', 'stripes', 'J', 1.4, 3, 1.4, 0.9),
+                S('Spiny Orb-weaver', 'Gasteracantha cancriformis', 'E', 14, '#1a1a1a', '#f2f2f2', '#222222', '#ff2a2a', 'spine', 'WS', 0.7, 6, 1.7, 1.3),
+                S('Bolas Spider', 'Mastophora hutchinsoni', 'E', 14, '#d8c9a8', '#e8dcc0', '#c9b890', '#ffffff', 'plain', 'W', 0.6, 5, 1.9, 1.3),
+                S('Ogre-faced Net-casting', 'Deinopis spinosa', 'E', 16, '#6b5c48', '#5c4e3c', '#54483a', '#ffffff', 'eyesBig', '', 0.9, 6, 2.5, 0.6),
+                S('Hellfire Trapdoor', 'Cyclocosmia ricketti', 'L', 20, '#4a2f1c', '#3a2416', '#3a2a1e', '#c86a2a', 'disc', '', 0.5, 9, 1.4),
+                S('Carolina Wolf Spider', 'Hogna carolinensis', 'R', 18, '#6a5a48', '#5a4c3c', '#5a4c3c', '#c8b496', 'stripeLong', 'F', 1.7, 5, 2.1),
+                S('Fishing Spider', 'Dolomedes triton', 'R', 20, '#5c5044', '#6a5c4e', '#4e4438', '#f0e8d8', 'sideStripe', '', 1.3, 5, 2.3),
+                S('Goldenrod Crab Spider', 'Misumena vatia', 'R', 11, '#f2e06a', '#f8f1a8', '#e9d24a', '#ffffff', 'plain', 'X', 0.9, 3, 1.6, 1.15),
+                S('Mouse Spider', 'Missulena bradleyi', 'R', 18, '#0a0a0e', '#0a0a0e', '#121218', '#d42a2a', 'headRed', '', 0.9, 7, 1.7),
+                S('Six-eyed Sand Spider', 'Hexophthalma hahni', 'L', 16, '#b69a6a', '#c8ad7c', '#a8905e', '#7a6238', 'mottle', '', 1.1, 10, 2.0),
+                S('Fringed Ornamental', 'Poecilotheria ornata', 'E', 24, '#9a8f88', '#b6a6a0', '#8a7f78', '#ffc0d0', 'chevron', 'H', 1.1, 7, 2.5),
+                S('Orange Baboon Tarantula', 'Pterinochilus murinus', 'E', 22, '#d8781e', '#e68a2c', '#c9661a', '#ffd0a0', 'plain', 'H', 1.2, 7, 1.8, 1.1),
+                S('Pinkfoot Goliath', 'Theraphosa apophysis', 'E', 30, '#3a2a22', '#4a382c', '#30221a', '#ff9ab8', 'plain', 'H', 0.6, 8, 1.7, 1.15),
+                S('Mexican Fireleg', 'Brachypelma boehmei', 'E', 26, '#1a1a1a', '#d8481a', '#e0661e', '#ffa04a', 'plain', 'H', 0.6, 6, 1.8, 1.1),
+                S('Salmon Pink Birdeater', 'Lasiodora parahybana', 'E', 30, '#6e4a3a', '#8e5f4a', '#ff9b86', '#ffc4b4', 'plain', 'H', 0.6, 8, 1.7, 1.15),
+                S('Chilean Rose', 'Grammostola rosea', 'R', 24, '#7a5a52', '#8a6a60', '#8a5a58', '#ffb0b0', 'plain', 'H', 0.5, 4, 1.7, 1.1),
+                S('Curly Hair Tarantula', 'Tliltocatl albopilosus', 'R', 24, '#3a2a1a', '#4a3a24', '#3a2a1a', '#f2d8a0', 'plain', 'H', 0.6, 4, 1.7, 1.1),
+                S('Tiger Rump', 'Davus fasciatus', 'R', 18, '#1a1a1a', '#e0c030', '#2a2a2a', '#ff7a1a', 'stripes', '', 0.9, 4, 1.8),
+                S('Arrow-shaped Micrathena', 'Micrathena sagittata', 'R', 12, '#1a1a1a', '#f0e070', '#222222', '#d02020', 'spine', 'WS', 0.7, 4, 1.6, 1.3),
+                S('Bird-dropping Spider', 'Phrynarachne decipiens', 'R', 14, '#efe9dc', '#fbf7ee', '#8a7a66', '#3a2f26', 'blotch', '', 0.4, 3, 1.5, 1.3),
+                S('Ant-mimic Jumper', 'Myrmarachne plataleoides', 'R', 9, '#1a1410', '#221a14', '#2a2018', '#c25a1a', 'plain', 'J', 1.6, 3, 1.5, 0.8),
+                S('Spitting Spider', 'Scytodes thoracica', 'R', 12, '#d8caa8', '#e4d8b8', '#c8b890', '#1a1a1a', 'dots', '', 0.9, 5, 2.4, 0.95),
+                S('Diving Bell Spider', 'Argyroneta aquatica', 'E', 12, '#a8b0b8', '#d0e4f0', '#8a9098', '#ffffff', 'bubble', '', 0.8, 5, 1.9, 1.2),
+                S('Mirror Spider', 'Thwaitesia argentiopunctata', 'E', 10, '#707070', '#c8d0d8', '#505058', '#ffffff', 'mirror', 'W', 0.6, 4, 1.7, 1.2),
+                S('Christmas Jewel Spider', 'Austracantha minax', 'R', 12, '#1a1a1a', '#f2d21a', '#222222', '#e01a1a', 'spine', 'WS', 0.7, 4, 1.6, 1.3),
+                S('Giant Lichen Huntsman', 'Pandercetes gracilis', 'E', 22, '#6a7a5a', '#7a8a6a', '#5a6a4a', '#c8d8b0', 'mottle', 'F', 1.3, 7, 2.6),
+                S('Martinique Pinktoe', 'Caribena versicolor', 'E', 22, '#2a2a1a', '#7a2a4a', '#1a6a5a', '#ff5ad8', 'plain', 'HI', 1.0, 5, 2.0, 1.1),
+                S('Venezuelan Suntiger', 'Psalmopoeus irminia', 'R', 20, '#3a2a14', '#d8781e', '#2a1a0a', '#ffb04a', 'stripes', 'H', 1.1, 5, 2.0),
+                S('Desert Blond Tarantula', 'Aphonopelma chalcodes', 'R', 24, '#d2b48a', '#e0c59c', '#c2a47a', '#fff0d0', 'plain', 'H', 0.6, 4, 1.7, 1.1),
+                S('Brazilian Whiteknee', 'Acanthoscurria geniculata', 'E', 26, '#1a1a1a', '#2a2a2a', '#1a1a1a', '#fafafa', 'knees', 'H', 0.7, 7, 1.8, 1.1),
+                S('King Baboon', 'Pelinobius muticus', 'E', 30, '#c8901a', '#d8a030', '#b8801a', '#ffe08a', 'plain', 'H', 0.6, 8, 1.7, 1.15),
+                S('Tasmanian Cave Spider', 'Hickmania troglodytes', 'R', 24, '#e8e0c8', '#f2ecd8', '#dcd2b4', '#fffaf0', 'plain', '', 0.7, 6, 3.0, 0.8),
+                S('Trinidad Chevron', 'Psalmopoeus cambridgei', 'R', 22, '#5a5a28', '#6a6a30', '#4a4a20', '#c8d860', 'chevron', 'H', 1.0, 4, 2.0),
+                S('Giant Forest Jumper', 'Hyllus giganteus', 'E', 14, '#141414', '#181818', '#1a1a1a', '#ff8a1a', 'dotsWhite', 'J', 1.3, 6, 1.5, 0.9)
+            ];
+            const rnd = (a, b) => a + Math.random() * (b - a);
+            const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+            const turn = (a, b, k) => { const d = ((b - a + Math.PI) % PI2 + PI2) % PI2 - Math.PI; return a + d * Math.min(1, k); };
+            const mulb = (seed) => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+            // ---- platforms = real page elements the spiders walk around and jump between
+            const plats = [], pmap = new Map();
+            const refresh = () => {
+                const sx = scrollX, sy = scrollY; plats.forEach((p) => { p.live = false; });
+                document.querySelectorAll('.glass-card, .section-title, .btn-glass, .name-stage, .typewriter').forEach((el) => {
+                    const r = el.getBoundingClientRect(); if (r.width < 70 || r.height < 16) return;
+                    let p = pmap.get(el); if (!p) { p = { el }; pmap.set(el, p); plats.push(p); }
+                    p.x = r.left + sx; p.y = r.top + sy; p.w = r.width; p.h = r.height; p.P = 2 * (p.w + p.h); p.live = true;
+                });
+                for (let i = plats.length - 1; i >= 0; i--) if (!plats[i].live) { pmap.delete(plats[i].el); plats.splice(i, 1); }
+            };
+            refresh(); setInterval(refresh, 600);
+            const perimPt = (p, s) => {
+                s = ((s % p.P) + p.P) % p.P; const { x, y, w, h } = p;
+                if (s < w) return [x + s, y, 0, -1, 1, 0];
+                s -= w; if (s < h) return [x + w, y + s, 1, 0, 0, 1];
+                s -= h; if (s < w) return [x + w - s, y + h, 0, 1, -1, 0];
+                s -= w; return [x, y + h - s, -1, 0, 0, -1];
+            };
+            const perimNear = (p, px, py) => {
+                const dl = px - p.x, dr = p.x + p.w - px, dt = py - p.y, db = p.y + p.h - py;
+                if (dl >= 0 && dr >= 0 && dt >= 0 && db >= 0) {
+                    const m = Math.min(dl, dr, dt, db);
+                    if (m === dt) return dl; if (m === dr) return p.w + dt; if (m === db) return p.w + p.h + dr; return 2 * p.w + p.h + db;
+                }
+                const ox = px < p.x ? p.x - px : px > p.x + p.w ? px - p.x - p.w : 0, oy = py < p.y ? p.y - py : py > p.y + p.h ? py - p.y - p.h : 0;
+                if (oy >= ox) return py < p.y ? clamp(dl, 0, p.w) : p.w + p.h + clamp(dr, 0, p.w);
+                return px > p.x + p.w ? p.w + clamp(dt, 0, p.h) : 2 * p.w + p.h + clamp(db, 0, p.h);
+            };
+
+            // ---- the 50 spiders
+            const docW = () => Math.max(innerWidth, document.documentElement.scrollWidth), docH = () => Math.max(innerHeight, document.documentElement.scrollHeight);
+            const spiders = SP.map((sp, i) => {
+                const k = rnd(0.88, 1.12), U = sp.sz * SCALE * k, rand = mulb(i * 9973 + 17);
+                const s = { sp, id: i, k, U, rand, x: rnd(20, docW() - 20), y: rnd(20, docH() - 20), ang: rnd(0, PI2), vx: 0, vy: 0, mode: 'wander', t: 0, spd: 42 * sp.sp * rnd(0.9, 1.1), feet: null, gt: 0, gi: -1, flee: 0, fan: 0, squash: 0, vis: false, sx: 0, sy: 0, spin: 0, px: 0, py: 0, moveSp: 0 };
+                s.jumper = sp.fl.includes('J'); s.weaver = sp.fl.includes('W') || sp.pw >= 8; s.hairy = sp.fl.includes('H'); s.irid = sp.fl.includes('I'); s.crab = sp.fl.includes('X');
+                s.hair = []; for (let j = 0; j < 44; j++) s.hair.push([rand() * PI2, 0.6 + rand() * 0.6]);
+                s.dots = []; for (let j = 0; j < 9; j++) s.dots.push([rand() * 2 - 1, rand() * 2 - 1, 0.04 + rand() * 0.07]);
+                if (plats.length && Math.random() < 0.6) {
+                    const p = plats[Math.floor(Math.random() * plats.length)]; s.plat = p; s.s = rnd(0, p.P); s.dir = Math.random() < 0.5 ? -1 : 1; s.mode = 'edge'; s.t = rnd(3, 9);
+                    const q = perimPt(p, s.s); s.x = q[0] + q[2] * U * 0.3; s.y = q[1] + q[3] * U * 0.3;
+                } else pickWander(s);
+                return s;
+            });
+            function pickWander(s) {
+                s.mode = 'wander'; s.tplat = null;
+                if (plats.length && Math.random() < 0.55) {
+                    const near = plats.filter((p) => Math.hypot(p.x + p.w / 2 - s.x, p.y + p.h / 2 - s.y) < 1100);
+                    const p = (near.length ? near : plats)[Math.floor(Math.random() * (near.length || plats.length))];
+                    const ps = rnd(0, p.P), q = perimPt(p, ps);
+                    s.tplat = p; s.ts = ps; s.tx = q[0] + q[2] * s.U * 0.3; s.ty = q[1] + q[3] * s.U * 0.3;
+                } else { s.tx = clamp(s.x + rnd(-420, 420), 10, docW() - 10); s.ty = clamp(s.y + rnd(-260, 260), 10, docH() - 10); }
+            }
+            const startJump = (s, tx, ty, plat, ps) => {
+                const d = Math.hypot(tx - s.x, ty - s.y), T = clamp(0.2 + d / 800, 0.25, 0.7);
+                s.mode = 'jump'; s.j = { x0: s.x, y0: s.y, tx, ty, T, t: 0, plat, ps, vx: (tx - s.x) / T, vy: (ty - s.y - 0.5 * G * T * T) / T };
+            };
+            const startDrop = (s) => {
+                s.mode = 'drop'; s.d = { ax: s.x, ay: s.y, L: 4, Lmax: rnd(70, 220), th: 0, om: rnd(-1, 1), ph: 'down', w: 0 };
+            };
+            const nextAction = (s) => {
+                const r = Math.random();
+                if (s.jumper && plats.length && r < 0.5) {
+                    const near = plats.filter((p) => { const d = Math.hypot(p.x + p.w / 2 - s.x, p.y + p.h / 2 - s.y); return d > 60 && d < 420; });
+                    if (near.length) { const p = near[Math.floor(Math.random() * near.length)], ps = rnd(0, p.P), q = perimPt(p, ps); return startJump(s, q[0] + q[2] * s.U * 0.3, q[1] + q[3] * s.U * 0.3, p, ps); }
+                }
+                if (s.weaver && r < 0.35) return startDrop(s);
+                if (r < 0.55) { s.mode = 'idle'; s.t = rnd(1.2, 3.2); s.ia = s.ang; return; }
+                if (r < 0.7 && s.mode === 'edge') { s.dir *= -1; s.t = rnd(3, 8); return; }
+                pickWander(s);
+            };
+
+            // ---- interaction: web impact, pointer flee, tooltip
+            const mouse = { x: -999, y: -999, vx: 0, vy: 0, t: 0 };
+            addEventListener('pointermove', (e) => {
+                const now = performance.now(), dt = Math.max(1, now - mouse.t) / 1000;
+                mouse.vx = (e.clientX + scrollX - mouse.x) / dt; mouse.vy = (e.clientY + scrollY - mouse.y) / dt;
+                mouse.x = e.clientX + scrollX; mouse.y = e.clientY + scrollY; mouse.t = now; mouse.cx = e.clientX; mouse.cy = e.clientY;
+                let best = null, bd = 30;
+                spiders.forEach((s) => { if (!s.vis) return; const d = Math.hypot(s.sx - e.clientX, s.sy - e.clientY) - s.U * 0.4; if (d < bd) { bd = d; best = s; } });
+                hov = best;
+                if (best) {
+                    const r = RAR[best.sp.r];
+                    tag.style.setProperty('--tag', r[1]);
+                    tag.innerHTML = '<b style="color:' + r[1] + '">' + best.sp.n + '</b><i>' + best.sp.l + '</i><br>' + r[0] + ' \u00b7 Power ' + best.sp.pw + '/10';
+                    tag.style.left = Math.min(innerWidth - 230, e.clientX + 16) + 'px'; tag.style.top = (e.clientY + 16) + 'px'; tag.style.opacity = 1;
+                } else tag.style.opacity = 0;
+            }, { passive: true });
+            let hov = null;
+            addEventListener('webimpact', (e) => {
+                const x = e.detail.x + scrollX, y = e.detail.y + scrollY, R = e.detail.r;
+                spiders.forEach((s) => {
+                    const d = Math.hypot(s.x - x, s.y - y), pw = s.sp.pw;
+                    if (d < R + s.U * 0.5) {
+                        if (Math.random() * 10 > pw * 0.85) { s.mode = 'stuck'; s.t = rnd(2.2, 4.2) * (1.2 - pw / 12); s.stx = s.x; s.sty = s.y; s.stuckWeb = Math.floor(rnd(0, 1e6)); }
+                        else { s.flee = 0.6; s.mode = 'wander'; s.tx = s.x + rnd(-80, 80); s.ty = s.y + rnd(-60, 60); }
+                    } else if (d < 230) {
+                        const v = (230 - d) * 5.5 * (1 - pw / 13), a = Math.atan2(s.y - y, s.x - x);
+                        if (v > 110) { s.mode = 'fall'; s.vx = Math.cos(a) * v; s.vy = Math.sin(a) * v - 120; s.spin = rnd(-8, 8); s.fall = { x0: s.x, y0: s.y, t: 0 }; }
+                        else { s.flee = 0.7; s.tx = s.x + Math.cos(a) * 160; s.ty = s.y + Math.sin(a) * 160; s.mode = 'wander'; s.tplat = null; }
+                    }
+                });
+            });
+
+            // ---- per-frame behaviour + physics
+            const updateSpider = (s, dt, now) => {
+                const wnd = PH.wind(now / 1000), ox = s.x, oy = s.y;
+                const pm = Math.hypot(mouse.vx, mouse.vy);
+                if (pm > 900 && (s.mode === 'wander' || s.mode === 'edge' || s.mode === 'idle') && Math.hypot(s.x - mouse.x, s.y - mouse.y) < 90) {
+                    const a = Math.atan2(s.y - mouse.y, s.x - mouse.x);
+                    if (s.jumper && plats.length) { const p = plats[Math.floor(Math.random() * plats.length)]; const ps = rnd(0, p.P), q = perimPt(p, ps); startJump(s, clamp(s.x + Math.cos(a) * 200, 10, docW() - 10), clamp(s.y + Math.sin(a) * 120, 10, docH() - 10), null, 0); }
+                    else { s.flee = 0.8; s.mode = 'wander'; s.tplat = null; s.tx = clamp(s.x + Math.cos(a) * 240, 10, docW() - 10); s.ty = clamp(s.y + Math.sin(a) * 240, 10, docH() - 10); }
+                }
+                const spd = s.spd * (s.flee > 0 ? 2.4 : 1); if (s.flee > 0) s.flee -= dt;
+                s.squash = Math.max(0, s.squash - dt * 4);
+                switch (s.mode) {
+                    case 'wander': {
+                        const dx = s.tx - s.x, dy = s.ty - s.y, d = Math.hypot(dx, dy);
+                        if (d < 6) {
+                            if (s.tplat && s.tplat.live) { s.plat = s.tplat; s.s = s.ts; s.dir = Math.random() < 0.5 ? -1 : 1; s.mode = 'edge'; s.t = rnd(4, 10); }
+                            else nextAction(s);
+                            break;
+                        }
+                        const want = Math.atan2(dy, dx) - (s.crab ? Math.PI / 2 : 0);
+                        s.ang = turn(s.ang, want, dt * 5);
+                        const md = s.ang + (s.crab ? Math.PI / 2 : 0), ramp = clamp(1 - Math.abs(((want - s.ang + Math.PI) % PI2 + PI2) % PI2 - Math.PI) / 2, 0.2, 1);
+                        s.x += Math.cos(md) * spd * ramp * dt; s.y += Math.sin(md) * spd * ramp * dt;
+                        break;
+                    }
+                    case 'edge': {
+                        const p = s.plat; if (!p || !p.live) { pickWander(s); break; }
+                        s.s += s.dir * spd * dt;
+                        const q = perimPt(p, s.s), off = s.U * 0.3, tx = q[0] + q[2] * off, ty = q[1] + q[3] * off;
+                        s.x += (tx - s.x) * Math.min(1, dt * 10); s.y += (ty - s.y) * Math.min(1, dt * 10);
+                        s.ang = turn(s.ang, Math.atan2(q[5] * s.dir, q[4] * s.dir) - (s.crab ? Math.PI / 2 * s.dir : 0), dt * 9);
+                        s.t -= dt; if (s.t <= 0) nextAction(s);
+                        break;
+                    }
+                    case 'idle': {
+                        s.t -= dt; s.ang = turn(s.ang, s.ia + Math.sin(now / 700 + s.id) * 0.25, dt * 3);
+                        s.fan += ((s.sp.fl.includes('D') ? 1 : 0) - s.fan) * Math.min(1, dt * 4);
+                        if (s.t <= 0) nextAction(s);
+                        break;
+                    }
+                    case 'jump': {
+                        const j = s.j; j.t += dt; const t = Math.min(j.t, j.T);
+                        s.x = j.x0 + j.vx * t; s.y = j.y0 + j.vy * t + 0.5 * G * t * t + wnd * 0.0008 * t * t * 200;
+                        s.ang = turn(s.ang, Math.atan2(j.vy + G * t, j.vx), dt * 14);
+                        if (j.t >= j.T) {
+                            s.x = j.tx; s.y = j.ty; s.squash = 1;
+                            if (j.plat && j.plat.live) { s.plat = j.plat; s.s = j.ps; s.dir = Math.random() < 0.5 ? -1 : 1; s.mode = 'edge'; s.t = rnd(3, 8); } else pickWander(s);
+                        }
+                        break;
+                    }
+                    case 'drop': {
+                        const d = s.d;
+                        if (d.ph === 'down') { d.L += (40 + s.sp.sp * 25) * dt; if (d.L >= d.Lmax) { d.ph = 'wait'; d.w = rnd(0.8, 2); } }
+                        else if (d.ph === 'wait') { d.w -= dt; if (d.w <= 0) d.ph = 'up'; }
+                        else { d.L -= (60 + s.sp.sp * 25) * dt; if (d.L <= 8) { s.x = d.ax; s.y = d.ay; pickWander(s); break; } }
+                        const L = Math.max(d.L, 30);
+                        d.om += (-(G / L) * 0.45 * Math.sin(d.th) + wnd * 0.9 / L * Math.cos(d.th)) * dt; d.om *= Math.exp(-0.5 * dt); d.th += d.om * dt;
+                        s.x = d.ax + Math.sin(d.th) * d.L; s.y = d.ay + Math.cos(d.th) * d.L;
+                        const toAnchor = Math.atan2(d.ay - s.y, d.ax - s.x);
+                        s.ang = turn(s.ang, d.ph === 'up' ? toAnchor : toAnchor + Math.PI, dt * 8);
+                        break;
+                    }
+                    case 'fall': {
+                        const f = s.fall; f.t += dt; const py = s.y;
+                        s.vy += G * dt; s.vx += wnd * 0.5 * dt; s.vx *= Math.exp(-0.5 * dt); s.vy *= Math.exp(-0.2 * dt);
+                        s.x += s.vx * dt; s.y += s.vy * dt; s.ang += s.spin * dt; s.spin *= Math.exp(-1.2 * dt);
+                        let landed = false;
+                        if (s.vy > 0) for (const p of plats) { if (py <= p.y && s.y >= p.y && s.x > p.x && s.x < p.x + p.w) { s.plat = p; s.s = s.x - p.x; s.dir = Math.random() < 0.5 ? -1 : 1; s.mode = 'edge'; s.t = rnd(3, 7); s.squash = 1; landed = true; break; } }
+                        if (!landed && (Math.hypot(s.x - f.x0, s.y - f.y0) > 150 || f.t > 0.9)) {
+                            const L = Math.hypot(s.x - f.x0, s.y - f.y0) || 10, th = Math.atan2(s.x - f.x0, s.y - f.y0);
+                            s.mode = 'drop'; s.d = { ax: f.x0, ay: f.y0, L, Lmax: L, th, om: (s.vx * Math.cos(th) - s.vy * Math.sin(th)) / L * 0.6, ph: 'wait', w: rnd(0.8, 1.6) };
+                        }
+                        break;
+                    }
+                    case 'stuck': {
+                        s.t -= dt; s.x = s.stx + Math.sin(now / 35) * 1.2; s.y = s.sty + Math.cos(now / 42) * 1.2;
+                        if (s.t <= 0) { s.flee = 0.5; pickWander(s); }
+                        break;
+                    }
+                }
+                s.moveSp = Math.hypot(s.x - ox, s.y - oy) / Math.max(dt, 1e-3);
+                if (s.mode !== 'idle') s.fan += (0 - s.fan) * Math.min(1, dt * 6);
+            };
+
+            // ---- rendering
+            const col = (hex, a) => { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; };
+            const drawSpider = (s, sx, sy, now) => {
+                const sp = s.sp, U = s.U, a = s.ang, ca = Math.cos(a), sa = Math.sin(a), wx = scrollX, wy = scrollY;
+                const Ll = U * sp.ll * 0.85;
+                // ---- feet (doc space) with tetrapod gait
+                const ANG = [0.62, 1.2, 1.9, 2.55];
+                if (!s.feet) { s.feet = []; for (let k = 0; k < 8; k++) s.feet.push({ x: 0, y: 0, fx: 0, fy: 0, tx: 0, ty: 0, side: k < 4 ? 1 : -1, j: k % 4, init: false }); }
+                const mode = s.mode, walking = (mode === 'wander' || mode === 'edge') && s.moveSp > 4;
+                const stride = U * 0.55, tau = clamp(stride / Math.max(s.moveSp, 1), 0.05, 0.26);
+                if (walking) s.gt += 1 / 60 / tau * (60 * (1 / 60));
+                const gphase = s.gt; const idx = Math.floor(gphase), frac = gphase - idx;
+                const rest = (ft, extra) => {
+                    const ax = s.x + ca * U * (0.28 - ft.j * 0.1), ay = s.y + sa * U * (0.28 - ft.j * 0.1);
+                    const da = a + ft.side * ANG[ft.j] * (mode === 'drop' ? 1.15 : 1);
+                    return [ax + Math.cos(da) * Ll + ca * (extra || 0), ay + Math.sin(da) * Ll + sa * (extra || 0), ax, ay];
+                };
+                const lead = Math.min(stride, s.moveSp * tau);
+                if (idx !== s.gi) { s.gi = idx; s.feet.forEach((ft) => { if (((ft.j + (ft.side > 0 ? 0 : 1)) % 2) === idx % 2) { ft.fx = ft.x; ft.fy = ft.y; const r = rest(ft, lead); ft.tx = r[0]; ft.ty = r[1]; } }); }
+                s.feet.forEach((ft) => {
+                    const r = rest(ft, 0);
+                    if (!ft.init || Math.hypot(ft.x - r[0], ft.y - r[1]) > Ll * 2.6) { ft.x = r[0]; ft.y = r[1]; ft.init = true; ft.fx = ft.x; ft.fy = ft.y; ft.tx = ft.x; ft.ty = ft.y; }
+                    ft.lift = 0;
+                    if (mode === 'stuck') { ft.x = r[0] + Math.sin(now / 28 + ft.j * 2 + ft.side) * Ll * 0.28; ft.y = r[1] + Math.cos(now / 31 + ft.j * 3) * Ll * 0.28; ft.lift = 0.5; }
+                    else if (mode === 'jump') { const tk = ft.j < 2 ? 0.75 : -0.35; ft.x += (r[0] + ca * Ll * tk - ft.x) * 0.5; ft.y += (r[1] + sa * Ll * tk - ft.y) * 0.5; ft.lift = 1; }
+                    else if (mode === 'fall' || mode === 'drop') { ft.x = r[0] + Math.sin(now / 90 + ft.j * 1.7 + ft.side) * Ll * 0.16; ft.y = r[1] + Math.cos(now / 80 + ft.j * 1.3) * Ll * 0.16; ft.lift = 0.6; }
+                    else if (walking && ((ft.j + (ft.side > 0 ? 0 : 1)) % 2) === idx % 2) { const e = frac * frac * (3 - 2 * frac); ft.x = ft.fx + (ft.tx - ft.fx) * e; ft.y = ft.fy + (ft.ty - ft.fy) * e; ft.lift = Math.sin(Math.PI * frac); }
+                    else if (mode === 'idle' && ft.j === 0) { ft.x = r[0] + Math.sin(now / 160 + ft.side) * Ll * 0.12 + ca * Ll * 0.08 * Math.sin(now / 240); ft.y = r[1] + Math.cos(now / 200) * Ll * 0.08; ft.lift = 0.4; }
+                    else if (mode === 'idle' && s.fan > 0.5 && ft.j === 2) { ft.x = r[0] - ca * Ll * 0.3 + (-sa) * ft.side * Ll * 0.3 * Math.sin(now / 150 + ft.side); ft.y = r[1] - sa * Ll * 0.3 + ca * ft.side * Ll * 0.3 * Math.sin(now / 150 + ft.side); ft.lift = 0.9; }
+                });
+                // ---- aura by rarity
+                const lw = U * 0.07 + 0.7;
+                if (sp.r === 'L') { const g = ctx.createRadialGradient(sx, sy, U * 0.2, sx, sy, U * 1.7); const pu = 0.35 + 0.15 * Math.sin(now / 400 + s.id); g.addColorStop(0, col(sp.ac, pu)); g.addColorStop(1, col(sp.ac, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, U * 1.7, 0, PI2); ctx.fill(); }
+                else if (sp.r === 'E') { ctx.strokeStyle = col(sp.ac, 0.35 + 0.15 * Math.sin(now / 500 + s.id)); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(sx, sy, U * 0.95, 0, PI2); ctx.stroke(); }
+                if (hov === s) { ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(sx, sy, U * 1.3 + 4, 0, PI2); ctx.stroke(); ctx.setLineDash([]); }
+                // silk line for dropping spiders
+                if (mode === 'drop') { const d = s.d; ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 0.8; ctx.shadowColor = 'rgba(255,70,100,0.7)'; ctx.shadowBlur = 3; ctx.beginPath(); ctx.moveTo(d.ax - wx, d.ay - wy); ctx.lineTo(sx, sy); ctx.stroke(); ctx.shadowBlur = 0; }
+                // shadow
+                ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(sx + 2, sy + 3, U * 0.55, U * 0.3, a, 0, PI2); ctx.fill();
+                // ---- legs
+                const legs = s.feet.map((ft) => {
+                    const r = rest(ft, 0), Ax = r[2] - wx, Ay = r[3] - wy, Fx = ft.x - wx, Fy = ft.y - wy;
+                    const dx = Fx - Ax, dy = Fy - Ay, d = Math.hypot(dx, dy) || 1, hgt = Math.sqrt(Math.max(0, (Ll * 0.62) ** 2 - (d / 2) ** 2)) * (0.55 + ft.lift * 0.5) + Ll * 0.08;
+                    let nx = -dy / d * ft.side, ny = dx / d * ft.side; const mx = (Ax + Fx) / 2, my = (Ay + Fy) / 2;
+                    if ((mx + nx - sx) ** 2 + (my + ny - sy) ** 2 < (mx - nx - sx) ** 2 + (my - ny - sy) ** 2) { nx = -nx; ny = -ny; }
+                    return { Ax, Ay, Fx, Fy, Kx: mx + nx * hgt, Ky: my + ny * hgt, j: ft.j, side: ft.side };
+                });
+                ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+                const legCol = sp.lg;
+                legs.forEach((l) => {
+                    const w = lw * (s.hairy ? 1.45 : 1) * (sp.pw >= 8 ? 1.15 : 1);
+                    ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = w + 1.2;
+                    ctx.beginPath(); ctx.moveTo(l.Ax, l.Ay); ctx.lineTo(l.Kx, l.Ky); ctx.lineTo(l.Fx, l.Fy); ctx.stroke();
+                    ctx.strokeStyle = legCol; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(l.Ax, l.Ay); ctx.lineTo(l.Kx, l.Ky); ctx.stroke();
+                    ctx.lineWidth = w * 0.78; ctx.strokeStyle = sp.pt === 'bands' && l.j % 2 ? sp.ac : legCol;
+                    ctx.beginPath(); ctx.moveTo(l.Kx, l.Ky); ctx.lineTo(l.Fx, l.Fy); ctx.stroke();
+                    if (sp.pt === 'bands') { ctx.strokeStyle = col(sp.ac, 0.85); ctx.lineWidth = w * 0.8; const bx = l.Kx + (l.Fx - l.Kx) * 0.5, by = l.Ky + (l.Fy - l.Ky) * 0.5; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(l.Kx + (l.Fx - l.Kx) * 0.75, l.Ky + (l.Fy - l.Ky) * 0.75); ctx.stroke(); }
+                    if (sp.pt === 'knees') { ctx.fillStyle = sp.ac; ctx.beginPath(); ctx.arc(l.Kx, l.Ky, w * 0.85, 0, PI2); ctx.fill(); }
+                    if (sp.r === 'L' && sp.pt !== 'knees') { ctx.fillStyle = col(sp.ac, 0.9); ctx.beginPath(); ctx.arc(l.Fx, l.Fy, w * 0.55, 0, PI2); ctx.fill(); }
+                    if (s.hairy) { ctx.strokeStyle = col(sp.ac, 0.35); ctx.lineWidth = w * 0.4; ctx.beginPath(); ctx.moveTo(l.Ax, l.Ay); ctx.lineTo(l.Kx, l.Ky); ctx.lineTo(l.Fx, l.Fy); ctx.stroke(); }
+                });
+                // ---- body (local space: +x = forward)
+                ctx.save(); ctx.translate(sx, sy); ctx.rotate(a);
+                const sq = 1 - s.squash * 0.12; ctx.scale(sq, 1 + s.squash * 0.1);
+                const abK = sp.ak, ax0 = -U * 0.3, arx = U * 0.36 * abK, ary = U * 0.29 * abK;
+                const grad = (cx, cy, rx, ry, c0, c1) => { const g = ctx.createRadialGradient(cx - rx * 0.3, cy - ry * 0.35, 0.5, cx, cy, Math.max(rx, ry)); g.addColorStop(0, c0); g.addColorStop(1, c1); return g; };
+                const lighten = (hex, f) => { const n = parseInt(hex.slice(1), 16), c = (v) => clamp(Math.round(v + (255 - v) * f), 0, 255); return 'rgb(' + c(n >> 16) + ',' + c(n >> 8 & 255) + ',' + c(n & 255) + ')'; };
+                // peacock fan
+                if (sp.pt === 'fan' && s.fan > 0.02) {
+                    const fr = U * 0.95 * s.fan; ctx.save(); ctx.translate(ax0 * 0.6, 0); const fg = ctx.createRadialGradient(0, 0, 1, 0, 0, fr); fg.addColorStop(0, '#ff4a1a'); fg.addColorStop(0.5, '#ffd21a'); fg.addColorStop(0.75, '#1f6bff'); fg.addColorStop(1, '#ff2a6a');
+                    ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(0, 0, fr, Math.PI * 0.55, Math.PI * 1.45); ctx.lineTo(0, 0); ctx.fill();
+                    ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 0.6; for (let k = 0; k < 7; k++) { const aa = Math.PI * (0.6 + k * 0.13); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(aa) * fr, Math.sin(aa) * fr); ctx.stroke(); }
+                    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-fr * 0.6, 0, fr * 0.09, 0, PI2); ctx.fill(); ctx.fillStyle = '#10103a'; ctx.beginPath(); ctx.arc(-fr * 0.6, 0, fr * 0.05, 0, PI2); ctx.fill();
+                    ctx.restore();
+                }
+                // abdomen
+                ctx.fillStyle = grad(ax0, 0, arx, ary, lighten(sp.a, 0.35), sp.a);
+                if (sp.pt === 'spine') { ctx.fillStyle = grad(ax0, 0, arx, ary, lighten(sp.a, 0.25), sp.a); }
+                ctx.beginPath(); ctx.ellipse(ax0, 0, arx, ary, 0, 0, PI2); ctx.fill();
+                ctx.save(); ctx.beginPath(); ctx.ellipse(ax0, 0, arx, ary, 0, 0, PI2); ctx.clip();
+                const pt = sp.pt;
+                if (pt === 'hourglass') { ctx.fillStyle = sp.ac; ctx.beginPath(); ctx.moveTo(ax0 - arx * 0.32, -ary * 0.4); ctx.lineTo(ax0 + arx * 0.32, -ary * 0.4); ctx.lineTo(ax0, 0); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(ax0 - arx * 0.32, ary * 0.4); ctx.lineTo(ax0 + arx * 0.32, ary * 0.4); ctx.lineTo(ax0, 0); ctx.closePath(); ctx.fill(); }
+                else if (pt === 'stripe') { ctx.fillStyle = sp.ac; ctx.fillRect(ax0 - arx, -ary * 0.16, arx * 2, ary * 0.32); }
+                else if (pt === 'stripes') { ctx.fillStyle = col(sp.ac, 0.85); for (let k = -2; k <= 2; k++) ctx.fillRect(ax0 + k * arx * 0.36 - arx * 0.07, -ary, arx * 0.14, ary * 2); }
+                else if (pt === 'stripeLong') { ctx.fillStyle = col(sp.ac, 0.85); ctx.fillRect(ax0 - arx, -ary * 0.5, arx * 2, ary * 0.14); ctx.fillRect(ax0 - arx, ary * 0.36, arx * 2, ary * 0.14); }
+                else if (pt === 'sideStripe') { ctx.fillStyle = col(sp.ac, 0.9); ctx.fillRect(ax0 - arx, -ary, arx * 2, ary * 0.24); ctx.fillRect(ax0 - arx, ary * 0.76, arx * 2, ary * 0.24); }
+                else if (pt === 'spots' || pt === 'dots' || pt === 'dotsWhite' || pt === 'mirror' || pt === 'blotch') {
+                    s.dots.slice(0, pt === 'dotsWhite' ? 3 : 8).forEach((d, k) => { const px = ax0 + d[0] * arx * 0.7, py = d[1] * ary * 0.7, r = d[2] * U * (pt === 'mirror' ? 1.4 : 1); if (pt === 'mirror') { const g = ctx.createRadialGradient(px - r * 0.3, py - r * 0.3, 0, px, py, r); g.addColorStop(0, '#fff'); g.addColorStop(1, '#8a98a8'); ctx.fillStyle = g; } else ctx.fillStyle = pt === 'blotch' && k % 2 ? '#2a2018' : (pt === 'dots' ? '#222' : sp.ac); ctx.beginPath(); ctx.arc(px, py, r, 0, PI2); ctx.fill(); });
+                }
+                else if (pt === 'chevron') { ctx.strokeStyle = col(sp.ac, 0.85); ctx.lineWidth = U * 0.05 + 0.5; for (let k = -1; k <= 1; k++) { ctx.beginPath(); ctx.moveTo(ax0 + k * arx * 0.55 + arx * 0.25, -ary * 0.7); ctx.lineTo(ax0 + k * arx * 0.55 - arx * 0.15, 0); ctx.lineTo(ax0 + k * arx * 0.55 + arx * 0.25, ary * 0.7); ctx.stroke(); } }
+                else if (pt === 'mottle') { s.dots.forEach((d, k) => { ctx.fillStyle = k % 2 ? col(sp.ac, 0.55) : 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(ax0 + d[0] * arx * 0.7, d[1] * ary * 0.7, d[2] * U * 2, d[2] * U * 1.3, k, 0, PI2); ctx.fill(); }); }
+                else if (pt === 'disc') { ctx.strokeStyle = col(sp.ac, 0.8); ctx.lineWidth = 0.8; for (let k = 1; k <= 3; k++) { ctx.beginPath(); ctx.arc(ax0 - arx * 0.25, 0, ary * 0.3 * k, 0, PI2); ctx.stroke(); } }
+                else if (pt === 'fan') { ctx.fillStyle = '#ff5a1f'; ctx.fillRect(ax0 - arx, -ary, arx * 0.9, ary * 2); ctx.fillStyle = '#ffe24a'; ctx.fillRect(ax0 - arx * 0.1, -ary, arx * 0.5, ary * 2); }
+                else if (pt === 'bubble') { const g = ctx.createRadialGradient(ax0 - arx * 0.3, -ary * 0.3, 1, ax0, 0, arx * 1.1); g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(1, 'rgba(160,220,255,0.35)'); ctx.fillStyle = g; ctx.fillRect(ax0 - arx, -ary, arx * 2, ary * 2); }
+                else if (pt === 'gloss') { ctx.fillStyle = col(sp.ac, 0.35); ctx.beginPath(); ctx.ellipse(ax0 - arx * 0.15, -ary * 0.38, arx * 0.5, ary * 0.18, -0.2, 0, PI2); ctx.fill(); }
+                else if (pt === 'bumps') { ctx.fillStyle = col(sp.ac, 0.5); for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.arc(ax0 + (k - 2.5) * arx * 0.28, (k % 2 ? 1 : -1) * ary * 0.5, U * 0.05, 0, PI2); ctx.fill(); } }
+                if (s.irid) { const hue = 160 + 120 * Math.sin(now / 900 + s.id); ctx.fillStyle = 'hsla(' + hue + ',90%,60%,0.38)'; ctx.beginPath(); ctx.ellipse(ax0 - arx * 0.1, -ary * 0.3, arx * 0.7, ary * 0.45, 0, 0, PI2); ctx.fill(); }
+                ctx.restore();
+                if (pt === 'spine') { ctx.fillStyle = sp.ac; for (let k = 0; k < 6; k++) { const th = k / 6 * PI2, px = ax0 + Math.cos(th) * arx, py = Math.sin(th) * ary, nx = Math.cos(th), ny = Math.sin(th); ctx.beginPath(); ctx.moveTo(px - ny * U * 0.05, py + nx * U * 0.05); ctx.lineTo(px + nx * U * 0.2, py + ny * U * 0.2); ctx.lineTo(px + ny * U * 0.05, py - nx * U * 0.05); ctx.fill(); } }
+                if (s.hairy) { ctx.strokeStyle = col(sp.ac, 0.55); ctx.lineWidth = 0.6; s.hair.forEach((hr) => { const px = ax0 + Math.cos(hr[0]) * arx, py = Math.sin(hr[0]) * ary; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(hr[0]) * U * 0.09 * hr[1], py + Math.sin(hr[0]) * U * 0.09 * hr[1]); ctx.stroke(); }); }
+                // carapace
+                const cx0 = U * 0.18, crx = U * 0.27 * (sp.pt === 'eyesBig' ? 0.9 : 1), cry = U * 0.22 * (abK < 0.8 ? 0.8 : 1);
+                ctx.fillStyle = grad(cx0, 0, crx, cry, lighten(sp.b, 0.3), sp.b); ctx.beginPath(); ctx.ellipse(cx0, 0, crx, cry, 0, 0, PI2); ctx.fill();
+                if (pt === 'violin') { ctx.fillStyle = col(sp.ac, 0.85); ctx.beginPath(); ctx.ellipse(cx0 + crx * 0.3, 0, crx * 0.22, cry * 0.4, 0, 0, PI2); ctx.ellipse(cx0 - crx * 0.1, 0, crx * 0.3, cry * 0.55, 0, 0, PI2); ctx.fill(); }
+                if (pt === 'headRed') { ctx.fillStyle = sp.ac; ctx.beginPath(); ctx.ellipse(cx0 + crx * 0.1, 0, crx * 0.9, cry * 0.9, 0, 0, PI2); ctx.fill(); }
+                if (pt === 'bands' || pt === 'stripeLong') { ctx.fillStyle = col(sp.ac, 0.7); ctx.fillRect(cx0 - crx * 0.4, -cry * 0.12, crx * 1.1, cry * 0.24); }
+                if (s.irid) { const hue = 160 + 120 * Math.sin(now / 900 + s.id + 1); ctx.fillStyle = 'hsla(' + hue + ',90%,62%,0.4)'; ctx.beginPath(); ctx.ellipse(cx0, -cry * 0.25, crx * 0.7, cry * 0.4, 0, 0, PI2); ctx.fill(); }
+                if (s.hairy) { ctx.strokeStyle = col(sp.ac, 0.5); ctx.lineWidth = 0.6; s.hair.slice(0, 22).forEach((hr) => { const px = cx0 + Math.cos(hr[0]) * crx, py = Math.sin(hr[0]) * cry; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(hr[0]) * U * 0.08, py + Math.sin(hr[0]) * U * 0.08); ctx.stroke(); }); }
+                ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 0.7; ctx.beginPath(); ctx.ellipse(cx0, 0, crx, cry, 0, 0, PI2); ctx.stroke();
+                // eyes, fangs, palps
+                const ex = cx0 + crx * 0.72;
+                if (pt === 'eyesBig') { ctx.fillStyle = '#05050a'; [-1, 1].forEach((sd) => { ctx.beginPath(); ctx.arc(ex - crx * 0.1, sd * cry * 0.45, U * 0.11, 0, PI2); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.beginPath(); ctx.arc(ex - crx * 0.1 - 1, sd * cry * 0.45 - 1, U * 0.035, 0, PI2); ctx.fill(); ctx.fillStyle = '#05050a'; }); }
+                else {
+                    const big = s.jumper ? 1.7 : 1, ec = s.jumper ? '#0a0a0a' : '#0a0a0a';
+                    [[0.0, 0.14, 0.05 * big], [0.0, -0.14, 0.05 * big], [-0.12, 0.32, 0.03], [-0.12, -0.32, 0.03]].forEach((e) => { ctx.fillStyle = ec; ctx.beginPath(); ctx.arc(ex + e[0] * crx, e[1] * cry * 1.4, U * e[2], 0, PI2); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.beginPath(); ctx.arc(ex + e[0] * crx - 0.5, e[1] * cry * 1.4 - 0.5, U * e[2] * 0.35, 0, PI2); ctx.fill(); });
+                    if (s.jumper) { ctx.fillStyle = sp.ac; [-1, 1].forEach((sd) => ctx.fillRect(cx0 + crx * 0.95, sd * cry * 0.3 - 1, U * 0.08, 2)); }
+                }
+                ctx.strokeStyle = sp.pw >= 8 ? '#ff4a4a' : '#1a1a1a'; ctx.lineWidth = Math.max(0.8, U * 0.05); [-1, 1].forEach((sd) => { ctx.beginPath(); ctx.moveTo(cx0 + crx * 0.95, sd * cry * 0.18); ctx.lineTo(cx0 + crx * 1.2, sd * cry * 0.14); ctx.stroke(); });
+                ctx.strokeStyle = sp.lg; ctx.lineWidth = Math.max(0.8, U * 0.05); const pw = Math.sin(now / 240 + s.id) * 0.25; [-1, 1].forEach((sd) => { ctx.beginPath(); ctx.moveTo(cx0 + crx * 0.8, sd * cry * 0.5); ctx.lineTo(cx0 + crx * 1.15, sd * (cry * 0.62 + pw * U * 0.2)); ctx.stroke(); });
+                ctx.restore();
+                if (mode === 'stuck') {
+                    ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 0.8; const r2 = mulb(s.stuckWeb || 1);
+                    for (let k = 0; k < 9; k++) { const th = k / 9 * PI2 + r2() * 0.3, L = U * (1.1 + r2() * 0.5); ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + Math.cos(th) * L, sy + Math.sin(th) * L); ctx.stroke(); }
+                    [0.55, 1.0].forEach((f) => { ctx.beginPath(); for (let k = 0; k <= 9; k++) { const th = k / 9 * PI2, L = U * 1.3 * f; k ? ctx.lineTo(sx + Math.cos(th) * L, sy + Math.sin(th) * L) : ctx.moveTo(sx + Math.cos(th) * L, sy + Math.sin(th) * L); } ctx.stroke(); });
+                }
+            };
+
+            let prev = performance.now();
+            const loop = (now) => {
+                const dt = Math.min((now - prev) / 1000, 0.05); prev = now;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, VW, VH);
+                const wx = scrollX, wy = scrollY;
+                const order = [];
+                spiders.forEach((s) => {
+                    updateSpider(s, dt, now);
+                    s.sx = s.x - wx; s.sy = s.y - wy;
+                    s.vis = s.sx > -120 && s.sx < VW + 120 && s.sy > -120 && s.sy < VH + 120;
+                    if (s.vis) order.push(s); else if (s.feet) s.feet.forEach((f) => { f.init = false; });
+                });
+                order.sort((a, b) => a.U - b.U).forEach((s) => drawSpider(s, s.sx, s.sy, now));
+                requestAnimationFrame(loop);
+            };
+            requestAnimationFrame(loop);
+            window.__spiders = spiders;
         })();
     </script>
 </body>
